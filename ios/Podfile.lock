@@ -28,7 +28,7 @@ PODS:
     - ExpoModulesCore
   - EXNotifications (0.32.17):
     - ExpoModulesCore
-  - Expo (54.0.37):
+  - Expo (54.0.38):
     - ExpoModulesCore
     - hermes-engine
     - RCTRequired
@@ -224,7 +224,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - ExpoAdapterGoogleSignIn (16.1.4):
+  - ExpoAdapterGoogleSignIn (16.2.0):
     - ExpoModulesCore
     - GoogleSignIn (~> 9.0)
     - GoogleUtilities/Environment
@@ -233,7 +233,7 @@ PODS:
     - RecaptchaInterop
   - ExpoAppleAuthentication (8.0.8):
     - ExpoModulesCore
-  - ExpoAsset (12.0.13):
+  - ExpoAsset (12.0.14):
     - ExpoModulesCore
   - ExpoBackgroundFetch (14.0.9):
     - ExpoModulesCore
@@ -441,6 +441,9 @@ PODS:
   - PromisesObjC (2.4.1)
   - PromisesSwift (2.4.1):
     - PromisesObjC (= 2.4.1)
+  - razorpay-core-pod (1.0.7)
+  - razorpay-pod (1.5.7):
+    - razorpay-core-pod (= 1.0.7)
   - RCTDeprecation (0.81.5)
   - RCTRequired (0.81.5)
   - RCTTypeSafety (0.81.5):
@@ -1725,6 +1728,29 @@ PODS:
     - React-Core
   - react-native-otp-verify (1.2.0):
     - React-Core
+  - react-native-razorpay (3.0.0):
+    - hermes-engine
+    - razorpay-pod
+    - RCTRequired
+    - RCTTypeSafety
+    - React-Core
+    - React-Core-prebuilt
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - react-native-safe-area-context (5.6.2):
     - hermes-engine
     - RCTRequired
@@ -2349,7 +2375,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - RNGoogleSignin (16.1.4):
+  - RNGoogleSignin (16.2.0):
     - GoogleSignIn (~> 9.0)
     - hermes-engine
     - RCTRequired
@@ -2729,6 +2755,7 @@ DEPENDENCIES:
   - React-microtasksnativemodule (from `../node_modules/react-native/ReactCommon/react/nativemodule/microtasks`)
   - react-native-maps (from `../node_modules/react-native-maps`)
   - react-native-otp-verify (from `../node_modules/react-native-otp-verify`)
+  - react-native-razorpay (from `../node_modules/react-native-razorpay`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - "react-native-skia (from `../node_modules/@shopify/react-native-skia`)"
   - react-native-webview (from `../node_modules/react-native-webview`)
@@ -2798,6 +2825,8 @@ SPEC REPOS:
     - nanopb
     - PromisesObjC
     - PromisesSwift
+    - razorpay-core-pod
+    - razorpay-pod
     - ReachabilitySwift
     - RecaptchaInterop
     - ZXingObjC
@@ -2970,6 +2999,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-maps"
   react-native-otp-verify:
     :path: "../node_modules/react-native-otp-verify"
+  react-native-razorpay:
+    :path: "../node_modules/react-native-razorpay"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
   react-native-skia:
@@ -3082,14 +3113,14 @@ SPEC CHECKSUMS:
   EXJSONUtils: 1d3e4590438c3ee593684186007028a14b3686cd
   EXManifests: 4eb6d80e7f6e07b4db68d2e1a5da58a915825b68
   EXNotifications: 6b4dced0f3dfd0dfb9d7c5d47a5ccd86764fc73c
-  Expo: 5800a69a6693a5fc2a54d57015c73fdc048a3275
+  Expo: 5f739b48b0aff0f76b5c69923a07eb979f27e1e8
   expo-dev-client: 11d439b492da4debb14d8c1d1ac5c725ecc71a37
   expo-dev-launcher: a1fa980e36477563afcbc19e759e76f9bf2d20ad
   expo-dev-menu: 34e1cbb3d6e1408904d341f448be69b158425c60
   expo-dev-menu-interface: 600df12ea01efecdd822daaf13cc0ac091775533
-  ExpoAdapterGoogleSignIn: ffd94547d3561123147fa70f2e3ca2f053325b10
+  ExpoAdapterGoogleSignIn: 20c50bd01088c6c33d1f000a1bbad4b642714e9e
   ExpoAppleAuthentication: 31bb6cdc57d7169e5d994fff7ec4b97c62423534
-  ExpoAsset: cc98e16f65a64e58079d9ccad3b5eec2b57b9263
+  ExpoAsset: f6de5ebbc7013d6075fcdbead945f2b42b2bf7f5
   ExpoBackgroundFetch: 2e4cc3089620a1b0ad1ec041e20797bfdcaf0541
   ExpoBlur: 688c53d5d26575cbb6c72e7fbd4caef8d8cfadf6
   ExpoCamera: 44705f35b32741582d00c69187c8ee59669ed46e
@@ -3136,6 +3167,8 @@ SPEC CHECKSUMS:
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   PromisesSwift: 217dea0fd5d2ad65222a109c48698add13cc1c5b
+  razorpay-core-pod: c7f3ac3d214c1a7fac4e9a59c1de7eac02130573
+  razorpay-pod: 3c91ef4895d389968a5c56a6f1e9943e44b50fa0
   RCTDeprecation: 943572d4be82d480a48f4884f670135ae30bf990
   RCTRequired: 8f3cfc90cc25cf6e420ddb3e7caaaabc57df6043
   RCTTypeSafety: 16a4144ca3f959583ab019b57d5633df10b5e97c
@@ -3172,6 +3205,7 @@ SPEC CHECKSUMS:
   React-microtasksnativemodule: d77e0c426fce34c23227394c96ca1033b30c813c
   react-native-maps: ee1e65647460c3d41e778071be5eda10e3da6225
   react-native-otp-verify: e46da1fea8de9dfeaa687823bf19dc10770c077b
+  react-native-razorpay: be9f85bf60720f191fbf984f9573dd9e46a6fdc8
   react-native-safe-area-context: 53f796cb6c814661bbe99fbdfd0585d07b996cdd
   react-native-skia: 009c318120ef7c6000bf14a6342ad8a89b44070b
   react-native-webview: a4f0775a31b73cf13cfc3d2d2b119aa94ec76e49
@@ -3214,7 +3248,7 @@ SPEC CHECKSUMS:
   RNFBApp: 85a85e2909fea23a4e7c82ca652948059abd57c6
   RNFBMessaging: 474d711be32b6c64cfb658f700599cff4645969f
   RNGestureHandler: 6a488ce85c88e82d8610db1108daf04e9b2d5162
-  RNGoogleSignin: 44c96fbe722422b0cb9e7c4ed965d713c3850a9d
+  RNGoogleSignin: 970f57c607bed5735d4762aa566d04211e27bcd9
   RNNotifee: 4a6ee5c7deaf00e005050052d73ee6315dff7ec9
   RNReanimated: ccdeb3ccba11e8117b3d2bf50fb9c0543a8af11a
   RNScreens: dd61bc3a3e6f6901ad833efa411917d44827cf51

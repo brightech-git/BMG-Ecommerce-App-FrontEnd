@@ -92,7 +92,6 @@ android {
         applicationId 'com.brightech.bmgjewellers'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // Generated from app.json by scripts/build-android.cjs before builds.
         versionCode 14
         versionName "1.1.4"
 
