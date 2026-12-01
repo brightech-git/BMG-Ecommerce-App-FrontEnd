@@ -2,7 +2,7 @@
   "expo": {
     "name": "BMG Jewels Store",
     "slug": "bmg-jewel-store",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -26,7 +26,14 @@
     "ios": {
       "usesAppleSignIn": true,
       "bundleIdentifier": "com.brightech.bmgjewellers",
-      "appleTeamId": "236BJUX2XU"
+      "appleTeamId": "236BJUX2XU",
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": [
+          "tez",
+          "phonepe",
+          "paytmmp"
+        ]
+      }
     },
     "web": {
       "favicon": "./assets/icon.png"
@@ -72,7 +79,8 @@
       "expo-notifications",
       "expo-image-picker",
       "expo-document-picker",
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      "expo-asset"
     ],
     "owner": "kiruba08"
   }

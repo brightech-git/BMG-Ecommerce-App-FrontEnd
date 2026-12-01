@@ -10,7 +10,7 @@ export interface OrderAddressPayload {
   locality: string;
   city: string;
   state: string;
-  country: string;
+  country?: string;
   pincode: string;
   alternatePhone?: string;
   landmark?: string;
@@ -26,6 +26,7 @@ export interface OrderItemPayload {
   sno: string;
   itemId: number;
   tagNo: string;
+  tagKey: string;
   productName: string;
   quantity: number;
   price: number;
@@ -41,9 +42,9 @@ export interface OrderItemPayload {
 export interface CreateOrderPayload {
   totalAmount: number;
   paymentMode: 'ONLINE' | 'CASH';
-  paymentStatus: 'PENDING' | 'PAID';
+  paymentStatus?: 'PENDING' | 'PAID';
   courierName?: string;
-  shippingPincode: string;
+  shippingPincode?: string;
   address: OrderAddressPayload;
   items: OrderItemPayload[];
 }

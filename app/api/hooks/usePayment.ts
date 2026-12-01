@@ -1,12 +1,9 @@
-// app/api/hooks/usePayment.ts
 import { useMutation, useQuery } from '@tanstack/react-query';
-import {
-  initiatePayment, getPaymentRedirectUrl, getPaymentStatus, verifyPayment,
-} from '../services/paymentService';
+import { createRazorpayOrder, verifyRazorpayPayment, getPaymentStatus, verifyPayment } from '../services/paymentService';
 
-export const useInitiatePayment = () => useMutation({ mutationFn: initiatePayment });
-
+export const useCreateRazorpayOrder = () => useMutation({ mutationFn: createRazorpayOrder });
+export const useVerifyRazorpayPayment = () => useMutation({ mutationFn: verifyRazorpayPayment });
 export const useVerifyPayment = (orderId?: string | number) =>
-  useQuery({ queryKey: ['verifyPayment', orderId], queryFn: () => verifyPayment(orderId!), enabled: !!orderId });
+  useQuery({ queryKey: ['verifyPayment', orderId], queryFn: () => verifyPayment(orderId!), enabled: orderId != null });
 
-export { getPaymentRedirectUrl, getPaymentStatus, verifyPayment, initiatePayment };
+export { createRazorpayOrder, verifyRazorpayPayment, getPaymentStatus, verifyPayment };

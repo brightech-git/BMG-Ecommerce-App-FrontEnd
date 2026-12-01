@@ -17,7 +17,6 @@ import { useAddresses } from '../../api/hooks/useAddresses';
 import { useProfile } from '../../api/hooks/useProfile';
 import { createOrder, CreateOrderPayload } from '../../api/services/orderService';
 import { Loader, EmptyState } from '../../components/common/StateViews';
-import WebViewWarmup from '../../components/common/WebViewWarmup';
 import { toastError } from '../../utils/toast';
 import { axiosInstance } from '../../api/axiosInstance';
 import { SHIPPING } from '../../api/endpoints';
@@ -46,8 +45,6 @@ const Checkout = () => {
 
   const [selectedId, setSelectedId] = useState<any>(null);
   const [showAllAddresses, setShowAllAddresses] = useState(false);
-  const [paymentMode, setPaymentMode] = useState<'ONLINE' | 'COD'>('ONLINE');
-  const [paymentType, setPaymentType] = useState<'CARD' | 'UPI' | 'NETBANKING'>('CARD');
   const [placing, setPlacing] = useState(false);
   const [showOrderModal, setShowOrderModal] = useState(false);
   const [orderStep, setOrderStep] = useState(0);
@@ -152,6 +149,7 @@ const Checkout = () => {
   }, [selected, totalWeightInGrams]);
 
   const placeOrder = async () => {
+    if (placing) return;
     if (!selected) {
       toastError('Please select a delivery address');
       return;
@@ -166,7 +164,7 @@ const Checkout = () => {
     }
 
     const items = checkoutProducts.map((p: any, i: number) => {
-      const itemId = Number(p.TAGKEY) || Number(p.tagKey) || Number(p.itemId) || 0;
+      const itemId = Number(p.ITEMID ?? p.itemId ?? p.ItemId ?? 0);
       const gstPer = parseFloat(String(p.GSTPer ?? p.GSTPER ?? p.gstPer ?? '0').replace('%', '')) || 0;
       let imagePath = '';
       try {
@@ -178,6 +176,7 @@ const Checkout = () => {
         sno: String(p.SNO ?? p.sno ?? String(i + 1)),
         itemId,
         tagNo: String(p.TAGNO ?? p.tagNo ?? ''),
+        tagKey: String(p.TAGKEY ?? p.tagKey ?? ''),
         productName: String(p.ITEMNAME ?? p.productName ?? p.SUBITEMNAME ?? ''),
         quantity: Number(p.quantity ?? 1),
         price: itemPrice(p),
@@ -194,44 +193,35 @@ const Checkout = () => {
     const addr = selected as any;
     const payload: CreateOrderPayload = {
       totalAmount: grandTotal,
-      paymentMode: paymentMode === 'COD' ? 'CASH' : 'ONLINE',
-      paymentStatus: 'PENDING',
-      shippingPincode: String(addr.pincode ?? ''),
+      paymentMode: 'ONLINE',
       address: {
         name: String(addr.name ?? ''),
-        mobile: String(addr.phone ?? ''),
-        addressLine1: String(addr.addressLine ?? ''),
-        addressLine: String(addr.locality ?? ''),
+        phone: String(addr.phone ?? ''),
+        pincode: String(addr.pincode ?? ''),
+        locality: String(addr.locality ?? ''),
+        addressLine: String(addr.addressLine ?? ''),
         city: String(addr.city ?? ''),
         state: String(addr.state ?? ''),
-        country: String(addr.country ?? 'India'),
-        pincode: String(addr.pincode ?? ''),
-        ...(addr.alternatePhone && { alternatePhone: String(addr.alternatePhone) }),
-        ...(addr.landmark && { landmark: String(addr.landmark) }),
-        ...(addr.isDefault != null && { isDefault: Boolean(addr.isDefault) }),
-        ...(addr.gstNumber && { gstNumber: String(addr.gstNumber) }),
-        ...(addr.companyName && { companyName: String(addr.companyName) }),
-        ...(addr.createdTime && { createdTime: String(addr.createdTime) }),
-        ...(addr.latitude && { latitude: Number(addr.latitude) }),
-        ...(addr.longitude && { longitude: Number(addr.longitude) }),
+        landmark: String(addr.landmark ?? ''),
       },
       items,
     };
     console.log('[Checkout] Placing order with payload:', JSON.stringify(payload, null, 2));
 
 
+    let stepInterval: ReturnType<typeof setInterval> | undefined;
     try {
       setPlacing(true);
       setOrderStep(0);
       setShowOrderModal(true);
       Animated.timing(fadeAnim, { toValue: 1, duration: 300, useNativeDriver: true }).start();
-      const stepInterval = setInterval(() => {
+      stepInterval = setInterval(() => {
         setOrderStep(prev => (prev < ORDER_STEPS.length - 1 ? prev + 1 : prev));
       }, 1200);
       const res: any = await createOrder(payload);
       clearInterval(stepInterval);
 
-      const orderId = res?.orderId ?? res?.data?.orderId ?? res?.id;
+      const orderId = res?.orderId ?? res?.data?.orderId ?? res?.id ?? res?.data?.id;
       if (!orderId) {
         setShowOrderModal(false);
         fadeAnim.setValue(0);
@@ -242,16 +232,9 @@ const Checkout = () => {
       setShowOrderModal(false);
       fadeAnim.setValue(0);
 
-      if (paymentMode === 'ONLINE') {
-        navigation.navigate('Payment', {
-          orderId,
-          paymentMode: 'ONLINE',
-          paymentType,
-          totalAmount: grandTotal,
-        });
-      } else {
-        navigation.navigate('PaymentStatus', { orderId, mode: 'cod' });
-      }
+      console.log('[Checkout] Created order ID:', orderId);
+
+      navigation.navigate('Payment', { orderId, paymentMode: 'ONLINE', totalAmount: grandTotal });
     } catch (e: any) {
       setShowOrderModal(false);
       fadeAnim.setValue(0);
@@ -265,6 +248,7 @@ const Checkout = () => {
         typeof errMsg === 'string' ? errMsg : JSON.stringify(errMsg)
       );
     } finally {
+      if (stepInterval !== undefined) clearInterval(stepInterval);
       setPlacing(false);
     }
   };
@@ -318,7 +302,6 @@ return (
       barStyle={isDark ? 'light-content' : 'dark-content'}
     />
 
-    <WebViewWarmup />
 
     {/* ───────────────── Order Progress Modal ───────────────── */}
     <Modal
@@ -727,125 +710,15 @@ return (
         }
       )}
 
-      {/* ───────────── Payment Method ───────────── */}
-      <Text
-        style={[
-          styles.secTitle,
-          {
-            marginTop: 20,
-            color: C.title,
-          },
-        ]}
-      >
-        Payment Method
-      </Text>
-
-      <View
-        style={[
-          styles.dropdownCard,
-          {
-            backgroundColor: C.card,
-            borderColor: COLORS.primary,
-          },
-        ]}
-      >
-        {/* Payment Header */}
+      <Text style={[styles.secTitle, { color: C.title }]}>Payment Method</Text>
+      <View style={[styles.dropdownCard, { backgroundColor: C.card, borderColor: C.borderColor }]}>
         <View style={styles.dropdownHeader}>
-          <Feather
-            name="check-circle"
-            size={18}
-            color={COLORS.primary}
-          />
-
-          <Text
-            style={[
-              styles.payLabel,
-              {
-                color: C.title,
-                flex: 1,
-              },
-            ]}
-          >
-            Online Payment
-          </Text>
-
-          <Text
-            style={[
-              styles.dropdownSub,
-              { color: C.textLight },
-            ]}
-          >
-            {paymentType === 'NETBANKING'
-              ? 'Net Banking'
-              : paymentType}
-          </Text>
+          <Feather name="shield" size={20} color={C.primary} />
+          <View style={{ flex: 1 }}>
+            <Text variant="bodyMedium" style={{ color: C.title }}>Secure payment with Razorpay</Text>
+            <Text variant="bodySmall" style={{ color: C.textLight }}>Choose UPI, card, or net banking in Razorpay checkout.</Text>
+          </View>
         </View>
-
-        <View
-          style={[
-            styles.dropdownDivider,
-            {
-              borderTopColor:
-                C.borderColor,
-            },
-          ]}
-        />
-
-        {/* Payment Options */}
-        {(
-          [
-            'CARD',
-            'UPI',
-            'NETBANKING',
-          ] as const
-        ).map((t, idx, arr) => (
-          <TouchableOpacity
-            key={t}
-            style={[
-              styles.dropdownOption,
-              idx < arr.length - 1 && {
-                borderBottomWidth:
-                  StyleSheet.hairlineWidth,
-                borderBottomColor:
-                  C.borderColor,
-              },
-            ]}
-            onPress={() =>
-              setPaymentType(t)
-            }
-          >
-            <View
-              style={[
-                styles.radioCircle,
-                {
-                  borderColor:
-                    paymentType === t
-                      ? COLORS.primary
-                      : C.textLight,
-                },
-              ]}
-            >
-              {paymentType === t && (
-                <View
-                  style={styles.radioDot}
-                />
-              )}
-            </View>
-
-            <Text
-              style={[
-                styles.dropdownOptionTxt,
-                { color: C.title },
-              ]}
-            >
-              {t === 'CARD'
-                ? '💳  Credit / Debit Card'
-                : t === 'UPI'
-                  ? '📲  UPI'
-                  : '🏦  Net Banking'}
-            </Text>
-          </TouchableOpacity>
-        ))}
       </View>
     </ScrollView>
 

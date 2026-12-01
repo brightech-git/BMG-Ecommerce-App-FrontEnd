@@ -108,11 +108,9 @@ export const ADDRESS = {
 
 // Payments
 export const PAYMENT = {
-  CREATE_LINK:   '/payment/create-payment-link',
-  INITIATE_SALE: '/payment/initiate-sale',
-  VERIFY:        '/payment/verify-payment',
-  STATUS:        '/payment/status',
-  REDIRECT_URL:  '/payment/redirect-url',
+  RAZORPAY_CREATE_ORDER: '/payment/razorpay/create-order',
+  RAZORPAY_VERIFY: '/payment/razorpay/verify',
+  RAZORPAY_STATUS: '/payment/razorpay/status/:orderId',
 };
 
 // Pincode / Shipping

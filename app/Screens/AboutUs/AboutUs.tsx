@@ -1,223 +1,149 @@
-import { ThemedText as Text } from '../../components/common/ThemedText';
-// app/Screens/AboutUs/AboutUs.tsx
-// Website page: /about — company info. Data: GET /company/all (HOME.COMPANY).
-// Files created: app/Screens/AboutUs/AboutUs.tsx
-// Files modified: homeService.ts (add getCompanyInfo), useHome.ts (add useCompanyInfo),
-//                 StackNavigator.tsx (register route), RootStackParamList.tsx (add type).
-// Navigation: accessible from Profile → "About Us" row.
-// API: useCompanyInfo() → HOME.COMPANY → /company/all
-// States: loading (Loader), error (ErrorState), populated view.
-// NOTE: root App.tsx provides SafeAreaView — use a plain View container.
-import React, { useMemo } from 'react';
-import { View, StyleSheet, ScrollView, StatusBar, TouchableOpacity, RefreshControl } from 'react-native';
+import React, { useState } from 'react';
+import { Image, ScrollView, StatusBar, StyleSheet, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
+import { ThemedText as Text } from '../../components/common/ThemedText';
+import { FONTS, RADII, SIZES, SPACING } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
-import { useCompanyInfo } from '../../api/hooks/useHome';
-import { SmartImage } from '../../components/common/SmartImage';
-import { Loader, ErrorState } from '../../components/common/StateViews';
-import { absUrl } from '../../utils/image';
 
-const Section = ({ title, children, titleColor }: { title?: string; children: React.ReactNode; titleColor?: string }) => (
-  <View style={styles.section}>
-    {!!title && <Text style={[styles.secTitle, titleColor ? { color: titleColor } : undefined]}>{title}</Text>}
-    {children}
-  </View>
-);
+const COMPANY_IMAGE = require('../../assets/images/about.png');
+const COMPANY_IMAGE_SIZE = Image.resolveAssetSource(COMPANY_IMAGE);
+const COMPANY_IMAGE_RATIO = COMPANY_IMAGE_SIZE.width / COMPANY_IMAGE_SIZE.height;
+
+const STORY = [
+  'BMG Jewellers began as a small, family-run business with a simple goal: to offer high-quality, genuine jewellery to the people of Madurai. What started as a humble endeavour has now grown into a trusted name, recognized for our dedication to craftsmanship, value, and customer care.',
+  'In a city known for its cultural richness and historic landmarks, BMG Jewellers has created a legacy of trust by offering fine jewellery that embodies both tradition and modern elegance.',
+  'Over the years, we have expanded our offerings while staying true to our core principles of fairness, transparency, and integrity. We take pride in the fact that we have built lasting relationships with our customers, many of whom continue to return to us for their special occasions and jewellery needs.',
+];
+
+const CRAFTSMANSHIP = [
+  'Our master craftsmen blend traditional techniques with contemporary design, creating pieces that honor heritage while embracing modern aesthetics. Each jewellery item is meticulously crafted with attention to every detail.',
+  'We specialize in exquisite gold jewellery, brilliant diamonds, and vibrant precious stones, ensuring that every piece meets our rigorous standards of quality and beauty.',
+  "Moreover, every item in our collection is crafted using 92.5 BIS hallmark-certified silver, ensuring purity, quality, and authenticity. This certification not only guarantees the silver's purity but also reflects our commitment to providing products that meet the highest standards in the industry.",
+];
+
+const REASONS: { icon: React.ComponentProps<typeof Feather>['name']; title: string; body: string }[] = [
+  { icon: 'award', title: 'Uncompromising Quality', body: 'We use only the finest materials and employ skilled artisans to create jewellery that stands the test of time.' },
+  { icon: 'shield', title: 'Trust & Transparency', body: "For generations, we've built relationships based on honesty, with no hidden costs or compromises." },
+  { icon: 'feather', title: 'Heritage & Innovation', body: 'We honor traditional craftsmanship while embracing innovative designs for the modern customer.' },
+];
+
+const Section = ({ title, paragraphs, lead }: { title: string; paragraphs?: string[]; lead?: string }) => {
+  const { colors: C } = useTheme();
+  return (
+    <View style={styles.section}>
+      <Text variant="h5" style={{ color: C.title }}>{title}</Text>
+      {!!lead && <Text style={[styles.body, FONTS.fontSemiBold, { color: C.title }]}>{lead}</Text>}
+      {paragraphs?.map((paragraph) => (
+        <Text key={paragraph} style={[styles.body, { color: C.text }]}>{paragraph}</Text>
+      ))}
+    </View>
+  );
+};
 
 const AboutUs = () => {
-  const { isDark, colors: C } = useTheme();
-  const navigation = useNavigation<any>();
-  const { data, isLoading, isError, refetch, isRefetching } = useCompanyInfo();
-
-  const company: any = useMemo(() => {
-    const d: any = data;
-    return d?.data ?? d?.company ?? (Array.isArray(d) ? d[0] : d) ?? {};
-  }, [data]);
-
-  const name        = company.companyName ?? company.name ?? 'BMG Jewellers';
-  const tagline     = company.tagline ?? company.subTitle ?? '';
-  const description = company.description ?? company.about ?? company.content ?? '';
-  const vision      = company.vision ?? '';
-  const mission     = company.mission ?? '';
-  const established = company.established ?? company.foundedYear ?? '';
-  const logoUrl     = company.logo ?? company.logoUrl ?? company.image ?? '';
-  const address     = company.address ?? company.companyAddress ?? '';
-  const email       = company.email ?? company.contactEmail ?? '';
-  const phone       = company.phone ?? company.contactNumber ?? company.mobile ?? '';
+  const { colors: C } = useTheme();
+  const navigation = useNavigation();
+  const { width } = useWindowDimensions();
+  const [contentWidth, setContentWidth] = useState(width);
 
   return (
     <View style={[styles.safe, { backgroundColor: C.background }]}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
+      <StatusBar barStyle={C.statusBar} backgroundColor={C.card} />
       <View style={[styles.header, { backgroundColor: C.card, borderBottomColor: C.borderColor }]}>
-        <TouchableOpacity style={styles.hBtn} onPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={styles.headerButton}
+          onPress={() => navigation.goBack()}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+        >
           <Feather name="arrow-left" size={22} color={C.title} />
         </TouchableOpacity>
-        <Text style={[styles.hTitle, { color: C.title }]}>About Us</Text>
-        <View style={styles.hBtn} />
+        <Text variant="h5" style={[styles.headerTitle, { color: C.title }]}>About Us</Text>
+        <View style={styles.headerButton} />
       </View>
 
-      {isLoading ? (
-        <Loader message="Loading..." />
-      ) : isError ? (
-        <ErrorState onRetry={refetch} />
-      ) : (
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.scroll}
-          refreshControl={
-            <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={COLORS.primary} />
-          }
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+        <View
+          style={[styles.hero, { backgroundColor: C.card }]}
+          onLayout={({ nativeEvent }) => setContentWidth(nativeEvent.layout.width)}
         >
-          {/* Hero / logo */}
-          <View style={[styles.hero, { backgroundColor: C.card, borderBottomColor: C.borderColor }]}>
-            {!!logoUrl ? (
-              <SmartImage uri={absUrl(logoUrl)} style={styles.logo} resizeMode="contain" />
-            ) : (
-              <View style={styles.logoPlaceholder}>
-                <Feather name="award" size={48} color={COLORS.primary} />
-              </View>
-            )}
-            <Text style={[styles.brandName, { color: C.title }]}>{name}</Text>
-            {!!tagline && <Text style={[styles.tagline, { color: C.textLight }]}>{tagline}</Text>}
-            {!!established && (
-              <View style={styles.estBadge}>
-                <Text style={styles.estTxt}>Est. {established}</Text>
-              </View>
-            )}
+          <Image
+            source={COMPANY_IMAGE}
+            style={[
+              styles.companyImage,
+              { width: contentWidth, height: contentWidth / COMPANY_IMAGE_RATIO, backgroundColor: C.imagePlaceholder },
+            ]}
+            resizeMode="contain"
+            accessible
+            accessibilityLabel="BMG Jewellers company"
+          />
+          <View style={styles.heroText}>
+            <Text variant="h3" style={{ color: C.title }}>BMG Jewellers</Text>
+            <Text variant="bodySmall" style={{ color: C.textLight }}>Tradition, craftsmanship & trust in Madurai</Text>
           </View>
+        </View>
 
-          {/* About / description */}
-          {!!description && (
-            <Section title="Our Story" titleColor={C.title}>
-              <Text style={[styles.bodyText, { color: C.text }]}>{description}</Text>
-            </Section>
-          )}
+        <Section title="Our Story" paragraphs={STORY} />
+        <Section title="Our Craftsmanship" paragraphs={CRAFTSMANSHIP} />
 
-          {/* Vision */}
-          {!!vision && (
-            <Section>
-              <View style={[styles.visionCard, { backgroundColor: C.card }]}>
-                <View style={styles.visionIcon}>
-                  <Feather name="eye" size={20} color={COLORS.primary} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.visionLabel}>Our Vision</Text>
-                  <Text style={[styles.visionText, { color: C.text }]}>{vision}</Text>
-                </View>
+        <View style={styles.section}>
+          <Text variant="h5" style={{ color: C.title }}>Why Choose Us</Text>
+          {REASONS.map((reason, index) => (
+            <View key={reason.title} style={[styles.reason, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderColor }]}>
+              <View style={[styles.reasonIcon, { backgroundColor: C.primaryLight }]}>
+                <Feather name={reason.icon} size={20} color={C.primary} />
               </View>
-            </Section>
-          )}
-
-          {/* Mission */}
-          {!!mission && (
-            <Section>
-              <View style={[styles.visionCard, { backgroundColor: C.card, borderLeftColor: COLORS.secondary }]}>
-                <View style={[styles.visionIcon, { backgroundColor: COLORS.secondary + '18' }]}>
-                  <Feather name="target" size={20} color={COLORS.secondary} />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.visionLabel, { color: COLORS.secondary }]}>Our Mission</Text>
-                  <Text style={[styles.visionText, { color: C.text }]}>{mission}</Text>
-                </View>
+              <View style={styles.reasonContent}>
+                <Text variant="bodyMedium" style={{ color: C.title }}>{reason.title}</Text>
+                <Text style={[styles.body, { color: C.text }]}>{reason.body}</Text>
               </View>
-            </Section>
-          )}
+            </View>
+          ))}
+        </View>
 
-          {/* Contact details from company record */}
-          {(!!address || !!email || !!phone) && (
-            <Section title="Contact" titleColor={C.title}>
-              {!!address && (
-                <View style={[styles.contactRow, { backgroundColor: C.card }]}>
-                  <Feather name="map-pin" size={16} color={COLORS.primary} />
-                  <Text style={[styles.contactTxt, { color: C.text }]}>{address}</Text>
-                </View>
-              )}
-              {!!phone && (
-                <View style={[styles.contactRow, { backgroundColor: C.card }]}>
-                  <Feather name="phone" size={16} color={COLORS.primary} />
-                  <Text style={[styles.contactTxt, { color: C.text }]}>{phone}</Text>
-                </View>
-              )}
-              {!!email && (
-                <View style={[styles.contactRow, { backgroundColor: C.card }]}>
-                  <Feather name="mail" size={16} color={COLORS.primary} />
-                  <Text style={[styles.contactTxt, { color: C.text }]}>{email}</Text>
-                </View>
-              )}
-            </Section>
-          )}
+        <Section
+          title="Our Mission"
+          lead="At BMG Jewellers, our mission is to make high-quality, beautifully designed jewellery accessible to everyone."
+          paragraphs={[
+            "We believe in offering our customers genuine products without hidden costs or extra charges. Moreover, every item in our collection is crafted using 92.5 BIS hallmark-certified silver, ensuring purity, quality, and authenticity. This certification not only guarantees the silver's purity but also reflects our commitment to providing products that meet the highest standards in the industry.",
+          ]}
+        />
+        <Section
+          title="Our Vision"
+          lead="As we continue to grow, our vision is to become a leading name in the jewellery industry, known for our unwavering commitment to quality, transparency, and customer satisfaction."
+          paragraphs={[
+            'We aim to expand our reach beyond Madurai, bringing our exceptional services and products to customers across South India and beyond, while always maintaining the same personal touch that has defined us since day one.',
+          ]}
+        />
 
-          {/* Fallback if API returned nothing useful */}
-          {!description && !vision && !mission && (
-            <Section>
-              <Text style={[styles.bodyText, { color: C.text }]}>
-                BMG Jewellers is a trusted name in fine jewellery, offering an exquisite collection of
-                gold, diamond, and precious stone ornaments crafted with unmatched artistry. We are
-                committed to quality, purity, and creating jewellery that tells your story.
-              </Text>
-            </Section>
-          )}
-        </ScrollView>
-      )}
+        <View style={[styles.promise, { backgroundColor: C.card, borderColor: C.borderColor }]}>
+          <Feather name="heart" size={24} color={C.primary} />
+          <Text variant="h5" style={{ color: C.title }}>Our Promise</Text>
+          <Text style={[styles.body, { color: C.text }]}>
+            We promise to continue delivering exceptional value, maintaining the highest standards of craftsmanship, and upholding the trust that our customers have placed in us for generations. Your satisfaction is our ultimate goal, and we strive to make every interaction with BMG Jewellers a memorable experience.
+          </Text>
+        </View>
+      </ScrollView>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  header: {
-    flexDirection: 'row', alignItems: 'center',
-    paddingHorizontal: 12, paddingVertical: 12,
-    borderBottomWidth: 1,
-  },
-  hBtn: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
-  hTitle: { flex: 1, ...FONTS.h5, ...FONTS.fontSemiBold },
-  scroll: { paddingBottom: 40 },
-  // Hero
-  hero: {
-    alignItems: 'center', paddingVertical: 32, paddingHorizontal: SIZES.padding,
-    borderBottomWidth: 1,
-  },
-  logo: { width: 120, height: 80, marginBottom: 16 },
-  logoPlaceholder: {
-    width: 96, height: 96, borderRadius: 48,
-    backgroundColor: COLORS.primaryLight,
-    alignItems: 'center', justifyContent: 'center', marginBottom: 16,
-  },
-  brandName: { ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.displaySmall, textAlign: 'center' },
-  tagline: { ...FONTS.fontSm, textAlign: 'center', marginTop: 6, fontStyle: 'italic' },
-  estBadge: {
-    marginTop: 12, backgroundColor: COLORS.primaryLight,
-    paddingHorizontal: 16, paddingVertical: 5, borderRadius: 20,
-  },
-  estTxt: { ...FONTS.fontSm, ...FONTS.fontSemiBold, color: COLORS.primary },
-  // Sections
-  section: { marginTop: 20, paddingHorizontal: SIZES.padding },
-  secTitle: { ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.subtitle, marginBottom: 10 },
-  bodyText: { ...FONTS.font, lineHeight: 24 },
-  // Vision / Mission
-  visionCard: {
-    flexDirection: 'row', gap: 12,
-    borderRadius: 14, padding: 16,
-    borderLeftWidth: 4, borderLeftColor: COLORS.primary,
-    elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.05,
-    shadowRadius: 4, shadowOffset: { width: 0, height: 2 },
-  },
-  visionIcon: {
-    width: 40, height: 40, borderRadius: 20,
-    backgroundColor: COLORS.primaryLight,
-    alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-  },
-  visionLabel: { ...FONTS.fontSm, ...FONTS.fontSemiBold, color: COLORS.primary, marginBottom: 4 },
-  visionText: { ...FONTS.fontSm, lineHeight: 20 },
-  // Contact
-  contactRow: {
-    flexDirection: 'row', gap: 10, alignItems: 'flex-start',
-    borderRadius: 12, padding: 12, marginBottom: 8,
-  },
-  contactTxt: { flex: 1, ...FONTS.fontSm, lineHeight: 20 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: SPACING.sm, paddingVertical: SPACING.sm, borderBottomWidth: StyleSheet.hairlineWidth },
+  headerButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  headerTitle: { flex: 1, textAlign: 'center' },
+  scroll: { paddingBottom: SIZES.TAB_BAR_HEIGHT + SPACING.xl },
+  hero: { overflow: 'hidden' },
+  companyImage: { alignSelf: 'center', flexShrink: 0 },
+  heroText: { padding: SPACING.lg, gap: SPACING.xs },
+  section: { marginTop: SPACING.xl, paddingHorizontal: SPACING.lg, gap: SPACING.md },
+  body: { ...FONTS.body, lineHeight: 24 },
+  reason: { flexDirection: 'row', alignItems: 'flex-start', gap: SPACING.md, paddingVertical: SPACING.md },
+  reasonIcon: { width: 40, height: 40, borderRadius: RADII.md, alignItems: 'center', justifyContent: 'center' },
+  reasonContent: { flex: 1, gap: SPACING.xs },
+  promise: { marginTop: SPACING.xl, marginHorizontal: SPACING.lg, padding: SPACING.lg, gap: SPACING.md, borderRadius: RADII.lg, borderWidth: StyleSheet.hairlineWidth },
 });
 
 export default AboutUs;

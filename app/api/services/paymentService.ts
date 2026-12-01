@@ -1,31 +1,48 @@
-// app/api/services/paymentService.ts
-// Mirrors website paymentService.jsx + paymentServiceicici.js.
 import { callApi } from '../apiClient';
 import { PAYMENT } from '../endpoints';
 
-export const createPaymentLink = (payload: any) =>
-  callApi<any, any>({ method: 'post', url: PAYMENT.CREATE_LINK, data: payload, alertOnSessionExpired: true });
+export interface RazorpayCheckoutOptions {
+  key: string;
+  order_id: string;
+  amount: number | string;
+  currency: string;
+  name: string;
+  description?: string;
+  prefill?: { name?: string; email?: string; contact?: string };
+  theme?: { color?: string };
+  notes?: Record<string, string>;
+  [key: string]: unknown;
+}
 
-/** POST /payment/initiate-sale -> { redirectURI, tranCtx } */
-export const initiatePayment = (paymentData: any) =>
-  callApi<any, any>({ method: 'post', url: PAYMENT.INITIATE_SALE, data: paymentData, alertOnSessionExpired: true });
+export interface RazorpayOrderResponse {
+  orderId: string;
+  razorpayOrderId: string;
+  checkoutOptions: RazorpayCheckoutOptions;
+}
 
-/** POST /payment/redirect-url -> returns the gateway URL as text */
-export const getPaymentRedirectUrl = (redirectURI: string, tranCtx: string) =>
-  callApi<any, any>({
-    method: 'post',
-    url: PAYMENT.REDIRECT_URL,
-    data: { redirectURI, tranCtx },
+export interface RazorpayPaymentProof {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+export const createRazorpayOrder = (orderId: string | number) =>
+  callApi<{ orderId: string }, RazorpayOrderResponse>({
+    method: 'post', url: PAYMENT.RAZORPAY_CREATE_ORDER,
+    data: { orderId: String(orderId) }, alertOnSessionExpired: true,
   });
 
-/** POST /payment/status -> transaction status for an order */
+// The server verifies the signature and payment; the SDK callback alone is not proof of payment.
+export const verifyRazorpayPayment = (proof: RazorpayPaymentProof) =>
+  callApi<RazorpayPaymentProof, any>({
+    method: 'post', url: PAYMENT.RAZORPAY_VERIFY,
+    data: proof, alertOnSessionExpired: true,
+  });
+
 export const getPaymentStatus = (orderId: string | number) =>
-  callApi<any, any>({
-    method: 'post',
-    url: PAYMENT.STATUS,
-    data: { merchantTxnNo: orderId, originalTxnNo: orderId, transactionType: 'STATUS' },
+  callApi<null, any>({
+    method: 'get',
+    url: PAYMENT.RAZORPAY_STATUS.replace(':orderId', encodeURIComponent(String(orderId))),
   });
 
-/** GET /payment/verify-payment?orderId= */
-export const verifyPayment = (orderId: string | number) =>
-  callApi<null, any>({ method: 'get', url: PAYMENT.VERIFY, params: { orderId } });
+export const verifyPayment = getPaymentStatus;

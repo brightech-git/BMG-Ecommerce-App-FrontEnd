@@ -17,8 +17,8 @@ function AppShell() {
   const { isDark, colors, isReady } = useTheme();
   if (!isReady) return null;
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
-      <StatusBar style={isDark ? 'light' : 'dark'} />
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.card }}>
+      <StatusBar style={isDark ? 'light' : 'dark'} backgroundColor={colors.card} />
       <Provider store={store}>
         <QueryClientProvider client={queryClient}>
           <ToastProvider>

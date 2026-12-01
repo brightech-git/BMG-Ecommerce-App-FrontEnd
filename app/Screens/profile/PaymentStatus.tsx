@@ -78,14 +78,12 @@ const Particle = ({ delay }: { delay: number }) => {
 type Props = StackScreenProps<RootStackParamList, 'PaymentStatus'>;
 type Result = 'success' | 'failed' | 'pending';
 
-const isSuccess = (s: any): boolean => {
-  const status = (s?.paymentStatus ?? s?.status ?? '').toUpperCase();
-  const txnStatus = (s?.payphiResponse?.txnStatus ?? s?.txnStatus ?? '').toUpperCase();
-  const txnCode = String(s?.payphiResponse?.txnResponseCode ?? s?.txnResponseCode ?? '');
-  if (status === 'PAID' || status === 'SUCCESS' || status === 'COMPLETED') return true;
-  if (txnStatus === 'SUC' || txnStatus === 'SUCCESS') return true;
-  if (txnCode === '0000' || txnCode === '00') return true;
-  return false;
+const paymentResult = (response: any): Result => {
+  const data = response?.data ?? response;
+  const status = String(data?.paymentStatus ?? data?.payment_status ?? '').toUpperCase();
+  if (['PAID', 'SUCCESS', 'COMPLETED', 'CAPTURED'].includes(status)) return 'success';
+  if (['FAILED', 'CANCELLED', 'CANCELED'].includes(status)) return 'failed';
+  return 'pending';
 };
 
 const PaymentStatus = ({ route, navigation }: Props) => {
@@ -95,7 +93,7 @@ const PaymentStatus = ({ route, navigation }: Props) => {
   const qc = useQueryClient();
   const [result, setResult] = useState<Result>(isCod ? 'success' : 'pending');
   const [loading, setLoading] = useState(!isCod);
-  const ran = useRef(false);
+  const [statusCheck, setStatusCheck] = useState(0);
 
   // Success animation values
   const scaleAnim = useRef(new Animated.Value(0)).current;
@@ -106,6 +104,7 @@ const PaymentStatus = ({ route, navigation }: Props) => {
   useEffect(() => {
     if (result === 'success') {
       qc.invalidateQueries({ queryKey: ['cart'] });
+      qc.invalidateQueries({ queryKey: ['orders'] });
       // Entrance animation sequence
       Animated.sequence([
         Animated.spring(scaleAnim, { toValue: 1, tension: 60, friction: 6, useNativeDriver: true }),
@@ -126,25 +125,31 @@ const PaymentStatus = ({ route, navigation }: Props) => {
   }, [result]);
 
   useEffect(() => {
-    if (isCod || ran.current) return;
-    ran.current = true;
-    (async () => {
-      await new Promise(r => setTimeout(r, 3000));
+    if (isCod) return;
+    let active = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let attempts = 0;
+    setLoading(true);
+    const check = async () => {
+      attempts += 1;
       try {
-        console.log('[PaymentStatus] Checking status for orderId:', orderId);
-        const s = await getPaymentStatus(orderId);
-        console.log('[PaymentStatus] RAW response:', JSON.stringify(s, null, 2));
-        const success = isSuccess(s);
-        console.log('[PaymentStatus] isSuccess result:', success);
-        setResult(success ? 'success' : 'failed');
-      } catch (e: any) {
-        console.log('[PaymentStatus] ERROR:', e?.message);
+        const response = await getPaymentStatus(orderId);
+        if (!active) return;
+        const next = paymentResult(response);
+        setResult(next);
+        if (next === 'pending' && attempts < 4) {
+          timer = setTimeout(check, 2000);
+          return;
+        }
+      } catch {
+        if (!active) return;
         setResult('pending');
-      } finally {
-        setLoading(false);
       }
-    })();
-  }, [isCod, orderId]);
+      if (active) setLoading(false);
+    };
+    void check();
+    return () => { active = false; if (timer !== undefined) clearTimeout(timer); };
+  }, [isCod, orderId, statusCheck]);
 
   const goHome = () => navigation.dispatch(CommonActions.reset({ index: 0, routes: [{ name: 'DrawerNavigation' as never }] }));
   const goOrders = () => navigation.navigate('Myorder');
@@ -214,6 +219,11 @@ const PaymentStatus = ({ route, navigation }: Props) => {
         </View>
         <Text style={[styles.title, { color: C.title }]}>{cfg.title}</Text>
         <Text style={[styles.sub, { color: C.textLight }]}>{cfg.sub}</Text>
+        {result === 'pending' && (
+          <TouchableOpacity style={styles.secondaryBtn} onPress={() => setStatusCheck(value => value + 1)}>
+            <Text style={styles.secondaryTxt}>Check payment status</Text>
+          </TouchableOpacity>
+        )}
         <TouchableOpacity style={styles.primaryBtn} onPress={goOrders}>
           <Text style={styles.primaryTxt}>View My Orders</Text>
         </TouchableOpacity>
