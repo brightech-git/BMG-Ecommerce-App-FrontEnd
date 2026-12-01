@@ -6,7 +6,7 @@ import { ThemedText as Text } from '../../components/common/ThemedText';
 // Occasion    → budget.data.shopByOccasion
 // Promo       → budget.data.heroBanner
 import React, { useMemo, useState, useCallback } from 'react';
-import { View, TouchableOpacity, StyleSheet, ScrollView, FlatList, Dimensions, StatusBar, RefreshControl, Linking, Image } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, FlatList, Dimensions, StatusBar, RefreshControl, Image } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -29,7 +29,6 @@ import { SmartImage } from '../../components/common/SmartImage';
 const { width } = Dimensions.get('window');
 const PAD = SIZES.padding;
 const GAP = 12;
-const BMG_SCHEME_URL = 'https://play.google.com/store/apps/details?id=com.bmg.bmgscheme';
 type Nav = StackNavigationProp<RootStackParamList>;
 
 /* ─── image helpers ────────────────────────────────────────────── */
@@ -410,15 +409,12 @@ const Home = () => {
             style={styles.schemeCard}
           >
             <View style={styles.schemeLeft}>
-              <Text style={styles.schemeTag}>BMG DigiSilver</Text>
-              <Text style={styles.schemeTitle}>Monthly Silver{'\n'}Savings Scheme</Text>
-              <Text style={styles.schemeDesc}>Save as little as {'₹'}1,000/month{'\n'}and get jewellery worth more!</Text>
+              <Text style={styles.schemeTag}>BMG Digi Scheme</Text>
+              <Text style={styles.schemeTitle}>Jewellery Savings{'\n'}Made Simple</Text>
+              <Text style={styles.schemeDesc}>Explore Bright, Lumpsum{'\n'}and Smart Pay plans.</Text>
               <View style={styles.schemeBtns}>
-                <TouchableOpacity style={styles.schemeBtnPrimary} onPress={() => Linking.openURL(BMG_SCHEME_URL)}>
+                <TouchableOpacity style={styles.schemeBtnPrimary} onPress={() => navigation.navigate('SavingsScheme')}>
                   <Text style={styles.schemeBtnPrimaryTxt}>Join Now</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.schemeBtnOutline} onPress={() => Linking.openURL(BMG_SCHEME_URL)}>
-                  <Text style={styles.schemeBtnOutlineTxt}>Learn More</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -648,8 +644,6 @@ const styles = StyleSheet.create({
   schemeBtns: { flexDirection: 'row', gap: 10 },
   schemeBtnPrimary: { backgroundColor: COLORS.white, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 10 },
   schemeBtnPrimaryTxt: { ...FONTS.fontSm, ...FONTS.fontBold, color: COLORS.goldDark },
-  schemeBtnOutline: { borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.6)', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 10 },
-  schemeBtnOutlineTxt: { ...FONTS.fontSm, ...FONTS.fontSemiBold, color: COLORS.white },
 });
 
 export default Home;

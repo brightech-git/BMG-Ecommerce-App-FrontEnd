@@ -1,3 +1,4 @@
+import SavingsScheme from '../Screens/SavingsScheme/SavingsScheme';
 import React, { useEffect, useState } from "react";
 import { Platform } from 'react-native';
 import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
@@ -81,11 +82,11 @@ const StackNavigator = () => {
 //  AsyncStorage.clear()
   useEffect(() => {
     (async () => {
-      if (__DEV__) {
-        // Skip maintenance/update gating entirely in development builds.
-        setInitialRoute(await resolveInitialRoute(dispatch));
-        return;
-      }
+      // if (__DEV__) {
+      //   // Skip maintenance/update gating entirely in development builds.
+      //   setInitialRoute(await resolveInitialRoute(dispatch));
+      //   return;
+      // }
 
       const [route, maintenance] = await Promise.all([
         resolveInitialRoute(dispatch),
@@ -136,6 +137,7 @@ const StackNavigator = () => {
       <Stack.Screen name={"Search"} component={Search} />
       <Stack.Screen name={"ProductDetails"} component={ProductDetails} />
       <Stack.Screen name={"Home"} component={Home} />
+      <Stack.Screen name="SavingsScheme" component={SavingsScheme} />
       <Stack.Screen name={"RecentlyViewed"} component={RecentlyViewed} />
       <Stack.Screen name={"Wishlist"} component={Wishlist} />
       <Stack.Screen name={"MyCart"} component={MyCart} />

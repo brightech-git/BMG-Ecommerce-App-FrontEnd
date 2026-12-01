@@ -54,6 +54,7 @@ export type RootStackParamList = {
     Category: undefined;
     Notifications: undefined;
     Questions: undefined;
+    SavingsScheme: undefined;
     ProductDetails: { tagKey: string };
     Writereview: undefined;
     Profile: undefined;

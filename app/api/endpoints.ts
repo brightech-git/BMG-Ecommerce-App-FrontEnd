@@ -145,6 +145,12 @@ export const APP_CONFIG = {
   MAINTENANCE: '/app-maintenance',
 };
 
+// Savings schemes use the same public service as bmgjewellers.com/scheme.
+export const SCHEME = {
+  ORIGIN: 'https://scheme.bmgjewellers.com',
+  FILTER: '/api/v1/schemedesc/filter',
+};
+
 // Product reviews
 export const REVIEW = {
   ALL:        '/reviews',
