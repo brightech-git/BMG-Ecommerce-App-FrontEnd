@@ -92,8 +92,9 @@ android {
         applicationId 'com.brightech.bmgjewellers'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 14
-        versionName "1.1.4"
+        // Generated from app.json by scripts/build-android.cjs before builds.
+        versionCode 15
+        versionName "1.1.5"
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
     }
