@@ -1,9 +1,10 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { useState } from 'react';
-import { View, StyleSheet, ActivityIndicator, Text, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS } from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
 
 type WebViewRoute = RouteProp<RootStackParamList & { WebView: { url: string; title?: string } }, 'WebView'>;
@@ -44,14 +45,14 @@ export default function WebViewComponent() {
       {error && (
         <View style={styles.overlay}>
           <Ionicons name="wifi-outline" size={40} color={COLORS.label} />
-          <Text style={[FONTS.fontRegular, { color: COLORS.label, marginTop: 8, fontSize: 14 }]}>
+          <Text style={[FONTS.fontRegular, { color: COLORS.label, marginTop: 8, fontSize: TYPE_SCALE.body }]}>
             Failed to load page
           </Text>
           <TouchableOpacity
             onPress={() => { setError(false); setLoading(true); }}
             style={styles.retryBtn}
           >
-            <Text style={[FONTS.fontMedium, { color: COLORS.white, fontSize: 14 }]}>Retry</Text>
+            <Text style={[FONTS.fontMedium, { color: COLORS.white, fontSize: TYPE_SCALE.body }]}>Retry</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -69,7 +70,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   backBtn:     { width: 40, alignItems: 'flex-start' },
-  headerTitle: { flex: 1, fontSize: 16, color: COLORS.white, textAlign: 'center' },
+  headerTitle: { flex: 1, fontSize: TYPE_SCALE.bodyLarge, color: COLORS.white, textAlign: 'center' },
   overlay: {
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',

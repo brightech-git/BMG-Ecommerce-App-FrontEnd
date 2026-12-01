@@ -1,9 +1,10 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React from 'react'
-import { View, Text, SafeAreaView, Image, TouchableOpacity, ActivityIndicator, Platform } from 'react-native'
+import { View, SafeAreaView, Image, TouchableOpacity, ActivityIndicator, Platform } from 'react-native';
 import { useTheme } from '@react-navigation/native'
 import { LinearGradient } from 'expo-linear-gradient';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
-import { COLORS, FONTS } from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { IMAGES } from '../../constants/Images';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
@@ -49,7 +50,7 @@ const Search = ({ navigation }: SearchScreenProps) => {
                 {!showResults && (
                     <>
                         <View style={{ marginTop: 30, marginBottom: 10 }}>
-                            <Text style={{ ...FONTS.Marcellus, fontSize: 20, color: colors.title }}>Categories</Text>
+                            <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.title, color: colors.title }}>Categories</Text>
                         </View>
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
                             {SearchCategories.map((cat, index) => (
@@ -70,7 +71,7 @@ const Search = ({ navigation }: SearchScreenProps) => {
                                         onPress={() => navigation.navigate('Products', { search: cat, title: cat })}
                                         style={{ backgroundColor: colors.card, height: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 10, paddingHorizontal: 25 }}
                                     >
-                                        <Text style={{ ...FONTS.fontMedium, fontSize: 13, color: colors.title }}>{cat}</Text>
+                                        <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.small, color: colors.title }}>{cat}</Text>
                                     </TouchableOpacity>
                                 </View>
                             ))}
@@ -82,15 +83,15 @@ const Search = ({ navigation }: SearchScreenProps) => {
                 {!showResults && recentSearches.length > 0 && (
                     <View style={{ marginTop: 30 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                            <Text style={{ ...FONTS.Marcellus, fontSize: 20, color: colors.title }}>Recent Searches</Text>
+                            <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.title, color: colors.title }}>Recent Searches</Text>
                             <TouchableOpacity activeOpacity={0.5} onPress={clearRecent}>
-                                <Text style={{ ...FONTS.fontMedium, fontSize: 12, color: colors.title }}>Clear All</Text>
+                                <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.caption, color: colors.title }}>Clear All</Text>
                             </TouchableOpacity>
                         </View>
                         {recentSearches.map((item, index) => (
                             <View key={index} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 5 }}>
                                 <TouchableOpacity style={{ flex: 1 }} onPress={() => setQuery(item)}>
-                                    <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>{item}</Text>
+                                    <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>{item}</Text>
                                 </TouchableOpacity>
                                 <TouchableOpacity activeOpacity={0.5} onPress={() => removeRecent(item)}>
                                     <Image
@@ -116,7 +117,7 @@ const Search = ({ navigation }: SearchScreenProps) => {
                             </View>
                         ) : products.length === 0 ? (
                             <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>No results found for "{query}"</Text>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>No results found for "{query}"</Text>
                             </View>
                         ) : (
                             <ProductList

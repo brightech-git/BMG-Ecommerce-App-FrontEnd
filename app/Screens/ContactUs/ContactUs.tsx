@@ -1,11 +1,8 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 // app/Screens/ContactUs/ContactUs.tsx
 // Shows real company info from /company/all + contact form POST /contact/submit
 import React, { useState, useEffect } from 'react';
-import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet,
-  ScrollView, StatusBar, KeyboardAvoidingView, Platform, Linking,
-  ActivityIndicator,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, StatusBar, KeyboardAvoidingView, Platform, Linking, ActivityIndicator } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS, FONTS, SIZES } from '../../constants/theme';
@@ -293,7 +290,7 @@ const styles = StyleSheet.create({
   scroll: { padding: SIZES.padding, paddingBottom: 40 },
 
   // Company info card
-  infoCard: { borderRadius: 16, padding: 16, marginBottom: 20, elevation: 2, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
+  infoCard: { borderRadius: 16, padding: 16, marginBottom: 20, elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
   companyName: { ...FONTS.h6, ...FONTS.fontSemiBold, marginBottom: 14, textAlign: 'center' },
   infoRow:    { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 12 },
   infoIconBox:{ width: 30, height: 30, borderRadius: 15, backgroundColor: COLORS.primary + '12', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },

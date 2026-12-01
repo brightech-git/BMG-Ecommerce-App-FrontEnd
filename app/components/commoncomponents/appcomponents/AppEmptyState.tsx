@@ -1,14 +1,8 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS, TYPE_SCALE } from '../../../constants/theme';
 import React, { useEffect, useRef } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Animated,
-  TouchableOpacity,
-  Image,
-  ImageSourcePropType,
-} from "react-native";
-import { useTheme } from "../../../theme";
+import { View, StyleSheet, Animated, TouchableOpacity, Image, ImageSourcePropType } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext';
 
 // ============================================================
 // TYPES
@@ -185,7 +179,7 @@ const CTAButton: React.FC<{
       activeOpacity={0.8}
     >
       {cta.icon && (
-        <Text style={{ fontSize: 16 }}>{cta.icon}</Text>
+        <Text style={{ fontSize: TYPE_SCALE.bodyLarge }}>{cta.icon}</Text>
       )}
       <Text style={[FONTS.button, btnStyle.text]}>{cta.label}</Text>
     </TouchableOpacity>

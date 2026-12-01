@@ -1,3 +1,4 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/Policy/PolicyScreen.tsx
 // Website pages: /privacy-policy, /terms-and-conditions, /refund-policy,
 //                /shipping-and-delivery, /cancellation-return, /why-choose-us, /risk-compliance.
@@ -8,13 +9,11 @@
 // Data: native RN text (static, per user choice). No API call required.
 // NOTE: root App.tsx provides SafeAreaView — use a plain View container.
 import React from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, StatusBar, TouchableOpacity,
-} from 'react-native';
+import { View, StyleSheet, ScrollView, StatusBar, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 
 export type PolicyType =
@@ -298,7 +297,7 @@ const styles = StyleSheet.create({
   scroll:      { padding: SIZES.padding, paddingBottom: 48 },
   lastUpdated: { ...FONTS.fontXs, marginBottom: 20, fontStyle: 'italic' },
   section:     { marginBottom: 20 },
-  heading:     { fontFamily: 'MarcellusRegular', fontSize: 16, marginBottom: 8 },
+  heading:     { ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.bodyLarge, marginBottom: 8 },
   body:        { ...FONTS.fontSm, lineHeight: 22 },
 });
 

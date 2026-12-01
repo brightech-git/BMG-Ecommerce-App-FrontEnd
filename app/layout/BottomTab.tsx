@@ -1,6 +1,7 @@
+import { ThemedText as Text } from '../components/common/ThemedText';
 import { useEffect, useRef, useState } from 'react';
-import { Image, Platform, TouchableOpacity, View, Animated, Text, Dimensions, StyleSheet } from 'react-native';
-import { COLORS, SIZES, FONTS } from '../constants/theme';
+import { Image, Platform, TouchableOpacity, View, Animated, Dimensions, StyleSheet } from 'react-native';
+import { COLORS, SIZES, FONTS, TYPE_SCALE } from '../constants/theme';
 import { useTheme } from '@react-navigation/native';
 import { GlobalStyleSheet } from '../constants/StyleSheet';
 import {
@@ -173,7 +174,7 @@ const BottomTab = ({ state, descriptors, navigation }: Props) => {
                                     </View>
                                 </Animated.View>
                                 {isFocused && (
-                                    <Text style={{ ...FONTS.fontMedium, color: colors.title, fontSize: 11, zIndex: 15 }}>
+                                    <Text style={{ ...FONTS.fontMedium, color: colors.title, fontSize: TYPE_SCALE.smallLabel, zIndex: 15 }}>
                                         {label === 'MyCart' ? 'Cart' : label}
                                     </Text>
                                 )}
@@ -195,9 +196,9 @@ const styles = StyleSheet.create({
         paddingHorizontal: 3,
     },
     badgeTxt: {
-        color: '#fff',
-        fontSize: 9,
-        fontWeight: '700',
+        color: COLORS.white,
+        fontSize: TYPE_SCALE.tiny,
+        ...FONTS.fontBold,
         lineHeight: 12,
     },
 });

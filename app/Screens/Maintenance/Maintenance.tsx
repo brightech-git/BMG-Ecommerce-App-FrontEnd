@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, StatusBar } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ActivityIndicator, StatusBar } from 'react-native';
 import { CommonActions } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { Feather } from '@expo/vector-icons';
@@ -7,7 +8,7 @@ import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
 import { resolveInitialRoute } from '../../Navigations/resolveInitialRoute';
 import { getAppMaintenanceConfig } from '../../api/services/appConfigService';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 
 type Props = StackScreenProps<RootStackParamList, 'Maintenance'>;
@@ -67,7 +68,7 @@ const styles = StyleSheet.create({
   title:     { ...FONTS.h4, ...FONTS.fontSemiBold, marginBottom: 10, textAlign: 'center' },
   message:   { ...FONTS.font, textAlign: 'center', lineHeight: 22, marginBottom: 32 },
   retryBtn:  { paddingHorizontal: 40, paddingVertical: 14, borderRadius: 14, minWidth: 140, alignItems: 'center' },
-  retryTxt:  { ...FONTS.font, ...FONTS.fontSemiBold, fontSize: 16 },
+  retryTxt:  { ...FONTS.font, ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.bodyLarge },
 });
 
 export default Maintenance;

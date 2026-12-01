@@ -1,5 +1,7 @@
+import { COLORS } from '../../constants/theme';
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 
 import { useTheme } from '@react-navigation/native';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
@@ -17,7 +19,7 @@ export const Sharebtn = (props) => {
             onPress={onPress}
         >
             <View
-                style={[GlobalStyleSheet.followbtn, { backgroundColor: theme.dark ? 'rgba(255,255,255,.1)' : white === true ? '#fff' : '#EFF3FA' }]}
+                style={[GlobalStyleSheet.followbtn, { backgroundColor: theme.dark ? 'rgba(255,255,255,.1)' : white === true ? COLORS.white : '#EFF3FA' }]}
             >
                 <Text style={[GlobalStyleSheet.sharebtnTxt, { color: colors.title }]}>{title}</Text>
             </View>

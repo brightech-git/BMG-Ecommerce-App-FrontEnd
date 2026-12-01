@@ -1,11 +1,10 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppModal.tsx
 import React, { useEffect, useRef } from 'react';
-import {
-  View, Text, TouchableWithoutFeedback, StyleSheet,
-  Animated, Dimensions, Modal, TouchableOpacity,
-} from 'react-native';
+import { View, TouchableWithoutFeedback, StyleSheet, Animated, Dimensions, Modal, TouchableOpacity } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 const { width, height } = Dimensions.get('window');
 

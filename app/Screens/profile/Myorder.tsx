@@ -1,12 +1,9 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 // app/Screens/profile/Myorder.tsx
 // Full order list: status tabs, time filter, search, active filter chips, pagination.
 // API: GET /order/history?status=&days=&page=&size=
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet, FlatList,
-  StatusBar, ScrollView, RefreshControl, TextInput,
-  ActivityIndicator,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, FlatList, StatusBar, ScrollView, RefreshControl, ActivityIndicator } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -462,7 +459,7 @@ const styles = StyleSheet.create({
   clearAllTxt: { ...FONTS.fontXs, ...FONTS.fontSemiBold, color: COLORS.danger },
 
   // Order card
-  card:    { borderRadius: 16, padding: 14, marginBottom: 24, elevation: 2, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
+  card:    { borderRadius: 16, padding: 14, marginBottom: 24, elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
   cardHead:{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 },
   oid:     { ...FONTS.font, ...FONTS.fontSemiBold },
   date:    { ...FONTS.fontXs, marginTop: 2 },

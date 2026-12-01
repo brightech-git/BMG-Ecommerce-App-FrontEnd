@@ -1,16 +1,13 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 // app/Screens/profile/DeleteAccount.tsx
 import React, { useState } from 'react';
-import {
-  View, Text, TextInput, TouchableOpacity,
-  StyleSheet, StatusBar, KeyboardAvoidingView,
-  Platform, ScrollView, Alert,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, StatusBar, KeyboardAvoidingView, Platform, ScrollView, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { CommonActions } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS, SIZES } from '../../constants/theme';
+import { FONTS, SIZES, TYPE_SCALE, COLORS } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useDeleteAccount } from '../../api/hooks/useDeleteAccount';
 import { logout } from '../../redux/reducer/authReducer';
@@ -133,19 +130,19 @@ const styles = StyleSheet.create({
   body:       { padding: SIZES.padding, gap: 16, paddingBottom: 40 },
 
   warnBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: 12 },
-  warnTxt:    { flex: 1, ...FONTS.fontSm, lineHeight: 18, fontWeight: '600' },
+  warnTxt:    { flex: 1, ...FONTS.fontSm, lineHeight: 18, ...FONTS.fontSemiBold },
 
-  card:       { borderRadius: 16, padding: 16, gap: 10, elevation: 1, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
+  card:       { borderRadius: 16, padding: 16, gap: 10, elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
   cardTitle:  { ...FONTS.fontSm, ...FONTS.fontSemiBold, marginBottom: 4 },
   consequenceRow: { flexDirection: 'row', gap: 8 },
   consequenceTxt: { flex: 1, ...FONTS.fontSm, lineHeight: 19 },
 
   fieldWrap:  { gap: 8 },
-  label:      { ...FONTS.fontXs, fontWeight: '600', letterSpacing: 0.3 },
+  label:      { ...FONTS.fontXs, ...FONTS.fontSemiBold, letterSpacing: 0.3 },
   input:      { borderWidth: 1, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12, ...FONTS.font },
 
-  deleteBtn:  { borderRadius: 14, paddingVertical: 16, alignItems: 'center', elevation: 2, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
-  deleteTxt:  { color: '#fff', ...FONTS.font, ...FONTS.fontSemiBold, fontSize: 16 },
+  deleteBtn:  { borderRadius: 14, paddingVertical: 16, alignItems: 'center', elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.1, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
+  deleteTxt:  { color: COLORS.white, ...FONTS.font, ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.bodyLarge },
 });
 
 export default DeleteAccount;

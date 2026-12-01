@@ -1,5 +1,6 @@
 import 'react-native-gesture-handler';
 import { useFonts } from 'expo-font';
+import { FONT_ASSETS, FONTS } from './app/constants/theme';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
@@ -13,9 +14,10 @@ import { ThemeProvider, useTheme } from './app/context/ThemeContext';
 
 // Inner component so useTheme() can read the Provider above it
 function AppShell() {
-  const { isDark } = useTheme();
+  const { isDark, colors, isReady } = useTheme();
+  if (!isReady) return null;
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <Provider store={store}>
         <QueryClientProvider client={queryClient}>
@@ -29,15 +31,8 @@ function AppShell() {
 }
 
 export default function App() {
-  const [loaded] = useFonts({
-    JostBold:        require('./app/assets/fonts/Jost-Bold.ttf'),
-    JostSemiBold:    require('./app/assets/fonts/Jost-SemiBold.ttf'),
-    JostLight:       require('./app/assets/fonts/Jost-Light.ttf'),
-    JostMedium:      require('./app/assets/fonts/Jost-Medium.ttf'),
-    JostRegular:     require('./app/assets/fonts/Jost-Regular.ttf'),
-    JostExtraLight:  require('./app/assets/fonts/Jost-ExtraLight.ttf'),
-    MarcellusRegular: require('./app/assets/fonts/Marcellus-Regular.ttf'),
-  });
+  const [loaded, fontError] = useFonts(FONT_ASSETS);
+  if (fontError) throw fontError;
 
   if (!loaded) return null;
 
@@ -46,7 +41,7 @@ export default function App() {
       <ThemeProvider>
         <AppShell />
       </ThemeProvider>
-      <FlashMessage position="top" floating />
+      <FlashMessage position="top" floating titleStyle={FONTS.fontSemiBold} textStyle={FONTS.fontRegular} />
     </SafeAreaProvider>
   );
 }

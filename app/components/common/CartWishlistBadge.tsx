@@ -1,13 +1,14 @@
+import { ThemedText as Text } from './ThemedText';
 // app/components/common/CartWishlistBadge.tsx
 // Reusable cart + wishlist icon pair with live count badges.
 // Drop into any header's right side. Both icons navigate to their screens.
 import React from 'react';
-import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { useCart } from '../../api/hooks/useCart';
 import { useWishlist } from '../../api/hooks/useWishlist';
-import { COLORS } from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 
 type Props = { iconColor?: string };
 
@@ -47,7 +48,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.danger,
     alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3,
   },
-  badgeTxt: { color: '#fff', fontSize: 9, fontWeight: '800', lineHeight: 13 },
+  badgeTxt: { color: COLORS.white, fontSize: TYPE_SCALE.tiny, ...FONTS.fontExtraBold, lineHeight: 13 },
 });
 
 export default CartWishlistBadge;

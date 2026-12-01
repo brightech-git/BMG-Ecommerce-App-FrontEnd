@@ -1,9 +1,10 @@
-import { View, Text, SafeAreaView, Image, TouchableOpacity } from 'react-native'
+import { ThemedText as Text } from '../../components/common/ThemedText';
+import { View, SafeAreaView, Image, TouchableOpacity } from 'react-native';
 import React from 'react'
 import { useTheme } from '@react-navigation/native'
 import Header from '../../layout/Header';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
-import {  FONTS, COLORS } from '../../constants/theme';
+import { FONTS, COLORS, TYPE_SCALE } from '../../constants/theme';
 import { ScrollView } from 'react-native-gesture-handler';
 import { IMAGES } from '../../constants/Images';
 import { StackScreenProps } from '@react-navigation/stack';
@@ -132,12 +133,12 @@ const Chat = ({ navigation } : ChatScreenProps) => {
                                         source={data.image}
                                     />
                                     <View>
-                                        <Text style={{ ...FONTS.Marcellus, fontSize: 18, color: colors.title }}>{data.title}</Text>
-                                        <Text style={{ ...FONTS.fontRegular, fontSize: 13, color: colors.title }}>{data.message}</Text>
+                                        <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.subtitle, color: colors.title }}>{data.title}</Text>
+                                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.small, color: colors.title }}>{data.message}</Text>
                                     </View>
                                 </View>
                                 <View>
-                                    <Text style={{ ...FONTS.fontRegular, fontSize: 14, color: '#8C8C8C' }}>{data.time}</Text>
+                                    <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.body, color: '#8C8C8C' }}>{data.time}</Text>
                                 </View>
                                 {data.hasstory ?
 

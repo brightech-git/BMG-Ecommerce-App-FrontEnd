@@ -1,3 +1,4 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/Home/Home.tsx
 // Modern app-first Home — all sections driven from useBudgetBanners() + rate/product hooks.
 // Categories  → budget.data.bmgWorld
@@ -5,17 +6,14 @@
 // Occasion    → budget.data.shopByOccasion
 // Promo       → budget.data.heroBanner
 import React, { useMemo, useState, useCallback } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet, ScrollView,
-  FlatList, Dimensions, StatusBar, RefreshControl, Linking, Image,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, FlatList, Dimensions, StatusBar, RefreshControl, Linking, Image } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useSelector } from 'react-redux';
 import { LinearGradient } from 'expo-linear-gradient';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS, SIZES } from '../../constants/theme';
+import { FONTS, SIZES, TYPE_SCALE, COLORS } from '../../constants/theme';
 import { IMAGES } from '../../constants/Images';
 import { useTheme, ThemeColors } from '../../context/ThemeContext';
 import { useTodayRate } from '../../api/hooks/useRate';
@@ -145,7 +143,7 @@ const ProductCard = ({ item, onPress, C }: { item: any; onPress: () => void; C: 
 /* ─── main component ───────────────────────────────────────────── */
 const Home = () => {
   const navigation = useNavigation<Nav>();
-  const { colors: C } = useTheme();
+  const { colors: C, isDark } = useTheme();
 
   const user = useSelector((s: any) => s.auth?.user);
   const firstName = (user?.username || user?.name || '').split(' ')[0] || 'there';
@@ -171,12 +169,12 @@ const Home = () => {
       occasionImgs: (d.shopByOccasion?.images ?? []) as any[],
       heroImgs:     (d.heroBanner?.images ?? []).slice(0, 2) as any[],
       offerImgs:    (d.offerBanner?.images ?? []) as any[],
-      offerBg:      (d.offerBanner?.backgroundColor ?? '#fef3db') as string,
+      offerBg:      (isDark ? C.offerBackground : (d.offerBanner?.backgroundColor ?? C.offerBackground)) as string,
       offerTitle:   (d.offerBanner?.title ?? 'Exclusive Offers') as string,
       genderImgs:   (d.ShopByGender?.images ?? []) as any[],
       genderTitle:  (d.ShopByGender?.title ?? 'Shop by Gender') as string,
     };
-  }, [budget.data]);
+  }, [budget.data, isDark, C.offerBackground]);
 
   const arrivals = useMemo(() => asArray(newArrivals.data).slice(0, 12), [newArrivals.data]);
   const trend = useMemo(() => asArray(trending.data).slice(0, 12), [trending.data]);
@@ -265,7 +263,7 @@ const Home = () => {
           <View style={[styles.rateCard, { backgroundColor: C.card }]}>
             <View style={styles.rateCardLeft}>
               <View style={[styles.rateIconWrap, { backgroundColor: 'rgba(201,177,93,0.15)' }]}>
-                <MaterialCommunityIcons name="gold" size={22} color="#C9B15D" />
+                <MaterialCommunityIcons name="gold" size={22} color={COLORS.gold} />
               </View>
               <View>
                 <Text style={[styles.rateLabel, { color: C.textLight }]}>Gold (22K)</Text>
@@ -277,7 +275,7 @@ const Home = () => {
             <View style={[styles.rateDivider, { backgroundColor: C.borderColor }]} />
             <View style={styles.rateCardRight}>
               <View style={[styles.rateIconWrap, { backgroundColor: 'rgba(148,163,184,0.15)' }]}>
-                <MaterialCommunityIcons name="shimmer" size={22} color="#94A3B8" />
+                <MaterialCommunityIcons name="shimmer" size={22} color={COLORS.silver} />
               </View>
               <View>
                 <Text style={[styles.rateLabel, { color: C.textLight }]}>Silver</Text>
@@ -288,7 +286,7 @@ const Home = () => {
             </View>
             <View style={[styles.rateLiveChip, { backgroundColor: 'rgba(21,158,66,0.12)' }]}>
               <View style={styles.rateDot} />
-              <Text style={[styles.rateLiveTxt, { color: '#159E42' }]}>Live</Text>
+              <Text style={[styles.rateLiveTxt, { color: COLORS.success }]}>Live</Text>
             </View>
           </View>
         )}
@@ -354,7 +352,7 @@ const Home = () => {
                   style={[styles.suggestArrow, { backgroundColor: C.primary }]}
                   onPress={() => navigation.navigate('Products', { title: 'Suggested for You' })}
                 >
-                  <Feather name="arrow-right" size={13} color="#fff" />
+                  <Feather name="arrow-right" size={13} color={COLORS.white} />
                 </TouchableOpacity>
               </View>
 
@@ -407,7 +405,7 @@ const Home = () => {
         {/* ── Savings / Scheme Card ──────────────────────────── */}
         <View style={styles.schemeOuter}>
           <LinearGradient
-            colors={['#C9B15D', '#A0893A']}
+            colors={[COLORS.gold, COLORS.goldDark]}
             start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
             style={styles.schemeCard}
           >
@@ -568,14 +566,14 @@ const styles = StyleSheet.create({
   headerIcons: { flexDirection: 'row', gap: 6 },
   iconBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   badge: { position: 'absolute', top: 0, right: 0, width: 15, height: 15, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-  badgeTxt: { fontSize: 8, fontWeight: '800', color: '#fff' },
+  badgeTxt: { fontSize: TYPE_SCALE.micro, ...FONTS.fontExtraBold, color: COLORS.white },
 
   // Search bar
   searchBar: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: PAD, marginTop: 14, marginBottom: 4, paddingHorizontal: 14, paddingVertical: 11, borderRadius: 14, borderWidth: 1 },
   searchPlaceholder: { ...FONTS.fontSm, flex: 1 },
 
   // Rate card
-  rateCard: { flexDirection: 'row', alignItems: 'center', marginHorizontal: PAD, marginTop: 16, borderRadius: 18, padding: 16, elevation: 3, shadowColor: '#000', shadowOpacity: 0.07, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, position: 'relative' },
+  rateCard: { flexDirection: 'row', alignItems: 'center', marginHorizontal: PAD, marginTop: 16, borderRadius: 18, padding: 16, elevation: 3, shadowColor: COLORS.black, shadowOpacity: 0.07, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, position: 'relative' },
   rateCardLeft: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
   rateCardRight: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
   rateDivider: { width: 1, height: 36, marginHorizontal: 12 },
@@ -584,8 +582,8 @@ const styles = StyleSheet.create({
   rateValue: { ...FONTS.h6, ...FONTS.fontBold },
   rateUnit: { ...FONTS.fontXs, ...FONTS.fontSemiBold },
   rateLiveChip: { position: 'absolute', top: 10, right: 12, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 20 },
-  rateDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#159E42' },
-  rateLiveTxt: { ...FONTS.fontXs, fontWeight: '700' },
+  rateDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: COLORS.success },
+  rateLiveTxt: { ...FONTS.fontXs, ...FONTS.fontBold },
 
   // Section header
   secHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: PAD, paddingTop: 22, paddingBottom: 10 },
@@ -601,16 +599,16 @@ const styles = StyleSheet.create({
 
   // Image cards (budget / occasion)
   imgList: { paddingHorizontal: PAD, gap: GAP },
-  imgCard: { borderRadius: 14, overflow: 'hidden', elevation: 2, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
+  imgCard: { borderRadius: 14, overflow: 'hidden', elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.08, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
   imgCardPlaceholder: { flex: 1 },
 
   // Standard product cards (New Arrivals, Trending, Recently Viewed)
   cardList: { paddingHorizontal: PAD, gap: GAP },
-  pCard: { width: CARD_W, borderRadius: 16, overflow: 'hidden', elevation: 2, shadowColor: '#000', shadowOpacity: 0.07, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
+  pCard: { width: CARD_W, borderRadius: 16, overflow: 'hidden', elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.07, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
   pImgWrap: { position: 'relative' },
   pImg: { width: CARD_W, height: CARD_W },
   offerPill: { position: 'absolute', top: 8, left: 8, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6 },
-  offerPillTxt: { ...FONTS.fontXs, fontWeight: '700' },
+  offerPillTxt: { ...FONTS.fontXs, ...FONTS.fontBold },
   pInfo: { padding: 10, gap: 3 },
   pName: { ...FONTS.fontSm, ...FONTS.fontSemiBold, lineHeight: 17 },
   pSub: { ...FONTS.fontXs },
@@ -619,7 +617,7 @@ const styles = StyleSheet.create({
   pOrig: { ...FONTS.fontXs, textDecorationLine: 'line-through' },
 
   // Suggested for You — single mixed card
-  suggestCard: { marginHorizontal: PAD, marginTop: 6, borderRadius: 16, overflow: 'hidden', elevation: 3, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 2 } },
+  suggestCard: { marginHorizontal: PAD, marginTop: 6, borderRadius: 16, overflow: 'hidden', elevation: 3, shadowColor: COLORS.black, shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 2 } },
   suggestCardHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingVertical: 12 },
   suggestCardTitle: { ...FONTS.h6, ...FONTS.fontBold },
   suggestArrow: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
@@ -628,8 +626,8 @@ const styles = StyleSheet.create({
   suggestImgWrap: { width: '100%', borderRadius: 8, overflow: 'hidden' },
   suggestImg: { width: '100%', height: 120, borderRadius: 8 },
   suggestBadge: { position: 'absolute', top: 4, left: 4, paddingHorizontal: 5, paddingVertical: 2, borderRadius: 4 },
-  suggestBadgeTxt: { ...FONTS.fontXs, fontWeight: '800', color: '#fff' },
-  suggestCatLabel: { ...FONTS.fontXs, fontWeight: '700', marginTop: 6, letterSpacing: 0.3 },
+  suggestBadgeTxt: { ...FONTS.fontXs, ...FONTS.fontExtraBold, color: COLORS.white },
+  suggestCatLabel: { ...FONTS.fontXs, ...FONTS.fontBold, marginTop: 6, letterSpacing: 0.3 },
   suggestItemName: { ...FONTS.fontXs, ...FONTS.fontSemiBold, marginTop: 2, lineHeight: 14, color: '#444' },
   suggestItemPrice: { ...FONTS.fontSm, ...FONTS.fontBold, marginTop: 3 },
 
@@ -640,18 +638,18 @@ const styles = StyleSheet.create({
   genderGrid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: PAD, gap: GAP, marginBottom: 4 },
 
   // Savings scheme card
-  schemeOuter: { marginHorizontal: PAD, marginTop: 22, borderRadius: 20, overflow: 'hidden', elevation: 4, shadowColor: '#C9B15D', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
+  schemeOuter: { marginHorizontal: PAD, marginTop: 22, borderRadius: 20, overflow: 'hidden', elevation: 4, shadowColor: COLORS.gold, shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
   schemeCard: { flexDirection: 'row', padding: 22, minHeight: 170 },
   schemeLeft: { flex: 1 },
   schemeRight: { width: 90, alignItems: 'center', justifyContent: 'center', position: 'relative' },
-  schemeTag: { fontSize: 9, fontWeight: '800', color: 'rgba(255,255,255,0.7)', letterSpacing: 1.5, marginBottom: 6 },
-  schemeTitle: { ...FONTS.h5, ...FONTS.fontBold, color: '#fff', lineHeight: 26, marginBottom: 8 },
+  schemeTag: { fontSize: TYPE_SCALE.tiny, ...FONTS.fontExtraBold, color: 'rgba(255,255,255,0.7)', letterSpacing: 1.5, marginBottom: 6 },
+  schemeTitle: { ...FONTS.h5, ...FONTS.fontBold, color: COLORS.white, lineHeight: 26, marginBottom: 8 },
   schemeDesc: { ...FONTS.fontSm, color: 'rgba(255,255,255,0.8)', lineHeight: 18, marginBottom: 16 },
   schemeBtns: { flexDirection: 'row', gap: 10 },
-  schemeBtnPrimary: { backgroundColor: '#fff', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 10 },
-  schemeBtnPrimaryTxt: { ...FONTS.fontSm, ...FONTS.fontBold, color: '#A0893A' },
+  schemeBtnPrimary: { backgroundColor: COLORS.white, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 10 },
+  schemeBtnPrimaryTxt: { ...FONTS.fontSm, ...FONTS.fontBold, color: COLORS.goldDark },
   schemeBtnOutline: { borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.6)', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 10 },
-  schemeBtnOutlineTxt: { ...FONTS.fontSm, ...FONTS.fontSemiBold, color: '#fff' },
+  schemeBtnOutlineTxt: { ...FONTS.fontSm, ...FONTS.fontSemiBold, color: COLORS.white },
 });
 
 export default Home;

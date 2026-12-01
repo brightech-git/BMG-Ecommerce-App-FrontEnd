@@ -1,10 +1,6 @@
+import { ThemedText as Text } from './common/ThemedText';
 import React from "react";
-import {
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View
-} from "react-native";
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { COLORS, FONTS, SIZES } from "../constants/theme";
 import { useTheme } from "@react-navigation/native";
 

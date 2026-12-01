@@ -1,9 +1,9 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppRadio.tsx
 import React, { useRef, useEffect } from 'react';
-import {
-  View, Text, TouchableOpacity, Animated, StyleSheet, ViewStyle,
-} from 'react-native';
-import { useTheme } from '../../../theme';
+import { View, TouchableOpacity, Animated, StyleSheet, ViewStyle } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext';
 
 // ── Single radio button ──────────────────────────
 type RadioItemProps = {

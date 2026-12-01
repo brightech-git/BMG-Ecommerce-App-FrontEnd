@@ -1,3 +1,4 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/profile/Payment.tsx
 // Website: /payment/:orderId. Online flow:
 //   /payment/initiate-sale -> { redirectURI, tranCtx, responseCode }
@@ -6,7 +7,7 @@
 // Payload mirrors the proven working version: payType:0 + customerEmailID/MobileNo
 // + paymentMode + cardType/upiApp/bankCode.
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
 import { WebView, WebViewNavigation } from 'react-native-webview';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';

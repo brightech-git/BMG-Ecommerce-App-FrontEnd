@@ -6,6 +6,7 @@ import {
 } from '@react-navigation/native';
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { View } from "react-native";
+import { NAVIGATION_FONTS } from '../constants/theme';
 import StackNavigator from "./StackNavigator";
 import PersistentBottomTab from "../layout/PersistentBottomTab";
 import { navigationRef } from "./navigationRef";
@@ -36,8 +37,11 @@ const Routes = () => {
   const theme = {
     ...(isDark ? NavigationDarkTheme : NavigationDefaultTheme),
     dark: isDark,
+    fonts: NAVIGATION_FONTS,
     colors: {
       ...(isDark ? NavigationDarkTheme.colors : NavigationDefaultTheme.colors),
+      primary: C.primary,
+      notification: C.danger,
       background: C.background,
       card:       C.card,
       text:       C.text,

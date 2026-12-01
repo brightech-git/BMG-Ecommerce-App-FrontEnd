@@ -1,11 +1,10 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppButton.tsx
 import React, { useRef } from 'react';
-import {
-  TouchableOpacity, Text, StyleSheet, Animated,
-  ActivityIndicator, View, ViewStyle, TextStyle,
-} from 'react-native';
+import { TouchableOpacity, StyleSheet, Animated, ActivityIndicator, View, ViewStyle, TextStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'gold';
 export type ButtonSize    = 'sm' | 'md' | 'lg';

@@ -1,8 +1,9 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { Image, Text, View } from 'react-native';
+import { Image, View } from 'react-native';
 import {Feather} from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
-import { FONTS } from '../../constants/theme';
+import { FONTS, TYPE_SCALE } from '../../constants/theme';
 import Button from '../Button/Button';
 import { IMAGES } from '../../constants/Images';
 
@@ -82,7 +83,7 @@ const PricingStyle2 = () => {
                     <Text style={{ ...FONTS.h4, color: colors.title, marginBottom: 5 }}>Free</Text>
                     <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginBottom: 5 }}>
                         <Text style={{ ...FONTS.h2, lineHeight: 35, color: colors.title }}>$0</Text>
-                        <Text style={{ ...FONTS.font, ...FONTS.fontBold, fontSize: 16, color: colors.title, marginBottom: 5, marginLeft: 3 }}>/month</Text>
+                        <Text style={{ ...FONTS.font, ...FONTS.fontBold, fontSize: TYPE_SCALE.bodyLarge, color: colors.title, marginBottom: 5, marginLeft: 3 }}>/month</Text>
                     </View>
                     <Text style={{ ...FONTS.font, textAlign: 'center', color: colors.text, marginBottom: 20 }}>All the basics for bussinesses that are just getting started</Text>
                     <Button

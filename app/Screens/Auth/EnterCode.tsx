@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '@react-navigation/native';
-import { View, Text, SafeAreaView, Image, TouchableOpacity, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
-import { COLORS, FONTS } from '../../constants/theme';
+import { View, SafeAreaView, Image, TouchableOpacity, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
 import Button from '../../components/Button/Button';
 import CustomInput from '../../components/Input/CustomInput';
@@ -101,7 +102,7 @@ const EnterCode = ({ navigation, route }: Props) => {
                         <View style={{ width: 600, height: 500, backgroundColor: '#360F00', borderRadius: 250, position: 'absolute', opacity: .8 }} />
                     </View>
                     <View style={{ position: 'absolute', top: 30, left: 20 }}>
-                        <Text style={{ ...FONTS.Marcellus, fontSize: 28, color: COLORS.white }}>Enter One Time{"\n"}Password (OTP)</Text>
+                        <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.display, color: COLORS.white }}>Enter One Time{"\n"}Password (OTP)</Text>
                     </View>
                 </View>
                 <View style={[GlobalStyleSheet.container, { paddingTop: 0, marginTop: -150, flex: 1 }]}>
@@ -117,12 +118,12 @@ const EnterCode = ({ navigation, route }: Props) => {
                         }]}
                     >
                         <View style={{ backgroundColor: colors.card, padding: 30, borderRadius: 40, paddingBottom: 50 }}>
-                            <Text style={{ ...FONTS.Marcellus, fontSize: 20, color: colors.title, lineHeight: 28 }}>
+                            <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.title, color: colors.title, lineHeight: 28 }}>
                                 OTP Sent To{' '}
                                 <Text style={{ color: '#C37B5F' }}>{contactNumber}</Text>
                             </Text>
                             <View style={{ marginBottom: 10, marginTop: 20 }}>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title, paddingLeft: 10 }}>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title, paddingLeft: 10 }}>
                                     OTP<Text style={{ color: '#FF0000' }}>*</Text>
                                 </Text>
                                 <View style={{ alignItems: 'center', width: '100%' }}>
@@ -133,7 +134,7 @@ const EnterCode = ({ navigation, route }: Props) => {
                                         setIsPinReady={setIsPinReady}
                                     />
                                     <View style={{ flexDirection: 'row', marginTop: 10 }}>
-                                        <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>If you don't receive code! </Text>
+                                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>If you don't receive code! </Text>
                                         <TouchableOpacity onPress={handleResend} disabled={resendLoading || timer > 0}>
                                             {resendLoading
                                                 ? <ActivityIndicator size={16} color={COLORS.danger} />
@@ -146,7 +147,7 @@ const EnterCode = ({ navigation, route }: Props) => {
                                 </View>
                             </View>
                             <View style={{ marginBottom: 10, marginTop: 10 }}>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>
                                     New Password<Text style={{ color: '#FF0000' }}>*</Text>
                                 </Text>
                                 <CustomInput
@@ -156,7 +157,7 @@ const EnterCode = ({ navigation, route }: Props) => {
                                 />
                             </View>
                             <View style={{ marginBottom: 10 }}>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>
                                     Confirm Password<Text style={{ color: '#FF0000' }}>*</Text>
                                 </Text>
                                 <CustomInput
@@ -182,7 +183,7 @@ const EnterCode = ({ navigation, route }: Props) => {
                 </View>
                 <View style={{ paddingBottom: 15 }}>
                     <View style={{ alignItems: 'center', flexDirection: 'row', justifyContent: 'center' }}>
-                        <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>Back To </Text>
+                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>Back To </Text>
                         <TouchableOpacity onPress={() => navigation.navigate('SignIn')}>
                             <Text style={{ ...FONTS.fontMedium, borderBottomWidth: 1, borderBottomColor: colors.title, color: colors.title }}>
                                 Sign In

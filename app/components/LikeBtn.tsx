@@ -33,7 +33,7 @@ const LikeBtn = ({heartwhite,onPress,inWishlist,id} : Props) => {
            {inWishlist().includes(id) ?
                 <FontAwesome size={20} color={ COLORS.primary} name="heart" />
                 :
-                <FontAwesome size={20} color={heartwhite ? COLORS.white :theme.dark ? '#fff': '#F2E3DC'} name="heart" />
+                <FontAwesome size={20} color={heartwhite ? COLORS.white :theme.dark ? COLORS.white: '#F2E3DC'} name="heart" />
             }
         </Pressable>
     );

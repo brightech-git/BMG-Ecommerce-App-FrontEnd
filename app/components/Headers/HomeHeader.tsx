@@ -1,9 +1,10 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { View, Image, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { useNavigation } from '@react-navigation/native';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
-import { FONTS } from '../../constants/theme';
+import { FONTS, TYPE_SCALE } from '../../constants/theme';
 import { IMAGES } from '../../constants/Images';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
 import SearchBar from '../SearchBar';
@@ -24,8 +25,8 @@ const HomeHeader = ({ onNotificationPress }: { onNotificationPress: () => void }
                             style={{ height: 45, width: 45, borderRadius: 15 }}
                             source={IMAGES.small1}
                         />
-                        <Text style={{ ...FONTS.Marcellus, fontSize: 14, color: colors.title }}>
-                            Hello{"\n"}<Text style={{ fontSize: 18 }}>Elizabeth</Text>
+                        <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.body, color: colors.title }}>
+                            Hello{"\n"}<Text style={{ fontSize: TYPE_SCALE.subtitle }}>Elizabeth</Text>
                         </Text>
                     </View>
                 </TouchableOpacity>

@@ -1,6 +1,7 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { COLORS, FONTS } from '../../constants/theme';
+import { TouchableOpacity, View } from 'react-native';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 
 const ButtonLight = ({ title, color, onPress, style, size, badge, text } : any) => {
@@ -54,9 +55,9 @@ const ButtonLight = ({ title, color, onPress, style, size, badge, text } : any) 
                         color: text ? COLORS.title : color ? color : COLORS.primary,
                         textAlign: 'center',
                     }, size === 'sm' && {
-                        fontSize: 12,
+                        fontSize: TYPE_SCALE.caption,
                     }, size === 'lg' && {
-                        fontSize: 18,
+                        fontSize: TYPE_SCALE.subtitle,
                     }, theme.dark && color === COLORS.secondary && {
                         color: COLORS.white,
                     }

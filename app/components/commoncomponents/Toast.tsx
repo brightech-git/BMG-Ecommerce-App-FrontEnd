@@ -1,11 +1,9 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, {
   createContext, useContext, useRef, useCallback,
   useState, useEffect,
 } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  Animated, Dimensions, Platform, StatusBar,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Animated, Dimensions, Platform, StatusBar } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { COLORS, FONTS, SIZES } from '../../constants/theme';
 
@@ -239,7 +237,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 16, borderWidth: 1, overflow: 'hidden',
     minWidth: Math.min(width * 0.9, 360),
-    shadowColor: '#000', shadowOffset: { width: 0, height: 6 },
+    shadowColor: COLORS.black, shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.35, shadowRadius: 12, elevation: 10,
   },
   accentBar:     { position: 'absolute', left: 0, top: 0, bottom: 0, width: 3.5 },

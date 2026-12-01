@@ -1,3 +1,5 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS, COLORS } from '../../../constants/theme';
 // components/AppExportSheet.tsx
 //
 // Export to PDF, Excel (.xlsx), Word (.docx)
@@ -59,17 +61,12 @@
 //   />
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  Animated, Dimensions, Modal,
-  TouchableWithoutFeedback, PanResponder,
-  ActivityIndicator, Alert, Platform,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Animated, Dimensions, Modal, TouchableWithoutFeedback, PanResponder, ActivityIndicator, Alert, Platform } from 'react-native';
 import Ionicons     from '@expo/vector-icons/Ionicons';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing    from 'expo-sharing';
 import * as Print      from 'expo-print';
-import { useTheme }    from '../../../theme';
+import { useTheme }    from '../../../context/ThemeContext';
 
 const { height: SH } = Dimensions.get('window');
 
@@ -152,7 +149,7 @@ function today() {
 function buildPDFHtml(data: ExportData): string {
   const br       = data.branding ?? {};
   const primary  = br.primaryColor  ?? '#FF971D';
-  const secondary= br.secondaryColor ?? '#C9B15D';
+  const secondary= br.secondaryColor ?? COLORS.gold;
   const company  = br.companyName   ?? 'DigiGold';
   const dateStr  = today();
 
@@ -199,7 +196,7 @@ function buildPDFHtml(data: ExportData): string {
          ${row[c.key] ?? ''}
        </td>`
     ).join('');
-    return `<tr style="background:${i % 2 === 0 ? '#fff' : '#FFFBF5'};">${cells}</tr>`;
+    return `<tr style="background:${i % 2 === 0 ? COLORS.white : '#FFFBF5'};">${cells}</tr>`;
   }).join('');
 
   // ── Summary ──

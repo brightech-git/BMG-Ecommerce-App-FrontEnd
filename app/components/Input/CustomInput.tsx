@@ -1,8 +1,9 @@
+import { ThemedTextInput as TextInput } from '../common/ThemedText';
 import React, { useState } from 'react';
-import { KeyboardTypeOptions, Platform, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { KeyboardTypeOptions, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import FeatherIcon from 'react-native-vector-icons/Feather';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 
 interface CustomInputProps {
     type?: 'password' | 'text';
@@ -64,7 +65,7 @@ const CustomInput = (props: CustomInputProps) => {
                         secureTextEntry={props.type === "password" ? passwordShow : false}
                         style={[{
                             ...FONTS.font,
-                            fontSize: 14,
+                            fontSize: TYPE_SCALE.body,
                             height: 53,
                             borderWidth: 1,
                             color: colors.title,

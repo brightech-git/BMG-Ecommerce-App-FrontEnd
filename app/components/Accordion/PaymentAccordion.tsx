@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { useState } from 'react';
-import { Text, TouchableOpacity, View, Image, Platform } from 'react-native';
+import { TouchableOpacity, View, Image, Platform } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
-import { COLORS, FONTS } from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 import CustomInput from '../Input/CustomInput';
 import Button from '../Button/Button';
@@ -64,7 +65,7 @@ const PaymentAccordion = () => {
                     }}
                     source={item.icon}
                 />
-                <Text style={[FONTS.fontMedium, { fontSize: 14, color: colors.title, flex: 1 }]}>{item.title}</Text>
+                <Text style={[FONTS.fontMedium, { fontSize: TYPE_SCALE.body, color: colors.title, flex: 1 }]}>{item.title}</Text>
                 <View
                     style={{
                         //borderWidth: 1,
@@ -101,7 +102,7 @@ const PaymentAccordion = () => {
                 {item.component ?
 
                     <View>
-                        <Text style={{ ...FONTS.fontMedium, fontSize: 13, color: colors.title, marginBottom: 5 }}>Link via UPI</Text>
+                        <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.small, color: colors.title, marginBottom: 5 }}>Link via UPI</Text>
                         <CustomInput
                             onChangeText={(value:any) =>
 };

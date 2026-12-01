@@ -1,11 +1,12 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import { useTheme } from '@react-navigation/native';
 import React from 'react';
-import { View, Text, SafeAreaView, Platform } from 'react-native';
+import { View, SafeAreaView, Platform } from 'react-native';
 import Header from '../../layout/Header';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
 import CreditCard from '../../components/Card/CreditCard';
 import CustomInput from '../../components/Input/CustomInput';
-import { COLORS, FONTS } from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 
 import Button from '../../components/Button/Button';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -34,14 +35,14 @@ const AddCard = ({ navigation } : AddCardScreenProps) => {
                         creditCard
                     />
                     <View style={{ marginBottom: 15, marginTop: 20 }}>
-                        <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title, marginBottom: 5 }}>Card Name</Text>
+                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title, marginBottom: 5 }}>Card Name</Text>
                         <CustomInput
                             onChangeText={(value: any) => {}}
                             background
                         />
                     </View>
                     <View style={{ marginBottom: 15 }}>
-                        <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title, marginBottom: 5 }}>Card Number</Text>
+                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title, marginBottom: 5 }}>Card Number</Text>
                         <CustomInput
                             onChangeText={(value: any) => {}}
                             background
@@ -50,7 +51,7 @@ const AddCard = ({ navigation } : AddCardScreenProps) => {
                     </View>
                     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 20, paddingRight: 20 }}>
                         <View style={{ marginBottom: 15, width: '50%' }}>
-                            <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title, marginBottom: 5 }}>Expiry Date</Text>
+                            <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title, marginBottom: 5 }}>Expiry Date</Text>
                             <CustomInput
                                 onChangeText={(value: any) => {}}
                                 background
@@ -58,7 +59,7 @@ const AddCard = ({ navigation } : AddCardScreenProps) => {
                             />
                         </View>
                         <View style={{ marginBottom: 15, width: '50%' }}>
-                            <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title, marginBottom: 5 }}>CVV</Text>
+                            <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title, marginBottom: 5 }}>CVV</Text>
                             <CustomInput
                                 onChangeText={(value: any) => {}}
                                 background

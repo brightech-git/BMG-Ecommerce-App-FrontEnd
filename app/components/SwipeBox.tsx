@@ -1,15 +1,8 @@
+import { ThemedText as Text } from './common/ThemedText';
 import React, { Component } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Dimensions,
-  Animated,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { View, StyleSheet, Dimensions, Animated, TouchableOpacity, Image } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/Swipeable';
-import { COLORS, FONTS } from '../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../constants/theme';
 import { IMAGES } from '../constants/Images';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
@@ -72,8 +65,8 @@ export default class SwipeBox extends Component {
             source={this.props.data.image}
           />
           <View>
-            <Text style={{ ...FONTS.fontMedium, fontSize: 18, color: this.props.colors.title }}>{this.props.data.title}</Text>
-            <Text style={{ ...FONTS.fontRegular, fontSize: 13, color: this.props.colors.title }}>{this.props.data.date}</Text>
+            <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.subtitle, color: this.props.colors.title }}>{this.props.data.title}</Text>
+            <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.small, color: this.props.colors.title }}>{this.props.data.date}</Text>
           </View>
         </View>
       </Swipeable>

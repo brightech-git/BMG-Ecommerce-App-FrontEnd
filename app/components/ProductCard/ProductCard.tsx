@@ -1,20 +1,10 @@
+import { ThemedText as Text } from '../common/ThemedText';
+import { FONTS, TYPE_SCALE, COLORS } from '../../constants/theme';
 import React, { useState, useEffect, useRef } from 'react';
 import { IMAGE_BASE_URL } from '@env';
 import { SmartImage, FALLBACK_IMAGE } from '../common/SmartImage';
 import { useTheme } from '../../context/ThemeContext';
-import {
-  View,
-  Text,
-  Image,
-  TouchableOpacity,
-  FlatList,
-  StyleSheet,
-  Dimensions,
-  ScrollView,
-  ActivityIndicator,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
-} from 'react-native';
+import { View, Image, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, ActivityIndicator, NativeSyntheticEvent, NativeScrollEvent } from 'react-native';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -201,7 +191,7 @@ const ListCard = ({
     {/* Info */}
     <View style={s.listBody}>
       <Text style={[s.name, { color: C.title }]} numberOfLines={2}>{item.name}</Text>
-      <Text style={s.subName} numberOfLines={1}>{item.subName}</Text>
+      <Text style={[s.subName, { color: C.jewelryGold }]} numberOfLines={1}>{item.subName}</Text>
       <View style={s.priceRow}>
         <Text style={[s.price, { color: C.title }]}>₹{item.price}</Text>
         {item.originalPrice && (
@@ -249,7 +239,7 @@ const GridCard = ({
       {/* Info below */}
       <View style={s.gridBody}>
         <Text style={[s.name, { color: C.title }]} numberOfLines={2}>{item.name}</Text>
-        <Text style={s.subName} numberOfLines={1}>{item.subName}</Text>
+        <Text style={[s.subName, { color: C.jewelryGold }]} numberOfLines={1}>{item.subName}</Text>
         <Text style={[s.price, { color: C.title }]}>₹{item.price}</Text>
         {item.originalPrice && (
           <Text style={[s.origPrice, { color: C.textLight }]}>₹{item.originalPrice}</Text>
@@ -321,20 +311,20 @@ export const ProductList: React.FC<ProductListProps> = ({
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
-const GOLD  = '#B8872B';
-const DARK  = '#1A1208';
-const MUTED = '#8A7A65';
-const RED   = '#D64933';
-const WHITE = '#FFFFFF';
+const GOLD  = COLORS.jewelryGold;
+const DARK  = COLORS.productInk;
+const MUTED = COLORS.productMuted;
+const RED   = COLORS.sale;
+const WHITE = COLORS.white;
 
 const s = StyleSheet.create({
   // Placeholder
   placeholder: {
-    backgroundColor: '#EDE8DF',
+    backgroundColor: COLORS.imagePlaceholder,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  placeholderTxt: { color: MUTED, fontSize: 12 },
+  placeholderTxt: { color: MUTED, fontSize: TYPE_SCALE.caption },
 
   // Dots
   dots: {
@@ -367,7 +357,7 @@ const s = StyleSheet.create({
     paddingVertical: 3,
     borderRadius: 5,
   },
-  badgeText: { color: WHITE, fontSize: 10, fontWeight: '700' },
+  badgeText: { color: WHITE, fontSize: TYPE_SCALE.badge, ...FONTS.fontBold },
 
   // List card
   listCard: {
@@ -378,7 +368,7 @@ const s = StyleSheet.create({
     borderRadius: 14,
     overflow: 'hidden',
     elevation: 3,
-    shadowColor: '#000',
+    shadowColor: COLORS.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.07,
     shadowRadius: 6,
@@ -396,7 +386,7 @@ const s = StyleSheet.create({
     borderRadius: 14,
     overflow: 'hidden',
     elevation: 3,
-    shadowColor: '#000',
+    shadowColor: COLORS.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.07,
     shadowRadius: 5,
@@ -404,11 +394,11 @@ const s = StyleSheet.create({
   gridBody: { padding: 9, gap: 3 },
 
   // Shared text
-  name:      { fontSize: 13, fontWeight: '800', color: DARK, lineHeight: 17 },
-  subName:   { fontSize: 11, fontWeight: '600', color: GOLD },
+  name:      { fontSize: TYPE_SCALE.small, ...FONTS.fontExtraBold, color: DARK, lineHeight: 17 },
+  subName:   { fontSize: TYPE_SCALE.smallLabel, ...FONTS.fontSemiBold, color: GOLD },
   priceRow:  { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2 },
-  price:     { fontSize: 15, fontWeight: '800', color: DARK },
-  origPrice: { fontSize: 12, color: MUTED, textDecorationLine: 'line-through' },
+  price:     { fontSize: TYPE_SCALE.bodyMedium, ...FONTS.fontExtraBold, color: DARK },
+  origPrice: { fontSize: TYPE_SCALE.caption, color: MUTED, textDecorationLine: 'line-through' },
 });
 
 // ─── Usage ────────────────────────────────────────────────────────────────────

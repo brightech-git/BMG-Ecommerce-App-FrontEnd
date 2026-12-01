@@ -1,3 +1,5 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 import React, {
   forwardRef,
   useCallback,
@@ -6,17 +8,8 @@ import React, {
   useRef,
   useState,
 } from "react";
-import {
-  Animated,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  ViewStyle,
-  Pressable,
-  Vibration,
-} from "react-native";
-import { useTheme } from "../../../theme";
+import { Animated, StyleSheet, View, ViewStyle, Pressable, Vibration } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 

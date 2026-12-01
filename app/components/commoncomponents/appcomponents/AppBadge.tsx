@@ -1,7 +1,9 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppBadge.tsx
 import React from 'react';
-import { View, Text, StyleSheet, ViewStyle } from 'react-native';
-import { useTheme } from '../../../theme';
+import { View, StyleSheet, ViewStyle } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext';
 
 export type BadgeVariant = 'primary' | 'gold' | 'success' | 'error' | 'warning' | 'info' | 'neutral';
 

@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React from 'react';
-import { SafeAreaView, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView, ScrollView, View } from 'react-native';
 import { Feather ,FontAwesome } from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
 import Header from '../../layout/Header';

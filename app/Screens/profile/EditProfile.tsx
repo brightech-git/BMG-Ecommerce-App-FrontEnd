@@ -1,10 +1,8 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 // app/Screens/profile/EditProfile.tsx
 // Website: account profile edit. Data: /user/profile + /auth/user/update/:id.
 import React, { useEffect, useState } from 'react';
-import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, StatusBar,
-  KeyboardAvoidingView, Platform,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, StatusBar, KeyboardAvoidingView, Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';

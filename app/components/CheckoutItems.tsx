@@ -1,6 +1,7 @@
+import { ThemedText as Text } from './common/ThemedText';
 import React, { useState } from 'react'
 import { useTheme } from '@react-navigation/native';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import FeatherIcon from 'react-native-vector-icons/Feather';
 import { COLORS, FONTS } from '../constants/theme';
 
@@ -16,7 +17,7 @@ const CheckoutItems = ({style2} :any ) => {
             style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-                backgroundColor:style2 ? theme.dark ? '#000': '#FAECE5' : null,
+                backgroundColor:style2 ? theme.dark ? COLORS.black: '#FAECE5' : null,
                 borderRadius:style2 ? 30 : 0,
                 justifyContent:style2 ? 'space-between': null,
                 paddingVertical:style2 ? 5 :0,

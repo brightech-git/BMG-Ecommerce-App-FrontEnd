@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { Image, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Platform, TouchableOpacity, View } from 'react-native';
 import FeatherIcon from 'react-native-vector-icons/Feather';
 
 import { useTheme } from '@react-navigation/native';
@@ -14,7 +15,7 @@ const HeaderStyle2 = (props: { title: string | number | boolean | React.ReactEle
         <>
             <View
                 style={[{
-                    shadowColor: "#000",
+                    shadowColor: COLORS.black,
                     shadowOffset: {
                         width: 2,
                         height: 2,

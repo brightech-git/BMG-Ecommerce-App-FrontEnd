@@ -1,5 +1,6 @@
 import React from 'react';
 import Svg, { Text } from 'react-native-svg';
+import { FONT_FAMILY } from '../constants/theme';
 import { useTheme } from '@react-navigation/native'
 
 const Paragraph = ({ fontSize, fill, title, fontFamily, stroke }) => {
@@ -14,7 +15,7 @@ const Paragraph = ({ fontSize, fill, title, fontFamily, stroke }) => {
                 stroke={stroke}
                 fontSize={fontSize}
                 // fontWeight="bold"
-                fontFamily={fontFamily}
+                fontFamily={FONT_FAMILY.regular}
                 x="100"
                 y="70"
             >

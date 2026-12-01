@@ -1,8 +1,10 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppAvatar.tsx
 import React from 'react';
-import { View, Text, Image, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native';
+import { View, Image, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 type Props = {
   source?: { uri: string } | null;

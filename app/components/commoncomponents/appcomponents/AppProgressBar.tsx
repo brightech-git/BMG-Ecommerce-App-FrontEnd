@@ -1,13 +1,8 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS, TYPE_SCALE } from '../../../constants/theme';
 import React, { useEffect, useRef } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Animated,
-  TouchableOpacity,
-  ScrollView,
-} from "react-native";
-import { useTheme } from "../../../theme";
+import { View, StyleSheet, Animated, TouchableOpacity, ScrollView } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext';
 
 // ============================================================
 // TYPES
@@ -213,7 +208,7 @@ export const AppProgressBar: React.FC<AppProgressBarProps> = ({
       ...FONTS.caption,
       color: COLORS.white,
       paddingHorizontal: 6,
-      fontSize: 9,
+      fontSize: TYPE_SCALE.tiny,
     },
     segmentTrack: {
       flexDirection: "row",
@@ -426,7 +421,7 @@ export const AppProgressSteps: React.FC<AppProgressStepsProps> = ({
       ...FONTS.caption,
       color: COLORS.white,
       fontFamily: FONTS.family.bold,
-      fontSize: 12,
+      fontSize: TYPE_SCALE.caption,
     },
     stepLabel: {
       ...FONTS.caption,

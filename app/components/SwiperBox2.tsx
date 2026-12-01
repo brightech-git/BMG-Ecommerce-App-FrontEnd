@@ -1,16 +1,8 @@
+import { ThemedText as Text } from './common/ThemedText';
 import React, { Component } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Dimensions,
-  Animated,
-  TouchableOpacity,
-  Image,
-  Platform,
-} from 'react-native';
+import { View, StyleSheet, Dimensions, Animated, TouchableOpacity, Image, Platform } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/Swipeable';
-import { COLORS, FONTS, SIZES } from '../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../constants/theme';
 import CheckoutItems from './CheckoutItems';
 import { IMAGES } from '../constants/Images';
 
@@ -97,14 +89,14 @@ export default class SwiperBox2 extends Component {
                       <TouchableOpacity
                           onPress={() => this.props.navigation.navigate('ProductDetails')}
                       >
-                          <Text style={{ ...FONTS.Marcellus, fontSize: 18, color:this.props.colors.title }}>{this.props.data.title}</Text>
+                          <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.subtitle, color:this.props.colors.title }}>{this.props.data.title}</Text>
                       </TouchableOpacity>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 5 }}>
-                          <Text style={{ ...FONTS.Marcellus, fontSize: 16, color:this.props.colors.title, }}>{this.props.data.price}</Text>
+                          <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.bodyLarge, color:this.props.colors.title, }}>{this.props.data.price}</Text>
                           <Text
                               style={{
-                                  ...FONTS.Marcellus,
-                                  fontSize: 14,
+                                  ...FONTS.fontSemiBold,
+                                  fontSize: TYPE_SCALE.body,
                                   textDecorationLine: 'line-through',
                                   textDecorationColor: 'rgba(0, 0, 0, 0.70)',
                                   color: this.props.theme.dark ? 'rgba(255,255,255,0.7)' : 'rgba(0, 0, 0, 0.70)',
@@ -115,7 +107,7 @@ export default class SwiperBox2 extends Component {
                               style={{ height: 12, width: 12, resizeMode: 'contain', }}
                               source={IMAGES.star4}
                           />
-                          <Text style={{ ...FONTS.fontRegular, fontSize: 12, color: this.props.theme.dark ? 'rgba(255,255,255,0.5)' : 'rgba(0, 0, 0, 0.50)' }}>(2k Review)</Text>
+                          <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.caption, color: this.props.theme.dark ? 'rgba(255,255,255,0.5)' : 'rgba(0, 0, 0, 0.50)' }}>(2k Review)</Text>
                       </View>
                       <View style={{ marginTop: 10 }}>
                           <CheckoutItems />

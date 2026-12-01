@@ -1,3 +1,4 @@
+import { COLORS } from '../constants/theme';
 // app/utils/downloadInvoice.ts
 // Generates a styled A4 portrait PDF invoice → opens directly in device PDF viewer.
 // Mirrors web PrintStatement.jsx structure. No invoice API needed.
@@ -148,7 +149,7 @@ function buildInvoiceHTML(
       ? `<img src="${imgDataUri}" style="width:34px;height:34px;object-fit:cover;border-radius:4px;border:1px solid #eee;display:block;margin:0 auto;" />`
       : `<div style="width:34px;height:34px;background:#f3f4f6;border-radius:4px;border:1px solid #ddd;margin:0 auto;"></div>`;
 
-    const rowBg = i % 2 === 0 ? '#ffffff' : '#fafafa';
+    const rowBg = i % 2 === 0 ? COLORS.white : '#fafafa';
     const grsAmt   = toNum(it.grsAmt);
     const gstPer   = it.gstPer != null ? toNum(it.gstPer) : null;
     const gstAmt   = it.gstAmount != null ? toNum(it.gstAmount) : null;

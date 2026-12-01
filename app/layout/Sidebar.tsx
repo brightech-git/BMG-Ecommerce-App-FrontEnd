@@ -1,10 +1,8 @@
+import { ThemedText as Text } from '../components/common/ThemedText';
 // app/layout/Sidebar.tsx
 // Enhanced drawer sidebar — logo, real user info, grouped nav, logout.
 import React from 'react';
-import {
-  Image, ScrollView, StyleSheet, Text,
-  TouchableOpacity, View, StatusBar,
-} from 'react-native';
+import { Image, ScrollView, StyleSheet, TouchableOpacity, View, StatusBar } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useSelector } from 'react-redux';
 import { useDispatch } from 'react-redux';
@@ -217,19 +215,19 @@ const styles = StyleSheet.create({
   },
   avatar:        { width: 52, height: 52, borderRadius: 26 },
   avatarInitial: { alignItems: 'center', justifyContent: 'center' },
-  avatarTxt:     { ...FONTS.h5, fontWeight: '700' },
+  avatarTxt:     { ...FONTS.h5, ...FONTS.fontBold },
   userName:      { ...FONTS.font, ...FONTS.fontSemiBold },
   userEmail:     { ...FONTS.fontSm, marginTop: 1 },
-  viewProfile:   { ...FONTS.fontXs, fontWeight: '600', marginTop: 4 },
+  viewProfile:   { ...FONTS.fontXs, ...FONTS.fontSemiBold, marginTop: 4 },
 
   group:      { marginHorizontal: 16, marginBottom: 12 },
   groupTitle: {
-    ...FONTS.fontXs, fontWeight: '700', letterSpacing: 1,
+    ...FONTS.fontXs, ...FONTS.fontBold, letterSpacing: 1,
     marginBottom: 6, marginLeft: 4,
   },
   groupCard: {
     borderRadius: 14, overflow: 'hidden',
-    elevation: 1, shadowColor: '#000', shadowOpacity: 0.04,
+    elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.04,
     shadowRadius: 4, shadowOffset: { width: 0, height: 1 },
   },
 

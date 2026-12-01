@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
 import { useNavigation, useTheme } from '@react-navigation/native';
-import { View, Text, Image, TouchableOpacity, Platform } from 'react-native';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { View, Image, TouchableOpacity, Platform } from 'react-native';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import LikeBtn from '../LikeBtn';
 import { IMAGES } from '../../constants/Images';
 import { useDispatch, useSelector } from 'react-redux';
@@ -89,14 +90,14 @@ const CardStyle3 = ({onPress1,onPress2, id,title, CardStyle4, price, discount, i
                     <TouchableOpacity
                         onPress={() => navigation.navigate('ProductDetails')}
                     >
-                        <Text numberOfLines={1} style={{ ...FONTS.Marcellus, fontSize: 18, color: colors.title ,flex:1}}>{title}</Text>
+                        <Text numberOfLines={1} style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.subtitle, color: colors.title ,flex:1}}>{title}</Text>
                     </TouchableOpacity>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 5 }}>
-                        <Text style={{ ...FONTS.Marcellus, fontSize: 18, color: colors.title, }}>{price}</Text>
+                        <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.subtitle, color: colors.title, }}>{price}</Text>
                         <Text
                             style={{
-                                ...FONTS.Marcellus,
-                                fontSize: 14,
+                                ...FONTS.fontSemiBold,
+                                fontSize: TYPE_SCALE.body,
                                 textDecorationLine: 'line-through',
                                 textDecorationColor: 'rgba(0, 0, 0, 0.70)',
                                 color: theme.dark ? 'rgba(255,255,255,.7)' : 'rgba(0, 0, 0, 0.70)',
@@ -120,31 +121,31 @@ const CardStyle3 = ({onPress1,onPress2, id,title, CardStyle4, price, discount, i
                         }
                         {grid
                             ?
-                            <Text style={{ ...FONTS.fontRegular, fontSize: 12, color: theme.dark ? 'rgba(255,255,255,.5)' : 'rgba(0, 0, 0, 0.50)' }}>(2K Review)</Text>
+                            <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.caption, color: theme.dark ? 'rgba(255,255,255,.5)' : 'rgba(0, 0, 0, 0.50)' }}>(2K Review)</Text>
                             :
                             CardStyle4 ?
-                            <Text style={{ ...FONTS.fontRegular, fontSize: 12, color: theme.dark ? 'rgba(255,255,255,.5)' : 'rgba(0, 0, 0, 0.50)' }}>(2K Review)</Text>
+                            <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.caption, color: theme.dark ? 'rgba(255,255,255,.5)' : 'rgba(0, 0, 0, 0.50)' }}>(2K Review)</Text>
                             :
-                            <Text style={{ ...FONTS.fontRegular, fontSize: 12, color: colors.title }}>Qty:<Text style={{ ...FONTS.fontRegular, fontSize: 14 }}>2</Text></Text>
+                            <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.caption, color: colors.title }}>Qty:<Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.body }}>2</Text></Text>
                         }
                     </View>
                     {grid ? 
-                        <Text style={{ ...FONTS.fontMedium, fontSize: 16, color: COLORS.success, marginTop: 5 }}>In Delivery</Text>
+                        <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.bodyLarge, color: COLORS.success, marginTop: 5 }}>In Delivery</Text>
                         :
                         null
                     }
                     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',}}>
                         {grid ?
-                            <Text style={{ ...FONTS.fontMedium, fontSize: 14, color:COLORS.danger, marginTop: 5 }}>{offer}</Text>
+                            <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.body, color:COLORS.danger, marginTop: 5 }}>{offer}</Text>
                         :
                         CardStyle5 ?
-                            <Text style={{ ...FONTS.fontMedium, fontSize: 14, color:success == true ? COLORS.success : COLORS.danger, marginTop: 5 }}>{offer}</Text>
+                            <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.body, color:success == true ? COLORS.success : COLORS.danger, marginTop: 5 }}>{offer}</Text>
                         :
                             <TouchableOpacity
                                 activeOpacity={0.5}
                                 onPress={onPress1}
                             >
-                                <Text style={{ ...FONTS.fontMedium, fontSize: 14, color:'#B75151', marginTop: 5 }}>Remove To Wishlist</Text>
+                                <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.body, color:'#B75151', marginTop: 5 }}>Remove To Wishlist</Text>
                             </TouchableOpacity>
                         }
                         <View>
@@ -166,7 +167,7 @@ const CardStyle3 = ({onPress1,onPress2, id,title, CardStyle4, price, discount, i
                                     }}
                                     onPress={() => onPress && onPress()}
                                 >     
-                                    <Text style={{ ...FONTS.fontMedium, fontSize: 13, color: colors.card }}>{btntitel}</Text>
+                                    <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.small, color: colors.card }}>{btntitel}</Text>
 
                                 </TouchableOpacity>
                                 :

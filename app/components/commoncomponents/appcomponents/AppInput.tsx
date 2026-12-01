@@ -1,11 +1,10 @@
+import { ThemedTextInput as TextInput, ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppInput.tsx
 import React, { useState, useRef } from 'react';
-import {
-  View, TextInput, Text, TouchableOpacity,
-  StyleSheet, Animated, TextInputProps, ViewStyle,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Animated, TextInputProps, ViewStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 type Props = TextInputProps & {
   label?: string;

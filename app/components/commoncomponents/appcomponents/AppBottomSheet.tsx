@@ -1,3 +1,5 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS, TYPE_SCALE } from '../../../constants/theme';
 import React, {
   useCallback,
   useEffect,
@@ -5,21 +7,8 @@ import React, {
   useRef,
   forwardRef,
 } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Modal,
-  TouchableWithoutFeedback,
-  Animated,
-  PanResponder,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  Dimensions,
-  StatusBar,
-} from "react-native";
-import { useTheme } from "../../../theme"; // adjust path as needed
+import { View, StyleSheet, Modal, TouchableWithoutFeedback, Animated, PanResponder, ScrollView, KeyboardAvoidingView, Platform, Dimensions, StatusBar } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext'; // adjust path as needed
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -287,9 +276,9 @@ const AppBottomSheet = forwardRef<AppBottomSheetRef, AppBottomSheetProps>(
         marginLeft: SIZES.padding.md,
       },
       closeBtnText: {
-        fontSize: 16,
+        fontSize: TYPE_SCALE.bodyLarge,
         color: COLORS.textSecondary,
-        fontWeight: "600",
+        ...FONTS.fontSemiBold,
       },
       content: {
         flex: 1,

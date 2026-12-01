@@ -9,91 +9,52 @@
 //   <View style={{ backgroundColor: colors.background }}>
 
 import React, {
-  createContext, useContext, useState, useEffect, useMemo,
+  createContext, useContext, useState, useEffect, useMemo, useCallback,
 } from 'react';
 import { useColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import {
+  LIGHT_COLORS, DARK_COLORS, FONTS, SIZES, SPACING, RADII, SHADOWS, COMPONENT_SIZES,
+  moderateScale, verticalScale,
+} from '../constants/theme';
+import type { ThemeColors } from '../constants/theme';
+export { PRIMARY, PRIMARY_LIGHT_LT, PRIMARY_LIGHT_DK, SECONDARY, DANGER, SUCCESS, WARNING, INFO } from '../constants/theme';
+export type { ThemeColors } from '../constants/theme';
+
 const STORAGE_KEY = 'bmg_theme_mode';
 
-/* ── Single source of truth for brand colors ─────────────────── */
-export const PRIMARY       = '#ea580c';
-export const PRIMARY_LIGHT_LT = 'rgba(234,88,12,0.10)';
-export const PRIMARY_LIGHT_DK = 'rgba(234,88,12,0.15)';
-export const SECONDARY     = '#041f60';
-export const DANGER        = '#FF3131';
-export const SUCCESS       = '#159E42';
-export const WARNING       = '#ffb02c';
-export const INFO          = '#2B39B9';
-
-/* ── Colour tokens ───────────────────────────────────────────── */
-const LIGHT = {
-  // Brand
-  primary:      PRIMARY,
-  primaryLight: PRIMARY_LIGHT_LT,
-  secondary:    SECONDARY,
-  success:      SUCCESS,
-  danger:       DANGER,
-  warning:      WARNING,
-  info:         INFO,
-  white:        '#ffffff',
-  black:        '#000000',
-  // Surface
-  background:   '#F9F6F1',
-  card:         '#ffffff',
-  input:        '#FFF9F4',
-  // Text
-  title:        '#000000',
-  text:         '#000000',
-  textLight:    '#8A8A8A',
-  placeholder:  'rgba(0,0,0,0.50)',
-  // Borders
-  borderColor:  '#F0DFC0',
-  // Status bar
-  statusBar:    'dark-content' as 'dark-content' | 'light-content',
-};
-
-const DARK = {
-  // Brand
-  primary:      PRIMARY,
-  primaryLight: PRIMARY_LIGHT_DK,
-  secondary:    SECONDARY,
-  success:      SUCCESS,
-  danger:       DANGER,
-  warning:      WARNING,
-  info:         INFO,
-  white:        '#ffffff',
-  black:        '#000000',
-  // Surface
-  background:   '#0C0A04',
-  card:         '#1C1A12',
-  input:        '#1A1810',
-  // Text
-  title:        '#ffffff',
-  text:         '#B8B8B8',
-  textLight:    '#6C6E77',
-  placeholder:  'rgba(255,255,255,0.50)',
-  // Borders
-  borderColor:  'rgba(255,255,255,0.10)',
-  // Status bar
-  statusBar:    'light-content' as 'dark-content' | 'light-content',
-};
-
-export type ThemeColors = typeof LIGHT;
 export type ThemeMode   = 'light' | 'dark' | 'system';
 
 interface ThemeCtx {
   isDark:      boolean;
   mode:        ThemeMode;
+  isReady:     boolean;
   colors:      ThemeColors;
+  fonts: typeof FONTS;
+  sizes: typeof SIZES;
+  spacing: typeof SPACING;
+  radii: typeof RADII;
+  shadows: typeof SHADOWS;
+  COLORS: ThemeColors;
+  FONTS: typeof FONTS;
+  SIZES: typeof COMPONENT_SIZES;
+  SHADOWS: typeof SHADOWS;
+  moderateScale: (value: number) => number;
+  verticalScale: (value: number) => number;
   toggleTheme: () => void;
   setMode:     (m: ThemeMode) => void;
 }
 
+const sharedTokens = { fonts: FONTS, sizes: SIZES, spacing: SPACING, radii: RADII, shadows: SHADOWS, FONTS, SIZES: COMPONENT_SIZES, SHADOWS, moderateScale, verticalScale };
+
 const ThemeContext = createContext<ThemeCtx>({
+  ...sharedTokens,
+  COLORS: LIGHT_COLORS,
   isDark:      false,
   mode:        'system',
-  colors:      LIGHT,
+  isReady:     false,
+  colors:      LIGHT_COLORS,
   toggleTheme: () => {},
   setMode:     () => {},
 });
@@ -101,27 +62,32 @@ const ThemeContext = createContext<ThemeCtx>({
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const system = useColorScheme();                        // 'light' | 'dark' | null
   const [mode, setModeState] = useState<ThemeMode>('system');
+  const [isReady, setIsReady] = useState(false);
 
   // Restore saved preference on boot
   useEffect(() => {
+    let active = true;
     AsyncStorage.getItem(STORAGE_KEY).then((v) => {
-      if (v === 'light' || v === 'dark' || v === 'system') setModeState(v);
+      if (active && (v === 'light' || v === 'dark' || v === 'system')) setModeState(v);
+    }).catch(() => {}).finally(() => {
+      if (active) setIsReady(true);
     });
+    return () => { active = false; };
   }, []);
 
   const isDark = mode === 'system' ? system === 'dark' : mode === 'dark';
-  const colors: ThemeColors = isDark ? DARK : LIGHT;
+  const colors: ThemeColors = isDark ? DARK_COLORS : LIGHT_COLORS;
 
-  const setMode = (m: ThemeMode) => {
+  const setMode = useCallback((m: ThemeMode) => {
     setModeState(m);
-    AsyncStorage.setItem(STORAGE_KEY, m);
-  };
+    AsyncStorage.setItem(STORAGE_KEY, m).catch(() => {});
+  }, []);
 
-  const toggleTheme = () => setMode(isDark ? 'light' : 'dark');
+  const toggleTheme = useCallback(() => setMode(isDark ? 'light' : 'dark'), [isDark, setMode]);
 
   const value = useMemo(
-    () => ({ isDark, mode, colors, toggleTheme, setMode }),
-    [isDark, mode, colors],
+    () => ({ ...sharedTokens, isDark, mode, isReady, colors, COLORS: colors, toggleTheme, setMode }),
+    [isDark, mode, isReady, colors, toggleTheme, setMode],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

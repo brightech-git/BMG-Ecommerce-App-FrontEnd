@@ -1,15 +1,13 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/Home/RecentlyViewed.tsx
 // Full-page 2-column grid of all recently viewed products.
 import React, { useMemo } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  FlatList, Dimensions, StatusBar,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, FlatList, Dimensions, StatusBar } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS, SIZES } from '../../constants/theme';
+import { FONTS, SIZES, COLORS } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useRecentlyViewed } from '../../api/hooks/useHome';
 import { parseImages } from '../../utils/image';
@@ -122,7 +120,7 @@ const styles = StyleSheet.create({
   list:    { padding: SIZES.padding },
   card: {
     borderRadius: 14, overflow: 'hidden', elevation: 2,
-    shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 5, shadowOffset: { width: 0, height: 2 },
+    shadowColor: COLORS.black, shadowOpacity: 0.06, shadowRadius: 5, shadowOffset: { width: 0, height: 2 },
   },
   imgWrap:  { position: 'relative' },
   img:      { width: '100%', height: CARD_W },
@@ -130,7 +128,7 @@ const styles = StyleSheet.create({
     position: 'absolute', top: 7, left: 7,
     borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2,
   },
-  badgeTxt: { ...FONTS.fontXs, fontWeight: '700' },
+  badgeTxt: { ...FONTS.fontXs, ...FONTS.fontBold },
   info:     { padding: 10, gap: 3 },
   name:     { ...FONTS.fontSm, ...FONTS.fontSemiBold, lineHeight: 17 },
   sub:      { ...FONTS.fontXs },

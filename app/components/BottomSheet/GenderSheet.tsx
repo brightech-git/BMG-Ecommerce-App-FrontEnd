@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Image, Platform } from 'react-native';
+import { View, TouchableOpacity, Image, Platform } from 'react-native';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
-import { COLORS, FONTS, } from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 import { IMAGES } from '../../constants/Images';
 
@@ -34,10 +35,10 @@ const GenderSheet2 = ({genderRef} : Props) => {
                     paddingHorizontal: 15
                 }}
             >
-                <Text style={[FONTS.Marcellus, { color: colors.title, fontSize: 20 }]}>Gender</Text>
+                <Text style={[FONTS.fontSemiBold, { color: colors.title, fontSize: TYPE_SCALE.title }]}>Gender</Text>
                 <View
                     style={[{
-                        shadowColor:theme.dark ? "#000": "rgba(195, 123, 95, 0.20)",
+                        shadowColor:theme.dark ? COLORS.black: "rgba(195, 123, 95, 0.20)",
                         shadowOffset: {
                             width: 3,
                             height: 10,
@@ -66,7 +67,7 @@ const GenderSheet2 = ({genderRef} : Props) => {
                         <View
                             key={index}
                             style={[{
-                                shadowColor:theme.dark ? "#000": "rgba(195, 123, 95, 0.20)",
+                                shadowColor:theme.dark ? COLORS.black: "rgba(195, 123, 95, 0.20)",
                                 shadowOffset: {
                                     width: 3,
                                     height: 10,
@@ -94,7 +95,7 @@ const GenderSheet2 = ({genderRef} : Props) => {
                                     borderColor: COLORS.primary,
                                 }]}
                             >
-                                <Text style={[{ ...FONTS.fontMedium, fontSize: 13, color: colors.title }, activeSize === data && { color: COLORS.white }]}>{data}</Text>
+                                <Text style={[{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.small, color: colors.title }, activeSize === data && { color: COLORS.white }]}>{data}</Text>
                             </TouchableOpacity>
                         </View>
                     )

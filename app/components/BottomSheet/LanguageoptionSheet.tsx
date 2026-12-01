@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, TouchableOpacity, Image } from 'react-native';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
-import {  FONTS, COLORS } from '../../constants/theme';
+import { FONTS, COLORS, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 import { IMAGES } from '../../constants/Images';
 
@@ -50,7 +51,7 @@ const LanguageoptionSheet = ({moresheet,setLanguage,sheetRef} : Props) => {
                             style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 48, borderBottomWidth: 1, borderBottomColor: colors.border, marginHorizontal: 15 }}
                         >
                             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <Text style={{ ...FONTS.fontSm, ...FONTS.fontMedium, color: colors.title, fontSize: 15, marginLeft: 10, }}>{data.text}</Text>
+                                <Text style={{ ...FONTS.fontSm, ...FONTS.fontMedium, color: colors.title, fontSize: TYPE_SCALE.bodyMedium, marginLeft: 10, }}>{data.text}</Text>
                             </View>
                             <Image
                                 style={{ height: 12, width: 12, resizeMode: 'contain', tintColor: colors.title }}

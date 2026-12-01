@@ -1,13 +1,10 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  View, Text, Image, TouchableOpacity, StyleSheet,
-  Animated, Dimensions, TouchableWithoutFeedback,
-  BackHandler, Platform, ActivityIndicator,
-} from 'react-native';
+import { View, Image, TouchableOpacity, StyleSheet, Animated, Dimensions, TouchableWithoutFeedback, BackHandler, Platform, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import { axiosInstance } from '../../api/axiosInstance';
 import { NOTIFICATIONS } from '../../api/endpoints';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
@@ -169,7 +166,7 @@ export default function InAppMessageModal() {
               {/* Close button */}
               <Animated.View style={[styles.closeBtnWrap, { opacity: cardOp }]}>
                 <TouchableOpacity style={styles.closeBtn} onPress={() => dismiss(false)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                  <Text style={[FONTS.fontMedium, { fontSize: 14, color: COLORS.label }]}>✕</Text>
+                  <Text style={[FONTS.fontMedium, { fontSize: TYPE_SCALE.body, color: COLORS.label }]}>✕</Text>
                 </TouchableOpacity>
               </Animated.View>
 
@@ -199,7 +196,7 @@ export default function InAppMessageModal() {
                   style={[styles.actionBtn, { backgroundColor: COLORS.primary }]}
                   activeOpacity={0.82}
                 >
-                  <Text style={[FONTS.fontMedium, { color: COLORS.white, fontSize: 15 }]}>
+                  <Text style={[FONTS.fontMedium, { color: COLORS.white, fontSize: TYPE_SCALE.bodyMedium }]}>
                     {hasAction ? 'View' : 'Got it'}
                   </Text>
                 </TouchableOpacity>
@@ -215,16 +212,16 @@ export default function InAppMessageModal() {
 const styles = StyleSheet.create({
   backdrop:     { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.55)', zIndex: 50 },
   center:       { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', zIndex: 51 },
-  card:         { width: CARD_W, backgroundColor: COLORS.card, borderRadius: 20, overflow: 'hidden', paddingBottom: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.2, shadowRadius: 16, elevation: 12 },
+  card:         { width: CARD_W, backgroundColor: COLORS.card, borderRadius: 20, overflow: 'hidden', paddingBottom: 20, shadowColor: COLORS.black, shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.2, shadowRadius: 16, elevation: 12 },
   accentBar:    { width: '100%', height: 4 },
   image:        { width: '100%', height: 180 },
   body:         { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 8, width: '100%' },
-  title:        { fontSize: 18, color: COLORS.dark, textAlign: 'center', marginBottom: 10 },
-  message:      { fontSize: 14, color: COLORS.label, textAlign: 'center', lineHeight: 22 },
-  queueHint:    { fontSize: 12, color: COLORS.label, marginTop: 4 },
+  title:        { fontSize: TYPE_SCALE.subtitle, color: COLORS.dark, textAlign: 'center', marginBottom: 10 },
+  message:      { fontSize: TYPE_SCALE.body, color: COLORS.label, textAlign: 'center', lineHeight: 22 },
+  queueHint:    { fontSize: TYPE_SCALE.caption, color: COLORS.label, marginTop: 4 },
   divider:      { width: '85%', height: StyleSheet.hairlineWidth, marginVertical: 16 },
   actionBtn:    { paddingHorizontal: 40, paddingVertical: 12, borderRadius: 12, marginBottom: 4 },
   closeBtnWrap: { position: 'absolute', top: -14, right: -14, zIndex: 100 },
-  closeBtn:     { backgroundColor: COLORS.white, borderRadius: 20, width: 28, height: 28, alignItems: 'center', justifyContent: 'center', elevation: 4, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.2, shadowRadius: 2 },
+  closeBtn:     { backgroundColor: COLORS.white, borderRadius: 20, width: 28, height: 28, alignItems: 'center', justifyContent: 'center', elevation: 4, shadowColor: COLORS.black, shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.2, shadowRadius: 2 },
   loaderOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.3)', alignItems: 'center', justifyContent: 'center', zIndex: 999 },
 });

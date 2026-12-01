@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Image, Platform, } from 'react-native';
+import { View, TouchableOpacity, Image, Platform } from 'react-native';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
-import { COLORS, FONTS } from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 import Button from '../Button/Button';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -47,10 +48,10 @@ const FilterSheet2 = ({sheetRef} : Props) => {
               paddingHorizontal: 15
             }}
           >
-            <Text style={[FONTS.Marcellus, { color: colors.title, fontSize: 20 }]}>Filters</Text>
+            <Text style={[FONTS.fontSemiBold, { color: colors.title, fontSize: TYPE_SCALE.title }]}>Filters</Text>
             <View
                 style={[{
-                    shadowColor:theme.dark ? "#000": "rgba(195, 123, 95, 0.20)",
+                    shadowColor:theme.dark ? COLORS.black: "rgba(195, 123, 95, 0.20)",
                     shadowOffset: {
                         width: 3,
                         height: 10,
@@ -75,9 +76,9 @@ const FilterSheet2 = ({sheetRef} : Props) => {
           </View>
           <ScrollView showsVerticalScrollIndicator={false}>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
-                <Text style={{ ...FONTS.fontMedium, fontSize: 18, color: colors.title }}>Brand</Text>
+                <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.subtitle, color: colors.title }}>Brand</Text>
                 <TouchableOpacity>
-                  <Text style={{ ...FONTS.fontRegular, fontSize: 13, color: colors.title }}>See All</Text>
+                  <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.small, color: colors.title }}>See All</Text>
                 </TouchableOpacity>
               </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 5 }}>
@@ -86,7 +87,7 @@ const FilterSheet2 = ({sheetRef} : Props) => {
                     <View
                       key={index}
                       style={[{
-                          shadowColor:theme.dark ? "#000": "rgba(195, 123, 95, 0.20)",
+                          shadowColor:theme.dark ? COLORS.black: "rgba(195, 123, 95, 0.20)",
                           shadowOffset: {
                               width: 3,
                               height: 10,
@@ -114,16 +115,16 @@ const FilterSheet2 = ({sheetRef} : Props) => {
                         borderColor: COLORS.primary,
                       }]}
                     >
-                      <Text style={[{ ...FONTS.fontMedium, fontSize: 13, color: colors.title }, activeSize === data && {  color: COLORS.white }]}>{data}</Text>
+                      <Text style={[{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.small, color: colors.title }, activeSize === data && {  color: COLORS.white }]}>{data}</Text>
                     </TouchableOpacity>
                   </View>
                   )
                 })}
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
-                <Text style={{ ...FONTS.fontMedium, fontSize: 18, color: colors.title }}>Categories:</Text>
+                <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.subtitle, color: colors.title }}>Categories:</Text>
                 <TouchableOpacity>
-                  <Text style={{ ...FONTS.fontRegular, fontSize: 13, color: colors.title }}>See All</Text>
+                  <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.small, color: colors.title }}>See All</Text>
                 </TouchableOpacity>
               </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 5 }}>
@@ -132,7 +133,7 @@ const FilterSheet2 = ({sheetRef} : Props) => {
                     <View
                       key={index}
                       style={[{
-                          shadowColor:theme.dark ? "#000": "rgba(195, 123, 95, 0.20)",
+                          shadowColor:theme.dark ? COLORS.black: "rgba(195, 123, 95, 0.20)",
                           shadowOffset: {
                               width: 3,
                               height: 10,
@@ -160,16 +161,16 @@ const FilterSheet2 = ({sheetRef} : Props) => {
                         borderColor: COLORS.primary,
                       }]}
                     >
-                      <Text style={[{ ...FONTS.fontMedium, fontSize: 13, color: colors.title }, active1Size === data && {  color: COLORS.white }]}>{data}</Text>
+                      <Text style={[{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.small, color: colors.title }, active1Size === data && {  color: COLORS.white }]}>{data}</Text>
                     </TouchableOpacity>
                   </View>
                   )
                 })}
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
-                <Text style={{ ...FONTS.fontMedium, fontSize: 18, color: colors.title }}>Size:</Text>
+                <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.subtitle, color: colors.title }}>Size:</Text>
                 <TouchableOpacity>
-                  <Text style={{ ...FONTS.fontRegular, fontSize: 13, color: colors.title }}>See All</Text>
+                  <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.small, color: colors.title }}>See All</Text>
                 </TouchableOpacity>
               </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 5 }}>
@@ -178,7 +179,7 @@ const FilterSheet2 = ({sheetRef} : Props) => {
                     <View
                       key={index}
                       style={[{
-                          shadowColor:theme.dark ? "#000": "rgba(195, 123, 95, 0.20)",
+                          shadowColor:theme.dark ? COLORS.black: "rgba(195, 123, 95, 0.20)",
                           shadowOffset: {
                               width: 3,
                               height: 10,
@@ -206,7 +207,7 @@ const FilterSheet2 = ({sheetRef} : Props) => {
                         borderColor: COLORS.primary,
                       }]}
                     >
-                      <Text style={[{ ...FONTS.fontMedium, fontSize: 13, color: colors.title }, active2Size === data && { color: COLORS.white }]}>{data}</Text>
+                      <Text style={[{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.small, color: colors.title }, active2Size === data && { color: COLORS.white }]}>{data}</Text>
                     </TouchableOpacity>
                   </View>
                   )
@@ -216,7 +217,7 @@ const FilterSheet2 = ({sheetRef} : Props) => {
                 <View style={{ width: '50%' }}>
                   <View
                       style={[{
-                          shadowColor:theme.dark ? "#000": "rgba(195, 123, 95, 0.20)",
+                          shadowColor:theme.dark ? COLORS.black: "rgba(195, 123, 95, 0.20)",
                           shadowOffset: {
                               width: 3,
                               height: 10,
@@ -240,7 +241,7 @@ const FilterSheet2 = ({sheetRef} : Props) => {
                 <View style={{ width: '50%' }}>
                   <View
                       style={[{
-                          shadowColor:theme.dark ? "#000": "rgba(195, 123, 95, 0.20)",
+                          shadowColor:theme.dark ? COLORS.black: "rgba(195, 123, 95, 0.20)",
                           shadowOffset: {
                               width: 3,
                               height: 10,

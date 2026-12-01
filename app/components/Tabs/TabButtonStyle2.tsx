@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React,{useState , useRef} from 'react';
-import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { COLORS, FONTS, SIZES } from '../../constants/theme';
 
@@ -83,8 +84,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     btnTextActive: {
-        color: '#fff',
-        fontWeight: 'bold',
+        color: COLORS.white,
+        ...FONTS.fontBold,
     },
 })
 

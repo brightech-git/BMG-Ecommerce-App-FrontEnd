@@ -74,6 +74,12 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error?.response?.status === 401 || error?.response?.status === 403) {
+      const authorization = error?.config?.headers?.Authorization;
+      // Guest failures must not clear the product cache. Also ignore responses
+      // from an older session after logout or a new login.
+      if (!_token || authorization !== `Bearer ${_token}`) {
+        return Promise.reject(error);
+      }
       if (error?.config?.alertOnSessionExpired) {
         console.log('[axiosInstance] 401/403 on a user action — session expired, logging out.');
         handleSessionExpired();

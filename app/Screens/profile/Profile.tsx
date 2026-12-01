@@ -1,15 +1,13 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/profile/Profile.tsx
 import React from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  ScrollView, StatusBar, Alert, Switch,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, StatusBar, Alert, Switch } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation, CommonActions } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useDispatch } from 'react-redux';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS, SIZES } from '../../constants/theme';
+import { FONTS, SIZES, TYPE_SCALE, COLORS } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useProfile } from '../../api/hooks/useProfile';
 import { useAuthToken } from '../../api/hooks/useAuthToken';
@@ -147,8 +145,8 @@ const Profile = () => {
 
         {/* Powered by */}
         <View style={{ alignItems: 'center', paddingVertical: 20 }}>
-          <Text style={{ fontSize: 12, color: C.textLight }}>Powered by</Text>
-          <Text style={{ fontSize: 14, color: C.textLight, fontWeight: '700', marginTop: 2 }}>
+          <Text style={{ fontSize: TYPE_SCALE.caption, color: C.textLight }}>Powered by</Text>
+          <Text style={{ fontSize: TYPE_SCALE.body, color: C.textLight, ...FONTS.fontBold, marginTop: 2 }}>
             Brightech Software Services Pvt Ltd
           </Text>
         </View>
@@ -161,13 +159,13 @@ const styles = StyleSheet.create({
   safe:        { flex: 1 },
   header:      { paddingHorizontal: SIZES.padding, paddingVertical: 14, borderBottomWidth: 1 },
   hTitle:      { ...FONTS.h5, ...FONTS.fontSemiBold },
-  profileCard: { flexDirection: 'row', alignItems: 'center', gap: 14, margin: SIZES.padding, padding: 16, borderRadius: 14, elevation: 2, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
+  profileCard: { flexDirection: 'row', alignItems: 'center', gap: 14, margin: SIZES.padding, padding: 16, borderRadius: 14, elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.06, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
   avatar:      { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
   avatarTxt:   { ...FONTS.h4 },
   name:        { ...FONTS.h6, ...FONTS.fontSemiBold },
   sub:         { ...FONTS.fontSm, marginTop: 1 },
-  sectionLabel: { marginHorizontal: SIZES.padding + 4, marginBottom: 6, marginTop: 4, ...FONTS.fontXs, fontWeight: '700', letterSpacing: 1 },
-  group:       { marginHorizontal: SIZES.padding, marginBottom: 14, borderRadius: 14, overflow: 'hidden', elevation: 1, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
+  sectionLabel: { marginHorizontal: SIZES.padding + 4, marginBottom: 6, marginTop: 4, ...FONTS.fontXs, ...FONTS.fontBold, letterSpacing: 1 },
+  group:       { marginHorizontal: SIZES.padding, marginBottom: 14, borderRadius: 14, overflow: 'hidden', elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
   row:         { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 14, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth },
   rowIcon:     { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   rowLabel:    { flex: 1, ...FONTS.font, ...FONTS.fontMedium },

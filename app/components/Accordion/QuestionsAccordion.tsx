@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { useState } from 'react';
-import { Text, TouchableOpacity, View, Image } from 'react-native';
+import { TouchableOpacity, View, Image } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
-import { COLORS, FONTS } from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 import CustomInput from '../Input/CustomInput';
 import Button from '../Button/Button';
@@ -69,7 +70,7 @@ const QuestionsAccordion = () => {
                 paddingVertical: 12,
                 paddingHorizontal: 15
             }}>
-                <Text style={[FONTS.fontMedium, { fontSize: 14, color: colors.title, flex: 1 }]}>{item.title}</Text>
+                <Text style={[FONTS.fontMedium, { fontSize: TYPE_SCALE.body, color: colors.title, flex: 1 }]}>{item.title}</Text>
                 <FeatherIcon name={isActive ? "chevron-up" : "chevron-down"} size={18} color={colors.title} />
             </View>
         )

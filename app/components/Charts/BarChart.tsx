@@ -25,7 +25,7 @@ const BasicBarChart = () => {
                 yAxisLabel="$"
                 fromZero={true}
                 chartConfig={{
-                    backgroundColor: "#fff",
+                    backgroundColor: COLORS.white,
                     backgroundGradientFrom: colors.card,
                     backgroundGradientTo: colors.card,
                     fillShadowGradientFrom: '#5384d7',
@@ -40,7 +40,7 @@ const BasicBarChart = () => {
                     propsForDots: {
                         r: "6",
                         strokeWidth: "2",
-                        stroke: "#fff"
+                        stroke: COLORS.white
                     },
                     propsForBackgroundLines: {
                         stroke: colors.text,

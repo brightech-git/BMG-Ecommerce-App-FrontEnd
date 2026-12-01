@@ -71,7 +71,7 @@ const NextBtn = ({percentage,scrollTo,theme}: Props) => {
                     />
                     <Circle
                         ref={progressRef}
-                        stroke={theme.dark ? '#fff' : '#000'}
+                        stroke={theme.dark ? COLORS.white : COLORS.black}
                         cx={center}
                         cy={center}
                         r={radius}

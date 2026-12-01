@@ -1,9 +1,9 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppSwitch.tsx
 import React, { useRef, useEffect } from 'react';
-import {
-  View, Text, TouchableOpacity, Animated, StyleSheet, ViewStyle,
-} from 'react-native';
-import { useTheme } from '../../../theme';
+import { View, TouchableOpacity, Animated, StyleSheet, ViewStyle } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext';
 
 type Props = {
   value: boolean;

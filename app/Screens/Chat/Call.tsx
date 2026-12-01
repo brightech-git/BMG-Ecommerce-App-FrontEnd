@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, FONTS } from '../../constants/theme';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
@@ -23,7 +24,7 @@ const Call = ({ navigation } : CallScreenProps) => {
                         onPress={() => navigation.goBack()}
                     >
                         <Image
-                            style={{ width: 18, height: 18, tintColor: '#fff', resizeMode: 'contain' }}
+                            style={{ width: 18, height: 18, tintColor: COLORS.white, resizeMode: 'contain' }}
                             source={IMAGES.arrowleft}
                         />
                     </TouchableOpacity>

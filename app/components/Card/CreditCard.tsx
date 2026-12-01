@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { View, Text, Image, Platform } from 'react-native'
+import { View, Image, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { COLORS, FONTS } from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 
 import { IMAGES } from '../../constants/Images';
@@ -35,13 +36,13 @@ const CreditCard = ({ debitcard, creditCard, creditcard } : any) => {
                             null
                             :
                             <View style={{ height: 20, width: 20, borderRadius: 50, borderWidth: 1, borderColor: COLORS.white, alignItems: 'center', flexDirection: 'row', justifyContent: 'center' }}>
-                                <View style={{ height: 12, width: 12, backgroundColor: '#fff', borderRadius: 50 }}></View>
+                                <View style={{ height: 12, width: 12, backgroundColor: COLORS.white, borderRadius: 50 }}></View>
                             </View>
                         }
                         {debitcard ?
-                            <Text style={{ ...FONTS.fontMedium, fontSize: 12, color: COLORS.white }}>DEBIT CARD</Text>
+                            <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.caption, color: COLORS.white }}>DEBIT CARD</Text>
                             :
-                            <Text style={{ ...FONTS.fontMedium, fontSize: 12, color: COLORS.white }}>CREDIT CARD</Text>
+                            <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.caption, color: COLORS.white }}>CREDIT CARD</Text>
                         }
                     </View>
                     <Image
@@ -50,15 +51,15 @@ const CreditCard = ({ debitcard, creditCard, creditcard } : any) => {
                     />
                 </View>
                 <Text style={{ ...FONTS.fontMedium, fontSize: creditCard ? 20 : 18, color: COLORS.white, paddingVertical: 20, paddingTop: creditCard ? 40 : 20 }}>**** **** **** 4532</Text>
-                <Text style={{ ...FONTS.fontMedium, fontSize: 14, color: COLORS.white, marginTop: creditcard ? 15 : creditCard ? 20 : 10 }}>ROOPA SMITH</Text>
+                <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.body, color: COLORS.white, marginTop: creditcard ? 15 : creditCard ? 20 : 10 }}>ROOPA SMITH</Text>
                 <View style={{ position: 'absolute', bottom: creditCard ? 20 : 10, right: 20, flexDirection: 'row', gap: 25 }}>
                     <View>
-                        <Text style={{ ...FONTS.fontRegular, fontSize: 12, color: COLORS.white, opacity: 0.5 }}>EXP</Text>
-                        <Text style={{ ...FONTS.fontMedium, fontSize: 14, color: COLORS.white }}>14/07</Text>
+                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.caption, color: COLORS.white, opacity: 0.5 }}>EXP</Text>
+                        <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.body, color: COLORS.white }}>14/07</Text>
                     </View>
                     <View>
-                        <Text style={{ ...FONTS.fontRegular, fontSize: 12, color: COLORS.white, opacity: 0.5 }}>CVV</Text>
-                        <Text style={{ ...FONTS.fontMedium, fontSize: 14, color: COLORS.white }}>012</Text>
+                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.caption, color: COLORS.white, opacity: 0.5 }}>CVV</Text>
+                        <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.body, color: COLORS.white }}>012</Text>
                     </View>
                 </View>
             </LinearGradient>

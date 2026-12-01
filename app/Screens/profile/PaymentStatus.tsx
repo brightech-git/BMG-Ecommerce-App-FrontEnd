@@ -1,12 +1,13 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/profile/PaymentStatus.tsx
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Animated, Dimensions, Easing } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, StatusBar, Animated, Dimensions, Easing } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { StackScreenProps } from '@react-navigation/stack';
 import { CommonActions } from '@react-navigation/native';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { getPaymentStatus } from '../../api/services/paymentService';
 import { Loader } from '../../components/common/StateViews';
@@ -166,7 +167,7 @@ const PaymentStatus = ({ route, navigation }: Props) => {
           {/* Glowing ring */}
           <Animated.View style={[styles.glowRing, { transform: [{ scale: scaleAnim }] }]}>
             <Animated.View style={[styles.innerRing, { transform: [{ scale: pulseAnim }] }]}>
-              <Feather name="check" size={52} color="#fff" />
+              <Feather name="check" size={52} color={COLORS.white} />
             </Animated.View>
           </Animated.View>
 
@@ -176,7 +177,7 @@ const PaymentStatus = ({ route, navigation }: Props) => {
             <Text style={styles.successTitle}>Order Placed Successfully</Text>
             <Text style={styles.successSub}>
               {isCod ? 'Your order' : 'Payment confirmed for order'}{' '}
-              <Text style={{ color: COLORS.primary, fontWeight: '700' }}>#{orderId}</Text>
+              <Text style={{ color: COLORS.primary, ...FONTS.fontBold }}>#{orderId}</Text>
               {' '}has been confirmed.{`\n`}We'll notify you once it's shipped!
             </Text>
 
@@ -241,17 +242,17 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
     shadowColor: COLORS.primary, shadowOpacity: 1, shadowRadius: 16, elevation: 12,
   },
-  congrats: { fontSize: 26, marginBottom: 6, textAlign: 'center' },
-  successTitle: { ...FONTS.h3, fontWeight: '800', color: '#fff', textAlign: 'center', letterSpacing: 0.4 },
+  congrats: { fontSize: TYPE_SCALE.displaySmall, marginBottom: 6, textAlign: 'center' },
+  successTitle: { ...FONTS.h3, ...FONTS.fontExtraBold, color: COLORS.white, textAlign: 'center', letterSpacing: 0.4 },
   successSub: { ...FONTS.font, color: '#aaa', textAlign: 'center', marginTop: 10, lineHeight: 22, maxWidth: 300 },
   badgeRow: { flexDirection: 'row', gap: 10, marginTop: 18 },
   badge: { backgroundColor: '#ffffff15', borderRadius: 20, paddingHorizontal: 14, paddingVertical: 7, borderWidth: 1, borderColor: '#ffffff20' },
-  badgeTxt: { ...FONTS.fontSm, color: '#fff', fontWeight: '600' },
+  badgeTxt: { ...FONTS.fontSm, color: COLORS.white, ...FONTS.fontSemiBold },
   // Shared
   primaryBtn: { backgroundColor: COLORS.primary, borderRadius: SIZES.radius_lg, paddingVertical: 15, paddingHorizontal: 48, marginTop: 8 },
-  primaryTxt: { ...FONTS.fontLg, fontWeight: '700', color: '#fff' },
+  primaryTxt: { ...FONTS.fontLg, ...FONTS.fontBold, color: COLORS.white },
   secondaryBtn: { paddingVertical: 12, paddingHorizontal: 40 },
-  secondaryTxt: { ...FONTS.font, fontWeight: '600', color: COLORS.primary },
+  secondaryTxt: { ...FONTS.font, ...FONTS.fontSemiBold, color: COLORS.primary },
   // Failed/Pending
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
   circle: { width: 110, height: 110, borderRadius: 55, alignItems: 'center', justifyContent: 'center', marginBottom: 22 },

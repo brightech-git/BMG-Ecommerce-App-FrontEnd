@@ -1,8 +1,10 @@
+import { ThemedText as Text } from './common/ThemedText';
 import React, { Component } from 'react';
-import { View, Text, SafeAreaView,Image } from 'react-native';
+import { View, SafeAreaView, Image } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import {  Circle, Text as SvgText, TextPath, TSpan, G, Svg }from 'react-native-svg';
 import { IMAGES } from '../constants/Images';
+import { FONT_FAMILY } from '../constants/theme';
 
 
 const SvgcurvedText = ({small} :any) => {
@@ -27,7 +29,7 @@ const SvgcurvedText = ({small} :any) => {
                         transform="rotate(-145)"
                         />
                     </G>
-                    <SvgText fill={colors.title} fontSize="11">
+                    <SvgText fill={colors.title} fontSize="11" fontFamily={FONT_FAMILY.regular}>
                         <TextPath href="#circle">
                             <TSpan dx="0" dy={small ? -10 : -18}>
                                 MORE  COLLECTION  EXPLORE

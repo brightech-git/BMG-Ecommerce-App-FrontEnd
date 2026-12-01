@@ -2,7 +2,7 @@
 import React, { useRef } from 'react';
 import { View, TouchableOpacity, StyleSheet, Animated, ViewStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 type IconVariant = 'default' | 'primary' | 'gold' | 'success' | 'error' | 'ghost';
 

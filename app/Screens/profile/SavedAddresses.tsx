@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/profile/SavedAddresses.tsx
 // Website: /account/address (AddressManager). Data: /addresses/customer/:customerId.
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, FlatList, StatusBar, Alert } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, FlatList, StatusBar, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
   hBtn: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   hTitle: { flex: 1, ...FONTS.h5, ...FONTS.fontSemiBold },
   card: { borderRadius: 14, padding: 14, marginBottom: 12, elevation: 1,
-    shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
+    shadowColor: COLORS.black, shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
   name: { ...FONTS.font, ...FONTS.fontSemiBold },
   tag: { backgroundColor: COLORS.primaryLight, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 4 },

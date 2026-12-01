@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React, { useState } from 'react';
 import { useTheme } from '@react-navigation/native';
-import { View, Text, SafeAreaView, Image, TouchableOpacity, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
-import { FONTS, COLORS } from '../../constants/theme';
+import { View, SafeAreaView, Image, TouchableOpacity, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
+import { FONTS, COLORS, TYPE_SCALE } from '../../constants/theme';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
 import CustomInput from '../../components/Input/CustomInput';
 import Button from '../../components/Button/Button';
@@ -59,7 +60,7 @@ const ForgotPassword = ({ navigation }: Props) => {
                         <View style={{ width: 600, height: 500, backgroundColor: '#360F00', borderRadius: 250, position: 'absolute', opacity: .8 }} />
                     </View>
                     <View style={{ position: 'absolute', top: 30, left: 20 }}>
-                        <Text style={{ ...FONTS.Marcellus, fontSize: 28, color: COLORS.white }}>Forgot{"\n"}Password</Text>
+                        <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.display, color: COLORS.white }}>Forgot{"\n"}Password</Text>
                     </View>
                 </View>
                 <View style={[GlobalStyleSheet.container, { paddingTop: 0, marginTop: -150, flex: 1 }]}>
@@ -75,11 +76,11 @@ const ForgotPassword = ({ navigation }: Props) => {
                         }]}
                     >
                         <View style={{ backgroundColor: colors.card, padding: 30, borderRadius: 40, paddingBottom: 50 }}>
-                            <Text style={{ ...FONTS.Marcellus, fontSize: 20, color: colors.title, lineHeight: 28 }}>
+                            <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.title, color: colors.title, lineHeight: 28 }}>
                                 Enter Your Registered{"\n"}Contact Number To{"\n"}Receive An OTP
                             </Text>
                             <View style={{ marginBottom: 10, marginTop: 20 }}>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>
                                     Contact Number<Text style={{ color: '#FF0000' }}>*</Text>
                                 </Text>
                                 <CustomInput
@@ -105,7 +106,7 @@ const ForgotPassword = ({ navigation }: Props) => {
                 </View>
                 <View style={{ paddingBottom: 15 }}>
                     <View style={{ alignItems: 'center', flexDirection: 'row', justifyContent: 'center' }}>
-                        <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>Back To </Text>
+                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>Back To </Text>
                         <TouchableOpacity onPress={() => navigation.navigate('SignIn')}>
                             <Text style={{ ...FONTS.fontMedium, borderBottomWidth: 1, borderBottomColor: colors.title, color: colors.title }}>
                                 Sign In

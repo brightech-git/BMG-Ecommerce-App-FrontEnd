@@ -1,9 +1,10 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React, { useState } from 'react';
 import { useTheme } from '@react-navigation/native';
-import { View, Text, SafeAreaView, Platform, KeyboardAvoidingView } from 'react-native';
+import { View, SafeAreaView, Platform, KeyboardAvoidingView } from 'react-native';
 import { StackScreenProps } from '@react-navigation/stack';
 import Header from '../../layout/Header';
-import { FONTS, COLORS } from '../../constants/theme';
+import { FONTS, COLORS, TYPE_SCALE } from '../../constants/theme';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
 import { Rating } from 'react-native-ratings';
 import CustomInput from '../../components/Input/CustomInput';
@@ -65,15 +66,15 @@ const WriteReview = ({ route, navigation }: Props) => {
                     {!!productName && (
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 10 }}>
                             <SmartImage uri={productImage} style={{ width: 60, height: 60, borderRadius: 10 }} />
-                            <Text style={{ ...FONTS.fontMedium, fontSize: 16, color: colors.title, flex: 1 }} numberOfLines={2}>
+                            <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.bodyLarge, color: colors.title, flex: 1 }} numberOfLines={2}>
                                 {productName}
                             </Text>
                         </View>
                     )}
 
                     <View style={{ alignItems: 'center', marginTop: 30 }}>
-                        <Text style={{ ...FONTS.Marcellus, fontSize: 24, color: colors.title }}>Overall Rating</Text>
-                        <Text style={{ ...FONTS.fontRegular, fontSize: 16, color: colors.text, marginTop: 5 }}>
+                        <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.heading, color: colors.title }}>Overall Rating</Text>
+                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyLarge, color: colors.text, marginTop: 5 }}>
                             {rating ? `You rated ${rating} out of 5` : 'Tap a star to rate this product'}
                         </Text>
                     </View>
@@ -87,7 +88,7 @@ const WriteReview = ({ route, navigation }: Props) => {
                     />
 
                     <View style={{ marginBottom: 15, marginTop: 30 }}>
-                        <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title, marginBottom: 5 }}>Full Name</Text>
+                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title, marginBottom: 5 }}>Full Name</Text>
                         <CustomInput
                             value={reviewerName}
                             onChangeText={setReviewerName}
@@ -95,7 +96,7 @@ const WriteReview = ({ route, navigation }: Props) => {
                         />
                     </View>
                     <View style={{ marginBottom: 15 }}>
-                        <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title, marginBottom: 5 }}>Product Review</Text>
+                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title, marginBottom: 5 }}>Product Review</Text>
                         <CustomInput
                             value={comment}
                             onChangeText={setComment}

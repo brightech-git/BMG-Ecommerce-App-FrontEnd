@@ -50,7 +50,7 @@ const ToggleStyle1 = (props) => {
                     style={[toggleStyle,{
                         height:24,
                         width:24,
-                        backgroundColor:"#fff",
+                        backgroundColor:COLORS.white,
                         top:4,
                         left:4,
                     }]}

@@ -1,3 +1,4 @@
+import { ThemedText as Text } from '../components/common/ThemedText';
 // app/layout/PersistentBottomTab.tsx
 // Floating bottom tab overlay for stack screens.
 // Does NOT use useNavigation / useNavigationState because this component
@@ -6,11 +7,8 @@
 // in Route.tsx) and navigates via the navigationRef singleton.
 
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Animated, Dimensions, Image, Platform,
-  Text, TouchableOpacity, View, StyleSheet,
-} from 'react-native';
-import { COLORS, FONTS, SIZES } from '../constants/theme';
+import { Animated, Dimensions, Image, Platform, TouchableOpacity, View, StyleSheet } from 'react-native';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../constants/theme';
 import { IMAGES } from '../constants/Images';
 import { GlobalStyleSheet } from '../constants/StyleSheet';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
@@ -95,7 +93,7 @@ const TabItem = ({ tab, isFocused, titleColor, cartCount, onPress }: TabItemProp
         </View>
       </Animated.View>
       {isFocused && (
-        <Text style={{ ...FONTS.fontMedium, color: titleColor, fontSize: 11, zIndex: 15 }}>
+        <Text style={{ ...FONTS.fontMedium, color: titleColor, fontSize: TYPE_SCALE.smallLabel, zIndex: 15 }}>
           {displayLabel}
         </Text>
       )}
@@ -113,9 +111,9 @@ const tabStyles = StyleSheet.create({
     paddingHorizontal: 3,
   },
   badgeTxt: {
-    color: '#fff',
-    fontSize: 9,
-    fontWeight: '700',
+    color: COLORS.white,
+    fontSize: TYPE_SCALE.tiny,
+    ...FONTS.fontBold,
     lineHeight: 12,
   },
 });

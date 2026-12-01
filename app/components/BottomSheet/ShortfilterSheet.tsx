@@ -1,9 +1,10 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState, } from 'react';
-import { View, Text,TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import BottomSheet, { BottomSheetBackdrop } from '@gorhom/bottom-sheet';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
 import { Checkbox, List } from 'react-native-paper';
-import { COLORS, FONTS, IMAGES } from '../../constants/theme';
+import { COLORS, FONTS, IMAGES, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 import FeatherIcon from 'react-native-vector-icons/Feather';
@@ -134,7 +135,7 @@ const ShortfilterSheet = (props, ref) => {
                                         label={data.title}
                                         labelStyle={{
                                             ...FONTS.font,
-                                            fontSize: 15,
+                                            fontSize: TYPE_SCALE.bodyMedium,
                                             color: colors.title,
                                             textAlign: 'left',
                                             width: '100%',

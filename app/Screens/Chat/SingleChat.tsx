@@ -1,7 +1,8 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 import React, { useRef, useState } from 'react'
-import { View, Text, SafeAreaView, Image, TouchableOpacity, TextInput, Platform } from 'react-native'
+import { View, SafeAreaView, Image, TouchableOpacity, Platform } from 'react-native';
 import { useTheme } from '@react-navigation/native'
-import { COLORS, FONTS} from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 
 import { IconButton } from 'react-native-paper';
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
@@ -186,10 +187,10 @@ const SingleChat = ({ navigation } : SingleChatScreenProps) => {
                             source={IMAGES.small4}
                         />
                         <View>
-                            <Text style={{ ...FONTS.fontMedium, fontSize: 16, color: colors.title }}>Emily Johnson</Text>
+                            <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.bodyLarge, color: colors.title }}>Emily Johnson</Text>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
                                 <View style={{ height: 10, width: 10, borderRadius: 12, backgroundColor: COLORS.success }}></View>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 13, color: colors.title }}>Online</Text>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.small, color: colors.title }}>Online</Text>
                             </View>
                         </View>
                     </View>
@@ -261,7 +262,7 @@ const SingleChat = ({ navigation } : SingleChatScreenProps) => {
 
                                             ]}
                                         >
-                                            <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: data.send ? colors.title : COLORS.white, paddingVertical: 10, paddingHorizontal: 10 }}>{data.title}</Text>
+                                            <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: data.send ? colors.title : COLORS.white, paddingVertical: 10, paddingHorizontal: 10 }}>{data.title}</Text>
                                         </View>
                                         {data.time &&
                                             <Text style={{ ...FONTS.fontXs, ...FONTS.fontRegular, color: COLORS.title, opacity: .5, marginTop: 3 }}>{data.time}</Text>
@@ -295,7 +296,7 @@ const SingleChat = ({ navigation } : SingleChatScreenProps) => {
                     position: 'absolute',
                     bottom: 0,
                     width: '100%',
-                    shadowColor: "#000",
+                    shadowColor: COLORS.black,
                     shadowOffset: {
                         width: 2,
                         height: 2,
@@ -313,7 +314,7 @@ const SingleChat = ({ navigation } : SingleChatScreenProps) => {
                             value={message}
                             placeholder='Type Something'
                             placeholderTextColor={colors.title}
-                            style={{ ...FONTS.fontRegular, fontSize: 15, paddingLeft: 45, color: colors.title, opacity: 0.4,flex:1 }}
+                            style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, paddingLeft: 45, color: colors.title, opacity: 0.4,flex:1 }}
                         />
                         <View style={{ position: 'absolute', left: 15, top: 13 }}>
                             <Image

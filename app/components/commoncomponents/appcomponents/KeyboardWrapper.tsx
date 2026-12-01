@@ -4,7 +4,7 @@ import {
   KeyboardAvoidingView, ScrollView, TouchableWithoutFeedback,
   Keyboard, Platform, StyleSheet, View, ViewStyle,
 } from 'react-native';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 type Props = {
   children: React.ReactNode;

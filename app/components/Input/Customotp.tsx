@@ -1,6 +1,7 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../common/ThemedText';
 import React, { useRef, useState } from "react";
-import { View, Text, StyleSheet,TouchableOpacity, TextInput } from 'react-native'
-import { COLORS, FONTS } from '../../constants/theme';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from "@react-navigation/native";
 
 
@@ -34,7 +35,7 @@ const Customotp = ({code,setCode,maximumLength,setIsPinReady} : props) => {
 
         return (
             <View  key={index} style={[styles.SplitBoxes, isDigitFocused ? styles.SplitBoxesFocused : null]}>
-                <Text style={[FONTS.fontJostLight,styles.SplitBoxText,{color:colors.title}]}>{digit}</Text>
+                <Text style={[FONTS.fontLight,styles.SplitBoxText,{color:colors.title}]}>{digit}</Text>
             </View>
         );
     };
@@ -99,9 +100,9 @@ const styles = StyleSheet.create({
         borderRadius:10
     },
     SplitBoxText :{
-        fontSize:28,
+        fontSize: TYPE_SCALE.display,
         textAlign:'center',
-        color:'#000'
+        color:COLORS.black
     },
     SplitBoxesFocused:{
         borderColor:COLORS.primary,

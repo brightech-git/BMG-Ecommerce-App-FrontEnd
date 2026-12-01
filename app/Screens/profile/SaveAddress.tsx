@@ -1,12 +1,10 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 // app/Screens/profile/SaveAddress.tsx
 // Website AddressModal field names (exact): name, phone, addressLine, locality,
 // city, state, pincode, landmark, alternatePhone, gstNumber, companyName, isDefault.
 // Pincode is validated against DTDC serviceability API before saving.
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, StatusBar,
-  KeyboardAvoidingView, Platform, ActivityIndicator,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, StatusBar, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import * as Location from 'expo-location';

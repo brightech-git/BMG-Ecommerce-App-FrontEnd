@@ -1,3 +1,5 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppGoldPriceCard.tsx
 //
 // Usage:
@@ -11,13 +13,10 @@
 //   />
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  Animated, Dimensions, ViewStyle,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Animated, Dimensions, ViewStyle } from 'react-native';
 import Svg, { Polyline, Defs, LinearGradient, Stop, Polygon } from 'react-native-svg';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 // ─────────────────────────────────────────────────────────────────
 // Types

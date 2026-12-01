@@ -1,5 +1,6 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 import React, { useState } from 'react';
-import { View, Text, SafeAreaView, Image, TextInput, TouchableOpacity } from 'react-native';
+import { View, SafeAreaView, Image, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import Header from '../../layout/Header';
 import Button from '../../components/Button/Button';

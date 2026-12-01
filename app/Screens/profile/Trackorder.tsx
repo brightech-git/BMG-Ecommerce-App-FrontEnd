@@ -1,3 +1,4 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 // app/Screens/profile/Trackorder.tsx
 // Primary:  GET /order/track/user?orderId= → { current_status, timeline[], order_id, items[], canCancel }
 // Secondary:GET /order/getOrder?orderId=   → payment / address fallback
@@ -6,15 +7,11 @@
 // Reorder:  POST /order/reorder
 // Invoice:  GET /order/invoice/:orderId    (on demand)
 import React, { useCallback, useMemo, useState } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  StatusBar, Alert, RefreshControl, ActivityIndicator,
-  Modal, TextInput, KeyboardAvoidingView, Platform,
-} from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, StatusBar, Alert, RefreshControl, ActivityIndicator, Modal, KeyboardAvoidingView, Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import {
   useOrderById, useOrderTrackByUser, useOrderStatusMaster,
@@ -578,7 +575,7 @@ const Trackorder = ({ route, navigation }: Props) => {
                           { backgroundColor: dotBg, borderColor: dotBorder },
                           isLatest && styles.tlDotCurrent,
                         ]}>
-                          {step.done && <Feather name="check" size={8} color="#fff" />}
+                          {step.done && <Feather name="check" size={8} color={COLORS.white} />}
                         </View>
                         {!isLast && (
                           <View style={[
@@ -780,7 +777,7 @@ const Trackorder = ({ route, navigation }: Props) => {
                 disabled={cancelling}
                 onPress={confirmCancel}
               >
-                <Text style={[styles.modalBtnTxt, { color: '#fff' }]}>
+                <Text style={[styles.modalBtnTxt, { color: COLORS.white }]}>
                   {cancelling ? 'Cancelling…' : 'Confirm Cancel'}
                 </Text>
               </TouchableOpacity>
@@ -815,7 +812,7 @@ const styles = StyleSheet.create({
 
   card: {
     borderRadius: 16, padding: 16, marginBottom: 10,
-    elevation: 2, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 6,
+    elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.06, shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
   },
 
@@ -840,7 +837,7 @@ const styles = StyleSheet.create({
   },
   stepLabel: {
     ...FONTS.fontXs, marginTop: 5,
-    textAlign: 'center', maxWidth: 40, fontSize: 8,
+    textAlign: 'center', maxWidth: 40, fontSize: TYPE_SCALE.micro,
   },
   stepLine: { flex: 1, height: 2, backgroundColor: '#E5E7EB', marginTop: 10 },
 
@@ -888,7 +885,7 @@ const styles = StyleSheet.create({
   tlLineDashed: { opacity: 0.35 },  // faded line between collapsed rows to suggest hidden steps
   tlBody:       { flex: 1, paddingBottom: 4 },
   tlLabel:      { ...FONTS.fontSm, ...FONTS.fontMedium },
-  tlDateInline: { ...FONTS.fontXs, fontWeight: '400' },
+  tlDateInline: { ...FONTS.fontXs, ...FONTS.fontRegular },
   tlMeta:       { ...FONTS.fontXs, marginTop: 2 },
   tlTime:       { ...FONTS.fontXs, marginTop: 2, fontStyle: 'italic' },
   seeAllBtn: {
@@ -930,7 +927,7 @@ const styles = StyleSheet.create({
 
   // Cancel modal
   modalOverlay:   { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center', padding: 24 },
-  modalBox:       { width: '100%', borderRadius: 16, padding: 20, elevation: 8, shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
+  modalBox:       { width: '100%', borderRadius: 16, padding: 20, elevation: 8, shadowColor: COLORS.black, shadowOpacity: 0.15, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
   modalTitle:     { ...FONTS.h5, ...FONTS.fontSemiBold, marginBottom: 6 },
   modalSub:       { ...FONTS.fontSm, marginBottom: 14, lineHeight: 20 },
   remarksInput:   { borderWidth: 1, borderRadius: 10, padding: 12, minHeight: 100, ...FONTS.fontSm },
@@ -945,7 +942,7 @@ const styles = StyleSheet.create({
   loaderBox: {
     borderRadius: 16, paddingVertical: 28, paddingHorizontal: 32,
     alignItems: 'center', gap: 12, elevation: 8,
-    shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 10, shadowOffset: { width: 0, height: 4 },
+    shadowColor: COLORS.black, shadowOpacity: 0.15, shadowRadius: 10, shadowOffset: { width: 0, height: 4 },
   },
   loaderTxt: { ...FONTS.fontSm, ...FONTS.fontSemiBold, textAlign: 'center' },
 });

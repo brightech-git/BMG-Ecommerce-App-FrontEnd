@@ -1,3 +1,4 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/Offers/Offers.tsx
 // Website page: Offer banners + Instant offers sections on home page (/offer_banner/list,
 // /instant_offers/list). Mirrors the website's offer display in mobile layout.
@@ -11,10 +12,7 @@
 // States: loading (Loader), empty (EmptyState), error (ErrorState), pull-to-refresh.
 // NOTE: root App.tsx provides SafeAreaView — use a plain View container.
 import React, { useMemo, useCallback } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet, ScrollView,
-  Dimensions, StatusBar, RefreshControl,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, Dimensions, StatusBar, RefreshControl } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -244,12 +242,12 @@ const styles = StyleSheet.create({
   scroll: { paddingBottom: 30 },
   section: { marginTop: 20, paddingHorizontal: PAD },
   secTitle: {
-    ...FONTS.h5, fontFamily: 'MarcellusRegular', marginBottom: 12,
+    ...FONTS.h5, ...FONTS.fontSemiBold, marginBottom: 12,
   },
   // Full-width banner
   bannerCard: {
     borderRadius: 14, overflow: 'hidden', marginBottom: 12,
-    elevation: 2, shadowColor: '#000', shadowOpacity: 0.08,
+    elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.08,
     shadowRadius: 5, shadowOffset: { width: 0, height: 3 },
   },
   bannerImg: {
@@ -264,7 +262,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.danger, paddingHorizontal: 8,
     paddingVertical: 3, borderRadius: 4,
   },
-  badgeTxt: { ...FONTS.fontXs, color: COLORS.white, fontWeight: '700' },
+  badgeTxt: { ...FONTS.fontXs, color: COLORS.white, ...FONTS.fontBold },
   bannerTitle: { flex: 1, ...FONTS.fontSm, ...FONTS.fontSemiBold, color: COLORS.white },
   // Half-width offer card
   grid: {
@@ -272,7 +270,7 @@ const styles = StyleSheet.create({
   },
   offerCard: {
     borderRadius: 14, overflow: 'hidden',
-    elevation: 2, shadowColor: '#000', shadowOpacity: 0.06,
+    elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.06,
     shadowRadius: 4, shadowOffset: { width: 0, height: 2 },
     marginBottom: 4,
   },
@@ -282,7 +280,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.danger, borderRadius: 4,
     paddingHorizontal: 7, paddingVertical: 3,
   },
-  offerBadgeTxt: { ...FONTS.fontXs, color: COLORS.white, fontWeight: '700' },
+  offerBadgeTxt: { ...FONTS.fontXs, color: COLORS.white, ...FONTS.fontBold },
   offerTitle: {
     ...FONTS.fontSm, ...FONTS.fontSemiBold,
     paddingHorizontal: 10, paddingTop: 8, lineHeight: 17,

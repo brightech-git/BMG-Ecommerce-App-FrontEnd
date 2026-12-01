@@ -1,8 +1,9 @@
+import { ThemedText as Text } from './ThemedText';
 // app/components/common/StateViews.tsx
 // Lightweight, theme-aware loading / empty / error views reused across all
 // new commerce screens. Built on the working constants/theme (COLORS/FONTS/SIZES).
 import React from 'react';
-import { View, Text, ActivityIndicator, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, ActivityIndicator, StyleSheet, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { COLORS, FONTS, SIZES } from '../../constants/theme';
 

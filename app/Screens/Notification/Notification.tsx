@@ -1,15 +1,13 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/Notification/Notification.tsx
 import React, { useCallback, useMemo, useState } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet, FlatList,
-  StatusBar, RefreshControl, Alert,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, FlatList, StatusBar, RefreshControl, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { useSelector } from 'react-redux';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS, SIZES } from '../../constants/theme';
+import { FONTS, SIZES, COLORS } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import {
   useNotifications,
@@ -115,7 +113,7 @@ const NotifCard = ({ item, onTap, onDelete, C }: CardProps) => (
 );
 
 const card = StyleSheet.create({
-  wrap:      { flexDirection: 'row', alignItems: 'flex-start', gap: 12, borderRadius: 14, padding: 14, borderWidth: 1, marginBottom: 10, elevation: 1, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
+  wrap:      { flexDirection: 'row', alignItems: 'flex-start', gap: 12, borderRadius: 14, padding: 14, borderWidth: 1, marginBottom: 10, elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   iconWrap:  { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   body:      { flex: 1 },
   top:       { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
@@ -272,7 +270,7 @@ const styles = StyleSheet.create({
   hTitle:     { ...FONTS.h5, ...FONTS.fontSemiBold },
   hSub:       { ...FONTS.fontXs },
   hAction:    { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 16 },
-  hActionTxt: { ...FONTS.fontXs, fontWeight: '700' },
+  hActionTxt: { ...FONTS.fontXs, ...FONTS.fontBold },
   list:       { paddingVertical: 12, paddingHorizontal: SIZES.padding, paddingBottom: 100 },
 });
 

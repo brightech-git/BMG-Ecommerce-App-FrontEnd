@@ -1,12 +1,11 @@
+import { ThemedText as Text } from '../common/ThemedText';
 // app/components/order/OrderInvoiceCard.tsx
 // Receipt-style invoice card — built entirely from local data, no invoice API.
 // Mirrors the web OrderDetails.jsx "Order Summary" section.
 import React from 'react';
-import {
-  View, Text, StyleSheet,
-} from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 
 /* ── helpers ── */
 const fmt = (v: any) => {
@@ -188,7 +187,7 @@ const OrderInvoiceCard: React.FC<OrderInvoiceCardProps> = ({
       {!!transactionId && (
         <View style={styles.summaryRow}>
           <Text style={styles.summaryKey}>Txn ID</Text>
-          <Text style={[styles.summaryVal, { fontSize: 10 }]} numberOfLines={1}>{transactionId}</Text>
+          <Text style={[styles.summaryVal, { fontSize: TYPE_SCALE.badge }]} numberOfLines={1}>{transactionId}</Text>
         </View>
       )}
       {!!paidOn && (
@@ -223,7 +222,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     overflow: 'hidden',
     elevation: 3,
-    shadowColor: '#000',
+    shadowColor: COLORS.black,
     shadowOpacity: 0.08,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },
@@ -253,7 +252,7 @@ const styles = StyleSheet.create({
     color: COLORS.title, letterSpacing: 0.5,
   },
   invoiceLabel: {
-    fontSize: 9, letterSpacing: 2,
+    fontSize: TYPE_SCALE.tiny, letterSpacing: 2,
     color: COLORS.primary, ...FONTS.fontSemiBold,
     marginTop: 1,
   },
@@ -275,7 +274,7 @@ const styles = StyleSheet.create({
 
   /* section label */
   sectionLabel: {
-    fontSize: 9, letterSpacing: 1.5, color: COLORS.textLight,
+    fontSize: TYPE_SCALE.tiny, letterSpacing: 1.5, color: COLORS.textLight,
     ...FONTS.fontSemiBold, paddingHorizontal: 16, marginBottom: 6,
   },
 
@@ -301,7 +300,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8, paddingVertical: 3,
     borderRadius: 20, borderWidth: 1,
   },
-  payBadgeTxt: { fontSize: 10, ...FONTS.fontSemiBold },
+  payBadgeTxt: { fontSize: TYPE_SCALE.badge, ...FONTS.fontSemiBold },
 
   /* total */
   totalRow: {
@@ -310,7 +309,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary + '08',
   },
   totalLabel: {
-    fontSize: 11, letterSpacing: 1, ...FONTS.fontBold, color: COLORS.title,
+    fontSize: TYPE_SCALE.smallLabel, letterSpacing: 1, ...FONTS.fontBold, color: COLORS.title,
   },
   totalAmt: {
     ...FONTS.h4, ...FONTS.fontBold, color: COLORS.primary,

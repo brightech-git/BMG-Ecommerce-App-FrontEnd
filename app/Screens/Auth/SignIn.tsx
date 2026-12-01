@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import { useTheme } from '@react-navigation/native';
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
-import { FONTS, COLORS } from '../../constants/theme';
+import { View, Image, TouchableOpacity, SafeAreaView, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
+import { FONTS, COLORS, TYPE_SCALE } from '../../constants/theme';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
 import CustomInput from '../../components/Input/CustomInput';
 import Button from '../../components/Button/Button';
@@ -70,7 +71,7 @@ const SignIn = ({ navigation }: SignInScreenProps) => {
                         <View style={{width:600,height:500,backgroundColor:'#360F00',borderRadius:250,position:'absolute',opacity:.8}}/>
                     </View>
                     <View style={{position:'absolute',top:30,left:20}}>
-                        <Text style={{...FONTS.Marcellus,fontSize:28,color:COLORS.white}}>Sign In To{"\n"}Your Account</Text>
+                        <Text style={{...FONTS.fontSemiBold,fontSize: TYPE_SCALE.display,color:COLORS.white}}>Sign In To{"\n"}Your Account</Text>
                     </View>
                 </View>
                 <View style={[GlobalStyleSheet.container,{paddingTop:0,marginTop:-150}]}>
@@ -86,9 +87,9 @@ const SignIn = ({ navigation }: SignInScreenProps) => {
                         }]}
                     >
                         <View style={{backgroundColor:colors.card,padding:30,borderRadius:40,paddingBottom:80}}>
-                            <Text style={{...FONTS.Marcellus,fontSize:20,color:colors.title,lineHeight:28}}>Welcome Back You've{"\n"}Been Missed!</Text>
+                            <Text style={{...FONTS.fontSemiBold,fontSize: TYPE_SCALE.title,color:colors.title,lineHeight:28}}>Welcome Back You've{"\n"}Been Missed!</Text>
                             <View style={{ marginBottom: 15, marginTop: 20 }}>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>
                                     Email / Phone / Username<Text style={{ color: '#FF0000' }}>*</Text>
                                 </Text>
                                 <CustomInput
@@ -97,7 +98,7 @@ const SignIn = ({ navigation }: SignInScreenProps) => {
                                 />
                             </View>
                             <View>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>
                                     Password<Text style={{ color: '#FF0000' }}>*</Text>
                                 </Text>
                                 <CustomInput
@@ -111,7 +112,7 @@ const SignIn = ({ navigation }: SignInScreenProps) => {
                                 >
                                     <Text style={{
                                         ...FONTS.fontRegular,
-                                        fontSize: 15,
+                                        fontSize: TYPE_SCALE.bodyMedium,
                                         color: colors.title,
                                         borderBottomWidth: 1,
                                         borderBottomColor: colors.title,
@@ -138,7 +139,7 @@ const SignIn = ({ navigation }: SignInScreenProps) => {
                 <View style={[GlobalStyleSheet.container,{paddingHorizontal:20,flex:1}]}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 30 }}>
                         <View style={{ height: 1, flex: 1, backgroundColor: colors.title }} />
-                        <Text style={{ ...FONTS.fontMedium, color: colors.text, marginHorizontal: 15, fontSize: 13 }}>
+                        <Text style={{ ...FONTS.fontMedium, color: colors.text, marginHorizontal: 15, fontSize: TYPE_SCALE.small }}>
                             Or continue with
                         </Text>
                         <View style={{ height: 1, flex: 1, backgroundColor: colors.title }} />
@@ -148,7 +149,7 @@ const SignIn = ({ navigation }: SignInScreenProps) => {
                             <SocialBtn
                                 icon={<Image style={{ height: 20, width: 20, resizeMode: 'contain' }} source={IMAGES.google2} />}
                                 rounded
-                                color={theme.dark ? '#000' : '#FFFFFF'}
+                                color={theme.dark ? COLORS.black : COLORS.white}
                                 text={googleLoading ? 'Signing in...' : 'Sign in with google'}
                                 onPress={signInWithGoogle}
                             />
@@ -156,7 +157,7 @@ const SignIn = ({ navigation }: SignInScreenProps) => {
                             <SocialBtn
                                 icon={<FontAwesome name='apple' size={20} color={colors.title} />}
                                 rounded
-                                color={theme.dark ? '#000' : '#FFFFFF'}
+                                color={theme.dark ? COLORS.black : COLORS.white}
                                 text={appleLoading ? 'Signing in...' : 'Sign in with apple'}
                                 onPress={signInWithApple}
                             />
@@ -164,7 +165,7 @@ const SignIn = ({ navigation }: SignInScreenProps) => {
                     </View>
                 </View>
                 <View style={{ alignItems: 'center', flexDirection: 'row', justifyContent: 'center', flex: 1 }}>
-                    <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>Not a member?</Text>
+                    <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>Not a member?</Text>
                     <TouchableOpacity onPress={() => navigation.replace('SignUp')}>
                         <Text style={{
                             ...FONTS.fontMedium,
@@ -177,10 +178,10 @@ const SignIn = ({ navigation }: SignInScreenProps) => {
 
                 {/* Powered by */}
                 <View style={{ alignItems: 'center', paddingBottom: 18, paddingTop: 4 }}>
-                    <Text style={{ ...FONTS.fontRegular, fontSize: 12, color: colors.text, opacity: 0.5 }}>
+                    <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.caption, color: colors.text, opacity: 0.5 }}>
                         Powered by
                     </Text>
-                    <Text style={{ ...FONTS.fontMedium, fontSize: 14, color: colors.text, opacity: 0.6 }}>
+                    <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.body, color: colors.text, opacity: 0.6 }}>
                         Brightech Software Services Pvt Ltd
                     </Text>
                 </View>

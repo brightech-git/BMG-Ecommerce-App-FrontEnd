@@ -1,6 +1,7 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { View, Text, TouchableOpacity, Image, Platform } from 'react-native';
-import { FONTS, COLORS } from '../../constants/theme';
+import { View, TouchableOpacity, Image, Platform } from 'react-native';
+import { FONTS, COLORS, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 
 import LikeBtn from '../LikeBtn';
@@ -68,7 +69,7 @@ const Cardstyle2 = ({id,onPress1, image, price, discount, delivery, title, mindi
                 onPress={() => onPress && onPress()} 
             >
                 <View style={{paddingHorizontal:15,paddingTop:15,paddingRight:0}}>
-                    <Text style={{ ...FONTS.Marcellus, fontSize:16, color: colors.title,}}>{title}</Text>
+                    <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.bodyLarge, color: colors.title,}}>{title}</Text>
                 </View>
                 <Image
                     style={{ width: '100%', height: undefined, aspectRatio:1 /.8 }}
@@ -78,22 +79,22 @@ const Cardstyle2 = ({id,onPress1, image, price, discount, delivery, title, mindi
                     {mindiscount
                         ?
                         <View>
-                            <Text style={{ ...FONTS.fontSemiBold, fontSize: 15, color: COLORS.success }}>{discount}</Text>
+                            <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.bodyMedium, color: COLORS.success }}>{discount}</Text>
                         </View>
                         :
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                            <Text style={{ ...FONTS.fontSemiBold, fontSize: 14, color: colors.title, marginTop: 2 }}>{price}</Text>
+                            <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.body, color: colors.title, marginTop: 2 }}>{price}</Text>
                             <Text
                                 style={{
                                     ...FONTS.fontRegular,
-                                    fontSize: 12,
+                                    fontSize: TYPE_SCALE.caption,
                                     textDecorationLine: 'line-through',
                                     textDecorationColor: 'rgba(0, 0, 0, 0.70)',
                                     color: theme.dark ? 'rgba(255,255,255, .7)' : 'rgba(0, 0, 0, 0.70)',
                                     marginRight: 5
                                 }}>{discount}
                             </Text>
-                            <Text numberOfLines={1} style={{ ...FONTS.fontMedium, fontSize: 13, color: COLORS.success ,paddingRight:40}}>{delivery}</Text>
+                            <Text numberOfLines={1} style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.small, color: COLORS.success ,paddingRight:40}}>{delivery}</Text>
                         </View>
                     }
                 </View>

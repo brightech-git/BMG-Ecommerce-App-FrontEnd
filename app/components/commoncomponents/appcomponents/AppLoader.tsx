@@ -1,7 +1,9 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppLoader.tsx
 import React, { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, Animated, Modal } from 'react-native';
-import { useTheme } from '../../../theme';
+import { View, StyleSheet, Animated, Modal } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext';
 
 type Props = {
   visible?: boolean;

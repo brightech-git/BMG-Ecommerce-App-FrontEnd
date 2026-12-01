@@ -1,13 +1,12 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS, TYPE_SCALE, COLORS } from '../../../constants/theme';
 // components/AppHeader.tsx
 import React, { useRef, useEffect } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  Animated, StatusBar, Platform,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Animated, StatusBar, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 export type HeaderAction = {
   iconName: string;
@@ -153,7 +152,7 @@ const styles = StyleSheet.create({
   subtitle:  { textAlign: 'center', marginTop: 1 },
   iconCircle:{ width: 38, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center', position: 'relative' },
   badgeDot:  { position: 'absolute', top: 2, right: 2, minWidth: 15, height: 15, borderRadius: 8, backgroundColor: '#DC2626', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3, borderWidth: 1.5 },
-  badgeText: { color: '#fff', fontSize: 8, fontWeight: '800' },
+  badgeText: { color: COLORS.white, fontSize: TYPE_SCALE.micro, ...FONTS.fontExtraBold },
   dc1:       { position: 'absolute', width: 130, height: 130, borderRadius: 65, top: -50, right: -20 },
   dc2:       { position: 'absolute', width: 80,  height: 80,  borderRadius: 40, top: 10,  right: 90 },
   goldStrip: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 2 },

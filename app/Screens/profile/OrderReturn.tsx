@@ -1,3 +1,4 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 // app/Screens/profile/OrderReturn.tsx
 // Website page: /return (ReturnRequest). Mirrors the website's refund/return form.
 // Files created: app/Screens/profile/OrderReturn.tsx
@@ -9,10 +10,7 @@
 // States: loading on submit, success view, validation errors.
 // NOTE: root App.tsx provides SafeAreaView — use a plain View container.
 import React, { useState } from 'react';
-import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView,
-  StatusBar, KeyboardAvoidingView, Platform, Alert,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, StatusBar, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';

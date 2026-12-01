@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import {Feather} from '@expo/vector-icons';
 import { useTheme } from '@react-navigation/native';
 import { COLORS, FONTS } from '../../constants/theme';

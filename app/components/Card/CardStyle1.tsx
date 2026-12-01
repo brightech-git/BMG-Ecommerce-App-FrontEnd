@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { View, Text, TouchableOpacity, Image, Platform } from 'react-native';
+import { View, TouchableOpacity, Image, Platform } from 'react-native';
 import LikeBtn from '../LikeBtn';
-import { FONTS, COLORS } from '../../constants/theme';
+import { FONTS, COLORS, TYPE_SCALE } from '../../constants/theme';
 import { useNavigation, useTheme } from '@react-navigation/native';
 
 import { IMAGES } from '../../constants/Images';
@@ -79,17 +80,17 @@ const CardStyle1 = ({id, image, title, price, discount,onPress1,onPress2, closeb
                 </View>
                 <View style={{ padding:Cardstyle4 ? 20 :10,paddingTop:Cardstyle4 ? 0 : null,backgroundColor:card3 ? null :colors.card,borderBottomLeftRadius:20,borderBottomRightRadius:20,alignItems:card3 ?'center':null }}>
                     {Cardstyle4 ?
-                        <Text style={{...FONTS.fontMedium,fontSize:13,color:COLORS.success,marginBottom:5}}>{offer}</Text> 
+                        <Text style={{...FONTS.fontMedium,fontSize: TYPE_SCALE.small,color:COLORS.success,marginBottom:5}}>{offer}</Text>
                         :
                         null
                     }
-                    <Text style={{ ...FONTS.Marcellus, fontSize:card3 ?  16 : 18, color: colors.title,textAlign:card3 ? 'center' : 'left',paddingRight:card3 ? 0 : 20 }}>{title}</Text>
+                    <Text style={{ ...FONTS.fontSemiBold, fontSize:card3 ?  16 : 18, color: colors.title,textAlign:card3 ? 'center' : 'left',paddingRight:card3 ? 0 : 20 }}>{title}</Text>
                     <View style={{ position:Cardstyle4 ? 'absolute' : null,bottom:Cardstyle4 ? 20 : null,right:Cardstyle4 ? 20 : null,flexDirection:Cardstyle4 ? 'column' : 'row', alignItems: 'center', gap: 5, marginTop: 5 }}>
                         {Cardstyle4 ?
 
                             <Text style={{ ...FONTS.fontSemiBold, fontSize:card3 ?  16 : 18, color: colors.title, }}>{price}</Text>
                             :
-                            <Text style={{ ...FONTS.Marcellus, fontSize:card3 ?  16 : 18, color: colors.title, }}>{price}</Text>
+                            <Text style={{ ...FONTS.fontSemiBold, fontSize:card3 ?  16 : 18, color: colors.title, }}>{price}</Text>
                         }
                         {Cardstyle4 ?
 
@@ -104,7 +105,7 @@ const CardStyle1 = ({id, image, title, price, discount,onPress1,onPress2, closeb
                             :
                             <Text
                                 style={{
-                                    ...FONTS.Marcellus,
+                                    ...FONTS.fontSemiBold,
                                     fontSize:card3 ?  13 : 14,
                                     textDecorationLine: 'line-through',
                                     color: theme.dark ? 'rgba(255,255,255, .4)' : 'rgba(0, 0, 0, 0.40)',

@@ -1,3 +1,4 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/AboutUs/AboutUs.tsx
 // Website page: /about — company info. Data: GET /company/all (HOME.COMPANY).
 // Files created: app/Screens/AboutUs/AboutUs.tsx
@@ -8,13 +9,10 @@
 // States: loading (Loader), error (ErrorState), populated view.
 // NOTE: root App.tsx provides SafeAreaView — use a plain View container.
 import React, { useMemo } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, StatusBar,
-  TouchableOpacity, RefreshControl,
-} from 'react-native';
+import { View, StyleSheet, ScrollView, StatusBar, TouchableOpacity, RefreshControl } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useCompanyInfo } from '../../api/hooks/useHome';
 import { SmartImage } from '../../components/common/SmartImage';
@@ -188,7 +186,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
     alignItems: 'center', justifyContent: 'center', marginBottom: 16,
   },
-  brandName: { fontFamily: 'MarcellusRegular', fontSize: 26, textAlign: 'center' },
+  brandName: { ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.displaySmall, textAlign: 'center' },
   tagline: { ...FONTS.fontSm, textAlign: 'center', marginTop: 6, fontStyle: 'italic' },
   estBadge: {
     marginTop: 12, backgroundColor: COLORS.primaryLight,
@@ -197,14 +195,14 @@ const styles = StyleSheet.create({
   estTxt: { ...FONTS.fontSm, ...FONTS.fontSemiBold, color: COLORS.primary },
   // Sections
   section: { marginTop: 20, paddingHorizontal: SIZES.padding },
-  secTitle: { fontFamily: 'MarcellusRegular', fontSize: 18, marginBottom: 10 },
+  secTitle: { ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.subtitle, marginBottom: 10 },
   bodyText: { ...FONTS.font, lineHeight: 24 },
   // Vision / Mission
   visionCard: {
     flexDirection: 'row', gap: 12,
     borderRadius: 14, padding: 16,
     borderLeftWidth: 4, borderLeftColor: COLORS.primary,
-    elevation: 1, shadowColor: '#000', shadowOpacity: 0.05,
+    elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.05,
     shadowRadius: 4, shadowOffset: { width: 0, height: 2 },
   },
   visionIcon: {

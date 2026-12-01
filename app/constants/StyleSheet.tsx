@@ -131,7 +131,7 @@ export const GlobalStyleSheet = StyleSheet.create({
     notification: {
         height: 16,
         width: 16,
-        backgroundColor: '#FF3131',
+        backgroundColor: COLORS.danger,
         borderRadius: 16,
         alignItems: 'center',
         justifyContent: 'center',

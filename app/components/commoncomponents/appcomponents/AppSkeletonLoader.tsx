@@ -1,3 +1,4 @@
+import { COLORS } from '../../../constants/theme';
 // components/AppSkeletonLoader.tsx
 //
 // Usage:
@@ -22,7 +23,7 @@ import React, { useEffect, useRef } from 'react';
 import {
   View, StyleSheet, Animated, Dimensions, ViewStyle,
 } from 'react-native';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 const { width: SW } = Dimensions.get('window');
 
@@ -432,11 +433,11 @@ const styles = StyleSheet.create({
 
   // card
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: COLORS.white,
     borderRadius: 18,
     padding: 16,
     marginHorizontal: 16,
-    shadowColor: '#000',
+    shadowColor: COLORS.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.07,
     shadowRadius: 8,
@@ -457,7 +458,7 @@ const styles = StyleSheet.create({
   profileAvatarWrap: {
     borderRadius: 42,
     borderWidth: 3,
-    borderColor: '#fff',
+    borderColor: COLORS.white,
     overflow: 'hidden',
   },
 
@@ -473,11 +474,11 @@ const styles = StyleSheet.create({
 
   // portfolio
   portfolio: {
-    backgroundColor: '#fff',
+    backgroundColor: COLORS.white,
     borderRadius: 18,
     marginHorizontal: 16,
     overflow: 'hidden',
-    shadowColor: '#000',
+    shadowColor: COLORS.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.07,
     shadowRadius: 8,
@@ -495,10 +496,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   gridItem: {
-    backgroundColor: '#fff',
+    backgroundColor: COLORS.white,
     borderRadius: 16,
     overflow: 'hidden',
-    shadowColor: '#000',
+    shadowColor: COLORS.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.07,
     shadowRadius: 6,

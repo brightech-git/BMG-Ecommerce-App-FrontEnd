@@ -1,6 +1,7 @@
+import { ThemedText as Text } from '../components/common/ThemedText';
 import React from 'react';
-import { Image, Platform, Text, TouchableOpacity, View, } from 'react-native';
-import { COLORS, FONTS} from '../constants/theme';
+import { Image, Platform, TouchableOpacity, View } from 'react-native';
+import { COLORS, FONTS, TYPE_SCALE } from '../constants/theme';
 import { Feather ,FontAwesome,MaterialIcons} from '@expo/vector-icons';
 import { useNavigation, useTheme } from '@react-navigation/native';
 import { IconButton } from 'react-native-paper';
@@ -70,7 +71,7 @@ const Header = (props: { color?: any; transparent?: any; paddingLeft?: any; left
                         </View>
                     }
                     <View style={{ flex: 1,marginRight:props.rightIcon ? 0 : props.rightIcon2 ? 0 :props.rightIcon3 ? 0 :props.rightIcon4 ? 0 : 20}}>
-                        <Text style={{ ...FONTS.Marcellus, fontSize: 18, color: colors.title, textAlign: props.titleLeft ? 'left' : 'center' }}>{props.title}</Text>
+                        <Text style={{ ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.subtitle, color: colors.title, textAlign: props.titleLeft ? 'left' : 'center' }}>{props.title}</Text>
                         {props.productId &&
                             <Text style={{ ...FONTS.fontSm, color: colors.text, textAlign: 'center', marginTop: 2 }}>{props.productId}</Text>
                         }

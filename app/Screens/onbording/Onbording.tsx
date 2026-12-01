@@ -1,13 +1,10 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/onbording/Onbording.tsx
 import React, { useRef, useState, useMemo } from 'react';
 import { useTheme } from '@react-navigation/native';
-import {
-  View, Text, Image, Animated,
-  StyleSheet, Platform, TouchableOpacity,
-  ActivityIndicator, FlatList,
-} from 'react-native';
+import { View, Image, Animated, StyleSheet, Platform, TouchableOpacity, ActivityIndicator, FlatList } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import Button from '../../components/Button/Button';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
@@ -196,7 +193,7 @@ const styles = StyleSheet.create({
   },
   skip: {
     ...FONTS.fontRegular,
-    fontSize: 16,
+    fontSize: TYPE_SCALE.bodyLarge,
     color: COLORS.white,
     textDecorationLine: 'underline',
   },

@@ -1,14 +1,12 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/profile/HelpCenter.tsx
 // Help & Info page — company info from /company/all, support links, legal links, social links.
 import React, { useMemo } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  ScrollView, StatusBar, Linking,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, StatusBar, Linking } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS, SIZES } from '../../constants/theme';
+import { FONTS, SIZES, COLORS } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useCompanyInfo } from '../../api/hooks/useHome';
 import { absUrl } from '../../utils/image';
@@ -178,13 +176,13 @@ const styles = StyleSheet.create({
   hTitle:      { flex: 1, textAlign: 'center', ...FONTS.h6, ...FONTS.fontSemiBold },
   body:        { padding: SIZES.padding, paddingBottom: 40, gap: 0 },
 
-  companyCard: { borderRadius: 16, padding: 20, alignItems: 'center', marginBottom: 20, elevation: 1, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
+  companyCard: { borderRadius: 16, padding: 20, alignItems: 'center', marginBottom: 20, elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
   companyLogo: { width: 100, height: 60, marginBottom: 12 },
   companyName: { ...FONTS.h6, ...FONTS.fontSemiBold, textAlign: 'center', marginBottom: 6 },
   companyMeta: { ...FONTS.fontXs, marginTop: 2 },
 
-  sectionLabel: { ...FONTS.fontXs, fontWeight: '700', letterSpacing: 1, marginBottom: 6, marginTop: 16, marginLeft: 4 },
-  group:        { borderRadius: 14, overflow: 'hidden', elevation: 1, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, marginBottom: 4 },
+  sectionLabel: { ...FONTS.fontXs, ...FONTS.fontBold, letterSpacing: 1, marginBottom: 6, marginTop: 16, marginLeft: 4 },
+  group:        { borderRadius: 14, overflow: 'hidden', elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, marginBottom: 4 },
   row:          { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth },
   rowIcon:      { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   rowLabel:     { ...FONTS.font, ...FONTS.fontMedium },

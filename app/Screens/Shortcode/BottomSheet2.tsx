@@ -1,4 +1,5 @@
-import { View, Text } from 'react-native'
+import { ThemedText as Text } from '../../components/common/ThemedText';
+import { View } from 'react-native';
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useTheme } from '@react-navigation/native';
 import RBSheet from 'react-native-raw-bottom-sheet';

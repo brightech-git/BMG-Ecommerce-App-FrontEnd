@@ -1,7 +1,9 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppDivider.tsx
 import React from 'react';
-import { View, Text, StyleSheet, ViewStyle } from 'react-native';
-import { useTheme } from '../../../theme';
+import { View, StyleSheet, ViewStyle } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext';
 
 type Props = {
   label?: string;

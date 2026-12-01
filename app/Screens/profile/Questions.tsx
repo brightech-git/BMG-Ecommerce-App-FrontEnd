@@ -1,3 +1,4 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/profile/Questions.tsx
 // Website page: /faq — Frequently Asked Questions accordion.
 // Rebuilt: replaced old template that used QuestionsAccordion + old Header + SafeAreaView.
@@ -7,10 +8,7 @@
 // Interaction: expandable accordion — tap question to expand/collapse answer.
 // NOTE: root App.tsx provides SafeAreaView — use a plain View container.
 import React, { useState, useCallback } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet, ScrollView,
-  StatusBar, LayoutAnimation, UIManager, Platform,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, StatusBar, LayoutAnimation, UIManager, Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS, FONTS, SIZES } from '../../constants/theme';
@@ -205,7 +203,7 @@ const styles = StyleSheet.create({
   catBlock:  { marginBottom: 20 },
   catHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
   catTitle:  { ...FONTS.fontSm, ...FONTS.fontSemiBold, color: COLORS.primary },
-  card:      { borderRadius: 14, overflow: 'hidden', elevation: 1, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
+  card:      { borderRadius: 14, overflow: 'hidden', elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   item:      {},
   question:  { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
   questionTxt: { flex: 1, ...FONTS.fontSm, ...FONTS.fontSemiBold, lineHeight: 18 },

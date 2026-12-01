@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState, } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import BottomSheet, { BottomSheetBackdrop } from '@gorhom/bottom-sheet';
 import RBSheet from "react-native-raw-bottom-sheet";
 import { GlobalStyleSheet } from '../../constants/StyleSheet';

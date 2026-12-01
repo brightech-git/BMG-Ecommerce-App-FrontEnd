@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { Text } from 'react-native';
+
 import CustomInput from './CustomInput';
-import { COLORS } from '../../constants/theme';
+import { COLORS, TYPE_SCALE } from '../../constants/theme';
 
 const MOBILE_REGEX = /^[6-9]\d{9}$/;
 
@@ -41,7 +42,7 @@ const MobileInput = ({ value, onChangeText, error, ...rest }: MobileInputProps) 
                 {...rest}
             />
             {!!error && (
-                <Text style={{ color: COLORS.danger, fontSize: 12, marginTop: 3 }}>
+                <Text style={{ color: COLORS.danger, fontSize: TYPE_SCALE.caption, marginTop: 3 }}>
                     {error}
                 </Text>
             )}

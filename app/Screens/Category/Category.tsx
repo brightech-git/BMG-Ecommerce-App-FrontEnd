@@ -1,16 +1,14 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/Category/Category.tsx
 // Shows the bmgWorld categories from /budget-categories/getOnlyVisible —
 // the same data source used in the Home screen category section.
 import React, { useMemo } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  FlatList, Dimensions, StatusBar,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, FlatList, Dimensions, StatusBar } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS, SIZES } from '../../constants/theme';
+import { FONTS, SIZES, COLORS } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useBudgetBanners } from '../../api/hooks/useHome';
 import { absUrl } from '../../utils/image';
@@ -131,7 +129,7 @@ const styles = StyleSheet.create({
   header:     { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: 1 },
   hBtn:       { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   hTitle:     { flex: 1, ...FONTS.h5, ...FONTS.fontSemiBold },
-  card:       { borderRadius: 14, overflow: 'hidden', elevation: 2, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 5, shadowOffset: { width: 0, height: 2 } },
+  card:       { borderRadius: 14, overflow: 'hidden', elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.06, shadowRadius: 5, shadowOffset: { width: 0, height: 2 } },
   img:        { width: '100%', height: CARD_W },
   cardFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 10, borderTopWidth: StyleSheet.hairlineWidth },
   cardTitle:  { ...FONTS.fontSm, ...FONTS.fontSemiBold, flex: 1 },

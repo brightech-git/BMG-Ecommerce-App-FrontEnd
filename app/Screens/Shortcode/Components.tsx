@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React from 'react';
-import { SafeAreaView, ScrollView, Text, View, Image, Platform } from 'react-native';
+import { SafeAreaView, ScrollView, View, Image, Platform } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { COLORS, FONTS, SIZES } from '../../constants/theme';
 import Header from '../../layout/Header';

@@ -1,13 +1,11 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/Product/ProductDetails.tsx
 import React, { useMemo, useState, useEffect, useRef } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet, ScrollView,
-  Dimensions, StatusBar, Alert, FlatList,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, Dimensions, StatusBar, Alert, FlatList } from 'react-native';
 import { Feather, AntDesign, Ionicons } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS, SIZES } from '../../constants/theme';
+import { FONTS, SIZES, COLORS } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useProductDetail, useRelatedProducts } from '../../api/hooks/useProductDetail';
 import { useProductReviews } from '../../api/hooks/useReviews';
@@ -330,7 +328,7 @@ const styles = StyleSheet.create({
   header:   { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 8, borderBottomWidth: 1 },
   hBtn:     { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   hTitle:   { flex: 1, ...FONTS.h6, ...FONTS.fontSemiBold, textAlign: 'center' },
-  heart:    { position: 'absolute', top: 14, right: 14, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', elevation: 3, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
+  heart:    { position: 'absolute', top: 14, right: 14, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', elevation: 3, shadowColor: COLORS.black, shadowOpacity: 0.12, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   dots:     { position: 'absolute', bottom: 12, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 5 },
   dot:      { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(0,0,0,0.2)' },
   body:     { padding: SIZES.padding },
@@ -340,20 +338,20 @@ const styles = StyleSheet.create({
   price:    { ...FONTS.h4, ...FONTS.fontBold },
   orig:     { ...FONTS.font, textDecorationLine: 'line-through' },
   offer:    { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 5 },
-  offerTxt: { ...FONTS.fontXs, fontWeight: '700' },
+  offerTxt: { ...FONTS.fontXs, ...FONTS.fontBold },
   rateCard: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14, padding: 10, borderRadius: 10 },
   rateTxt:  { ...FONTS.fontSm, flex: 1 },
   chips:    { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
-  chip:     { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, elevation: 1, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
+  chip:     { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.04, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
   chipLabel:  { ...FONTS.fontXs, marginBottom: 1 },
   chipValue:  { ...FONTS.fontSm, ...FONTS.fontSemiBold },
   secTitle:   { ...FONTS.h6, ...FONTS.fontSemiBold, marginTop: 20, marginBottom: 10 },
   desc:       { ...FONTS.font, lineHeight: 22 },
-  relCard:    { width: 140, borderRadius: 12, overflow: 'hidden', elevation: 2, shadowColor: '#000', shadowOpacity: 0.07, shadowRadius: 5, shadowOffset: { width: 0, height: 2 } },
+  relCard:    { width: 140, borderRadius: 12, overflow: 'hidden', elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.07, shadowRadius: 5, shadowOffset: { width: 0, height: 2 } },
   relImgWrap: { position: 'relative' },
   relImg:     { width: 140, height: 140 },
   relBadge:   { position: 'absolute', top: 6, left: 6, borderRadius: 4, paddingHorizontal: 5, paddingVertical: 2 },
-  relBadgeTxt:{ ...FONTS.fontXs, fontWeight: '700' },
+  relBadgeTxt:{ ...FONTS.fontXs, ...FONTS.fontBold },
   relName:    { ...FONTS.fontSm, ...FONTS.fontSemiBold, padding: 8, paddingBottom: 2 },
   relPrice:   { ...FONTS.fontSm, ...FONTS.fontBold, paddingHorizontal: 8 },
   relOrig:    { ...FONTS.fontXs, textDecorationLine: 'line-through', paddingBottom: 8 },

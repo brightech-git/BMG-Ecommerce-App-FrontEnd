@@ -1,13 +1,11 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/Category/Products.tsx
 import React, { useCallback, useMemo, useState } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet, StatusBar,
-  Modal, ScrollView, SafeAreaView,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, StatusBar, Modal, ScrollView, SafeAreaView } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS } from '../../constants/theme';
+import { FONTS, TYPE_SCALE, COLORS } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useProductListing } from '../../api/hooks/useProducts';
 import { ProductList, toCardItem, ViewMode } from '../../components/ProductCard/ProductCard';
@@ -73,12 +71,12 @@ const Chip = ({ label, active, onPress, primary, title, faint }: ChipP) => (
     activeOpacity={0.75} onPress={onPress}
     style={[cs.chip, active ? { backgroundColor: primary, borderColor: primary } : { borderColor: faint }]}
   >
-    <Text style={[cs.lbl, { color: active ? '#fff' : title }]}>{label}</Text>
+    <Text style={[cs.lbl, { color: active ? COLORS.white : title }]}>{label}</Text>
   </TouchableOpacity>
 );
 const cs = StyleSheet.create({
   chip: { paddingHorizontal: 13, paddingVertical: 7, borderRadius: 20, borderWidth: 1, marginRight: 8, marginBottom: 8 },
-  lbl:  { ...FONTS.fontSm, fontWeight: '600' },
+  lbl:  { ...FONTS.fontSm, ...FONTS.fontSemiBold },
 });
 
 /* ─── Sort sheet ────────────────────────────────────────────────── */
@@ -249,17 +247,17 @@ const fs = StyleSheet.create({
   hdr:      { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingTop: 16, paddingBottom: 14, borderBottomWidth: 1 },
   title:    { ...FONTS.h6, ...FONTS.fontSemiBold, flex: 1 },
   badge:    { width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginRight: 10 },
-  badgeTxt: { color: '#fff', fontSize: 11, fontWeight: '700' },
+  badgeTxt: { color: COLORS.white, fontSize: TYPE_SCALE.smallLabel, ...FONTS.fontBold },
   closeBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   body:     { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 12 },
-  sec:      { ...FONTS.fontXs, fontWeight: '700', letterSpacing: 1, marginBottom: 12 },
+  sec:      { ...FONTS.fontXs, ...FONTS.fontBold, letterSpacing: 1, marginBottom: 12 },
   chips:    { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 4 },
   div:      { height: 1, marginVertical: 16 },
   footer:   { flexDirection: 'row', gap: 12, padding: 16, borderTopWidth: 1 },
   resetBtn: { flex: 1, paddingVertical: 14, borderRadius: 12, borderWidth: 1, alignItems: 'center' },
   resetTxt: { ...FONTS.font, ...FONTS.fontSemiBold },
   applyBtn: { flex: 2, paddingVertical: 14, borderRadius: 12, alignItems: 'center' },
-  applyTxt: { ...FONTS.font, ...FONTS.fontSemiBold, color: '#fff', fontSize: 15 },
+  applyTxt: { ...FONTS.font, ...FONTS.fontSemiBold, color: COLORS.white, fontSize: TYPE_SCALE.bodyMedium },
 });
 
 /* ─── Main screen ───────────────────────────────────────────────── */
@@ -360,13 +358,13 @@ const Products = ({ route, navigation }: Props) => {
             style={[styles.modeBtn, viewMode === 'list' && { backgroundColor: C.primary }]}
             onPress={() => setViewMode('list')}
           >
-            <Feather name="list" size={15} color={viewMode === 'list' ? '#fff' : C.primary} />
+            <Feather name="list" size={15} color={viewMode === 'list' ? COLORS.white : C.primary} />
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.modeBtn, viewMode === 'grid2' && { backgroundColor: C.primary }]}
             onPress={() => setViewMode('grid2')}
           >
-            <Feather name="grid" size={15} color={viewMode === 'grid2' ? '#fff' : C.primary} />
+            <Feather name="grid" size={15} color={viewMode === 'grid2' ? COLORS.white : C.primary} />
           </TouchableOpacity>
         </View>
 
@@ -516,15 +514,15 @@ const styles = StyleSheet.create({
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: 6, paddingVertical: 8, borderRadius: 20, borderWidth: 1,
   },
-  subBtnTxt: { ...FONTS.fontSm, fontWeight: '600' },
+  subBtnTxt: { ...FONTS.fontSm, ...FONTS.fontSemiBold },
   subDivider: { width: 1, height: 30, marginHorizontal: 8 },
   badge:      { width: 17, height: 17, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
-  badgeTxt:   { color: '#fff', fontSize: 10, fontWeight: '700' },
+  badgeTxt:   { color: COLORS.white, fontSize: TYPE_SCALE.badge, ...FONTS.fontBold },
 
   /* Pills */
   pillsRow: { flexGrow: 0, borderBottomWidth: 1 },
   pill:     { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 16, borderWidth: 1 },
-  pillTxt:  { ...FONTS.fontXs, fontWeight: '600' },
+  pillTxt:  { ...FONTS.fontXs, ...FONTS.fontSemiBold },
 });
 
 export default Products;

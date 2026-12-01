@@ -3,7 +3,7 @@ import React from 'react';
 import {
   View, TouchableOpacity, StyleSheet, Animated, ViewStyle,
 } from 'react-native';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 type Props = {
   children: React.ReactNode;

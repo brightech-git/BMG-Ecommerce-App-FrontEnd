@@ -1,15 +1,16 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/profile/Checkout.tsx
 // Website: /checkout.
 // KEY FIX: itemId must be Number(TAGKEY) — the piece-level unique numeric identifier.
 // KEY FIX: shippingFee now calculated live via /shipping/calculate (destPincode + weightInGrams).
 // KEY FIX: totalAmount = subtotal + shippingFee (grandTotal).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, StatusBar, ActivityIndicator, Modal, Animated } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ScrollView, StatusBar, ActivityIndicator, Modal, Animated } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useCart } from '../../api/hooks/useCart';
 import { useAddresses } from '../../api/hooks/useAddresses';
@@ -1033,7 +1034,7 @@ const styles = StyleSheet.create({
   addrLine: { ...FONTS.fontSm, marginTop: 2 },
   addrPhone: { ...FONTS.fontXs, marginTop: 2 },
   defaultBadge: { backgroundColor: COLORS.primary + '18', borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
-  defaultBadgeTxt: { ...FONTS.fontXs, color: COLORS.primary, fontWeight: '600' },
+  defaultBadgeTxt: { ...FONTS.fontXs, color: COLORS.primary, ...FONTS.fontSemiBold },
   viewMoreBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 8, marginBottom: 4 },
   itemRow: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 10, marginBottom: 8 },
   itemName: { flex: 1, ...FONTS.fontSm },
@@ -1068,8 +1069,8 @@ const styles = StyleSheet.create({
   placeBtnDisabled: { opacity: 0.6 },
   placeTxt: { ...FONTS.fontLg, ...FONTS.fontSemiBold, color: COLORS.white },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
-  modalCard: { width: 240, borderRadius: 20, padding: 32, alignItems: 'center', elevation: 10, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 12 },
-  modalIcon: { fontSize: 48, marginBottom: 12 },
+  modalCard: { width: 240, borderRadius: 20, padding: 32, alignItems: 'center', elevation: 10, shadowColor: COLORS.black, shadowOpacity: 0.2, shadowRadius: 12 },
+  modalIcon: { fontSize: TYPE_SCALE.displayLarge, marginBottom: 12 },
   modalLabel: { ...FONTS.fontLg, ...FONTS.fontSemiBold, textAlign: 'center' },
 });
 

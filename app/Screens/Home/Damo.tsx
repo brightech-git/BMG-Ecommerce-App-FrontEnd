@@ -1,4 +1,5 @@
-import { View, Text } from 'react-native'
+import { ThemedText as Text } from '../../components/common/ThemedText';
+import { View } from 'react-native';
 import React from 'react'
 
 const Damo = () => {

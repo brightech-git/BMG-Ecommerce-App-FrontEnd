@@ -1,10 +1,11 @@
-import { View, Text, SafeAreaView, Image, Platform } from 'react-native'
+import { ThemedText as Text } from '../../components/common/ThemedText';
+import { View, SafeAreaView, Image, Platform } from 'react-native';
 import React from 'react'
 import { useTheme } from '@react-navigation/native'
 import Header from '../../layout/Header';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
 
-import { COLORS, FONTS} from '../../constants/theme';
+import { COLORS, FONTS, TYPE_SCALE } from '../../constants/theme';
 import Divider from '../../components/Dividers/Divider';
 import { ScrollView } from 'react-native-gesture-handler';
 import Button from '../../components/Button/Button';
@@ -71,7 +72,7 @@ const Coupons = () => {
                                 <View
                                     key={index}
                                     style={[{
-                                        shadowColor: "#000",
+                                        shadowColor: COLORS.black,
                                         shadowOffset: {
                                             width: 2,
                                             height: 2,
@@ -85,13 +86,13 @@ const Coupons = () => {
                                     }]}
                                 >
                                     <View style={{ height: 78, width: '100%', borderRadius: 12, backgroundColor: colors.card, padding: 15, flexDirection: 'row', alignItems: 'center', gap: 40, }}>
-                                        <Text style={{ ...FONTS.fontRegular, fontSize: 16, color: colors.title, marginLeft: 10 }}>{data.offer}</Text>
+                                        <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyLarge, color: colors.title, marginLeft: 10 }}>{data.offer}</Text>
                                         <View style={{ transform: [{ rotate: '90deg' }], width: 60, position: 'absolute', top: 25, left: 45 }}>
                                             <Divider dashed color={theme.dark ? 'rgba(255,255,255,0.4)':'rgba(0,0,0,0.4)'} />
                                         </View>
                                         <View style={{flex:1}}>
-                                            <Text style={{ ...FONTS.fontMedium, fontSize: 16, color: colors.title }}>{data.title}</Text>
-                                            <Text style={{ ...FONTS.fontRegular, fontSize: 14, color: colors.title, opacity: 0.6 }}>{data.text}</Text>
+                                            <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.bodyLarge, color: colors.title }}>{data.title}</Text>
+                                            <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.body, color: colors.title, opacity: 0.6 }}>{data.text}</Text>
                                         </View>
                                     </View>
                                 </View>
@@ -99,7 +100,7 @@ const Coupons = () => {
                         })}
                     </View>
                     <View style={{ marginVertical: 20, marginTop: 10, borderBottomWidth: 1, borderBottomColor: colors.border, marginHorizontal: -15, paddingHorizontal: 15, paddingBottom: 15 }}>
-                        <Text style={{ ...FONTS.fontMedium, fontSize: 18, color: colors.title }}>Discount On Your Sale</Text>
+                        <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.subtitle, color: colors.title }}>Discount On Your Sale</Text>
                     </View>
                     <View style={{ marginHorizontal: -15, borderBottomWidth: 1, borderBottomColor: colors.border, paddingBottom: 20 }}>
                         <ScrollView
@@ -121,7 +122,7 @@ const Coupons = () => {
                     </View>
                     <View>
                         <View style={{ paddingVertical: 15 }}>
-                            <Text style={{ ...FONTS.fontMedium, fontSize: 18, color: colors.title }}>Featured Offer For You</Text>
+                            <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.subtitle, color: colors.title }}>Featured Offer For You</Text>
                         </View>
                         <View style={{ marginHorizontal: -15, borderBottomWidth: 1, borderBottomColor: colors.border, paddingBottom: 20 }}>
                             <ScrollView
@@ -137,8 +138,8 @@ const Coupons = () => {
                                                 source={data.image}
                                             />
                                             <View style={{ marginTop: 10, alignItems: 'center' }}>
-                                                <Text style={{ ...FONTS.fontMedium, fontSize: 14, color: colors.title }}>{data.title}</Text>
-                                                <Text style={{ ...FONTS.fontMedium, fontSize: 13, color: COLORS.danger }}>{data.offer}</Text>
+                                                <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.body, color: colors.title }}>{data.title}</Text>
+                                                <Text style={{ ...FONTS.fontMedium, fontSize: TYPE_SCALE.small, color: COLORS.danger }}>{data.offer}</Text>
                                             </View>
                                             <View style={{ width: '100%', paddingHorizontal: 15, marginTop: 10 }}>
                                                 <Button

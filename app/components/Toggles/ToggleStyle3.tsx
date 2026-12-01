@@ -1,9 +1,10 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import FeatherIcon from 'react-native-vector-icons/Feather';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 
 const ToggleStyle3 = (props) => {
     
@@ -50,14 +51,14 @@ const ToggleStyle3 = (props) => {
                         justifyContent:'space-around',
                     }}
                 >
-                    <Text style={{...FONTS.font,...FONTS.fontBold,fontSize:10,color:COLORS.white}}>ON</Text>
-                    <Text style={{...FONTS.font,...FONTS.fontBold,fontSize:10,color:COLORS.white}}>OFF</Text>
+                    <Text style={{...FONTS.font,...FONTS.fontBold,fontSize: TYPE_SCALE.badge,color:COLORS.white}}>ON</Text>
+                    <Text style={{...FONTS.font,...FONTS.fontBold,fontSize: TYPE_SCALE.badge,color:COLORS.white}}>OFF</Text>
                 </View>
                 <Animated.View
                     style={[toggleStyle,{
                         height:24,
                         width:24,
-                        backgroundColor:'#fff',
+                        backgroundColor:COLORS.white,
                         top:4,
                         left:4,
                     }]}

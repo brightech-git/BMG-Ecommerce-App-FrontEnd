@@ -1,5 +1,6 @@
+import { ThemedText as Text } from './common/ThemedText';
 import React from 'react'
-import { View, Text,StyleSheet  } from 'react-native'
+import { View, StyleSheet } from 'react-native';
 import Svg from 'react-native-svg';
 
 

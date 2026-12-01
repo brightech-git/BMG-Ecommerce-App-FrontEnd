@@ -1,9 +1,10 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Linking } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, StatusBar, Linking } from 'react-native';
 import { StackScreenProps } from '@react-navigation/stack';
 import { Feather } from '@expo/vector-icons';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 
 type Props = StackScreenProps<RootStackParamList, 'UpdateRequired'>;
@@ -50,7 +51,7 @@ const styles = StyleSheet.create({
   message:   { ...FONTS.font, textAlign: 'center', lineHeight: 22, marginBottom: 6 },
   hint:      { ...FONTS.fontXs, textAlign: 'center', marginBottom: 32, fontStyle: 'italic' },
   updateBtn: { paddingHorizontal: 40, paddingVertical: 14, borderRadius: 14, minWidth: 180, alignItems: 'center' },
-  updateTxt: { ...FONTS.font, ...FONTS.fontSemiBold, fontSize: 16 },
+  updateTxt: { ...FONTS.font, ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.bodyLarge },
 });
 
 export default UpdateRequired;

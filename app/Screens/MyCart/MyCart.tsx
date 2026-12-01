@@ -1,10 +1,8 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/MyCart/MyCart.tsx
 // Cart with per-item selection. Only selected items are passed to Checkout.
 import React, { useMemo, useState, useEffect } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  FlatList, StatusBar, Alert,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, FlatList, StatusBar, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -132,7 +130,7 @@ const MyCart = () => {
           <View style={[styles.selectAllRow, { backgroundColor: C.card, borderBottomColor: C.borderColor }]}>
             <TouchableOpacity style={styles.checkRow} onPress={toggleAll}>
               <View style={[styles.checkbox, { borderColor: C.borderColor, backgroundColor: C.card }, allSelected && styles.checkboxActive]}>
-                {allSelected && <Feather name="check" size={11} color="#fff" />}
+                {allSelected && <Feather name="check" size={11} color={COLORS.white} />}
               </View>
               <Text style={[styles.selectAllTxt, { color: C.title }]}>
                 {allSelected ? 'Deselect All' : `Select All (${cartProducts.length})`}
@@ -155,7 +153,7 @@ const MyCart = () => {
                   {/* Checkbox */}
                   <TouchableOpacity style={styles.checkTap} onPress={() => toggleItem(key)}>
                     <View style={[styles.checkbox, { borderColor: C.borderColor, backgroundColor: C.card }, checked && styles.checkboxActive]}>
-                      {checked && <Feather name="check" size={11} color="#fff" />}
+                      {checked && <Feather name="check" size={11} color={COLORS.white} />}
                     </View>
                   </TouchableOpacity>
 
@@ -215,7 +213,7 @@ const styles = StyleSheet.create({
   selectAllTxt:   { ...FONTS.fontSm, ...FONTS.fontMedium },
   selectedInfo:   { ...FONTS.fontXs, color: COLORS.primary, ...FONTS.fontSemiBold },
 
-  row:      { flexDirection: 'row', alignItems: 'center', borderRadius: 14, padding: 10, marginBottom: 12, elevation: 2, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
+  row:      { flexDirection: 'row', alignItems: 'center', borderRadius: 14, padding: 10, marginBottom: 12, elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.05, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   rowDimmed:{ opacity: 0.45 },
   checkTap: { paddingRight: 8, alignSelf: 'center' },
   thumb:    { width: 80, height: 80, borderRadius: 10 },

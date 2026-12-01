@@ -1,11 +1,8 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { useEffect, useRef, useCallback } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  Animated, Dimensions, TouchableWithoutFeedback,
-  BackHandler, Modal,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Animated, Dimensions, TouchableWithoutFeedback, BackHandler, Modal } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 
 const { width } = Dimensions.get('window');
 const CARD_W = Math.min(width * 0.86, 360);
@@ -69,7 +66,7 @@ function AlertBtn({ btn, onDismiss, isLast }: { btn: AlertButton; onDismiss?: ()
         { backgroundColor: bg, borderColor: border, borderWidth: s === 'secondary' || s === 'ghost' ? 1.5 : 0, transform: [{ scale }] },
         !isLast && { marginRight: 8 },
       ]}>
-        <Text style={[FONTS.fontMedium, { fontSize: 15, color: txtColor }]}>{btn.label}</Text>
+        <Text style={[FONTS.fontMedium, { fontSize: TYPE_SCALE.bodyMedium, color: txtColor }]}>{btn.label}</Text>
       </Animated.View>
     </TouchableOpacity>
   );
@@ -182,7 +179,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 24,
     overflow: 'hidden',
-    shadowColor: '#000',
+    shadowColor: COLORS.black,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.2,
     shadowRadius: 16,
@@ -192,10 +189,10 @@ const styles = StyleSheet.create({
   iconRing:  { width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center', marginVertical: 16 },
   iconBg:    { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
   spinner:   { width: 44, height: 44, borderRadius: 22, borderWidth: 4, borderColor: COLORS.borderColor, borderTopColor: COLORS.primary },
-  title:     { fontSize: 18, color: COLORS.dark, textAlign: 'center', marginBottom: 8 },
-  message:   { fontSize: 14, color: COLORS.label, textAlign: 'center', lineHeight: 22, paddingHorizontal: 8 },
+  title:     { fontSize: TYPE_SCALE.subtitle, color: COLORS.dark, textAlign: 'center', marginBottom: 8 },
+  message:   { fontSize: TYPE_SCALE.body, color: COLORS.label, textAlign: 'center', lineHeight: 22, paddingHorizontal: 8 },
   divider:   { width: '100%', height: StyleSheet.hairlineWidth, backgroundColor: COLORS.borderColor, marginVertical: 16 },
   btnRow:    { flexDirection: 'row', width: '100%' },
   btn:       { height: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  waitText:  { fontSize: 13, color: COLORS.label, marginTop: 8 },
+  waitText:  { fontSize: TYPE_SCALE.small, color: COLORS.label, marginTop: 8 },
 });

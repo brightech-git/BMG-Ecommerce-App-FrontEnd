@@ -1,8 +1,10 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppChip.tsx
 import React, { useRef } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Animated, ViewStyle } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Animated, ViewStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 type Props = {
   label: string;

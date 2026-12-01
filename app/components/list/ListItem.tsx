@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { Text, View, Image } from 'react-native';
+import { View, Image } from 'react-native';
 import FeatherIcon from "react-native-vector-icons/Feather";
 import Ripple from 'react-native-material-ripple';
 import { SIZES, FONTS, COLORS } from '../../constants/theme';

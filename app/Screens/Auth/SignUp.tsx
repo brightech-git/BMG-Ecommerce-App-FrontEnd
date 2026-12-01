@@ -1,7 +1,8 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React, { useEffect, useState, useCallback } from 'react';
 import { useTheme } from '@react-navigation/native';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
-import { FONTS, COLORS } from '../../constants/theme';
+import { View, Image, TouchableOpacity, SafeAreaView, Platform, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
+import { FONTS, COLORS, TYPE_SCALE } from '../../constants/theme';
 import { GlobalStyleSheet } from '../../constants/StyleSheet';
 import CustomInput from '../../components/Input/CustomInput';
 import Button from '../../components/Button/Button';
@@ -103,7 +104,7 @@ const SignUp = ({ navigation } : SignUpScreenProps) => {
                         <View style={{width:600,height:500,backgroundColor:'#360F00',borderRadius:250,position:'absolute',opacity:.8}}/>
                     </View>
                     <View style={{position:'absolute',top:30,left:20}}> 
-                        <Text style={{...FONTS.Marcellus,fontSize:28,color:COLORS.card}}>Create your{"\n"}Account</Text>
+                        <Text style={{...FONTS.fontSemiBold,fontSize: TYPE_SCALE.display,color:COLORS.card}}>Create your{"\n"}Account</Text>
                     </View>
                 </View>
                 <View style={[GlobalStyleSheet.container,{paddingTop:0,marginTop:-150}]}>
@@ -122,9 +123,9 @@ const SignUp = ({ navigation } : SignUpScreenProps) => {
                         }]}
                     >
                         <View style={{backgroundColor:colors.card,padding:30,borderRadius:40,paddingBottom:40}}>
-                            <Text style={{...FONTS.Marcellus,fontSize:20,color:colors.title,lineHeight:28}}>Welcome Back! Please Enter{"\n"}Your Deails</Text>
+                            <Text style={{...FONTS.fontSemiBold,fontSize: TYPE_SCALE.title,color:colors.title,lineHeight:28}}>Welcome Back! Please Enter{"\n"}Your Deails</Text>
                             <View style={{ marginBottom: 15, marginTop: 20 }}>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>Username<Text style={{ color: '#FF0000' }}>*</Text></Text>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>Username<Text style={{ color: '#FF0000' }}>*</Text></Text>
                                 <CustomInput
                                     inputxs
                                     
@@ -133,14 +134,14 @@ const SignUp = ({ navigation } : SignUpScreenProps) => {
                                 />
                             </View>
                             <View style={{ marginBottom: 15 }}>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>Contact Number<Text style={{ color: '#FF0000' }}>*</Text></Text>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>Contact Number<Text style={{ color: '#FF0000' }}>*</Text></Text>
                                 <MobileInput
                                     value={form.contactNumber}
                                     onChangeText={(value: string) => setForm(f => ({ ...f, contactNumber: value }))}
                                 />
                             </View>
                             <View style={{ marginBottom: 15 }}>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>Email Address<Text style={{ color: '#FF0000' }}>*</Text></Text>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>Email Address<Text style={{ color: '#FF0000' }}>*</Text></Text>
                                 <CustomInput
                                     inputxs
                                     value={form.email}
@@ -148,7 +149,7 @@ const SignUp = ({ navigation } : SignUpScreenProps) => {
                                 />
                             </View>
                             <View>
-                                <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>Password<Text style={{ color: '#FF0000' }}>*</Text></Text>
+                                <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>Password<Text style={{ color: '#FF0000' }}>*</Text></Text>
                                 <CustomInput
                                     inputxs
                                     type={'password'}
@@ -168,7 +169,7 @@ const SignUp = ({ navigation } : SignUpScreenProps) => {
                                     }}>
                                         {isChecked && <Feather name="check" size={12} color={COLORS.white} />}
                                     </View>
-                                    <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title, flex: 1 }}>
+                                    <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title, flex: 1 }}>
                                         I agree to all Term, Privacy and Fees
                                     </Text>
                                 </TouchableOpacity>
@@ -207,7 +208,7 @@ const SignUp = ({ navigation } : SignUpScreenProps) => {
                             ...FONTS.fontMedium,
                             color: colors.text,
                             marginHorizontal: 15,
-                            fontSize: 13
+                            fontSize: TYPE_SCALE.small
                         }}>Or continue with</Text>
                         <View
                             style={{
@@ -222,7 +223,7 @@ const SignUp = ({ navigation } : SignUpScreenProps) => {
                             <SocialBtn
                                 icon={<Image style={{ height: 20, width: 20, resizeMode: 'contain' }} source={IMAGES.google2} />}
                                 rounded
-                                color={theme.dark ? '#000':'#FFFFFF'}
+                                color={theme.dark ? COLORS.black:COLORS.white}
                                 text={googleLoading ? 'Signing in...' : 'Sign in with google'}
                                 onPress={signInWithGoogle}
                             />
@@ -230,14 +231,14 @@ const SignUp = ({ navigation } : SignUpScreenProps) => {
                             <SocialBtn
                                 icon={<FontAwesome name='apple' size={20} color={colors.title} />}
                                 rounded
-                                color={theme.dark ? '#000':'#FFFFFF'}
+                                color={theme.dark ? COLORS.black:COLORS.white}
                                 text={'Sign in with apple'}
                             />
                         )}
                     </View>
                 </View>
                 <View style={{ alignItems: 'center', flexDirection: 'row', justifyContent: 'center',flex:1,paddingBottom:10 }}>
-                    <Text style={{ ...FONTS.fontRegular, fontSize: 15, color: colors.title }}>Already have and account?</Text>
+                    <Text style={{ ...FONTS.fontRegular, fontSize: TYPE_SCALE.bodyMedium, color: colors.title }}>Already have and account?</Text>
                     <TouchableOpacity
                         onPress={() => navigation.navigate('SignIn')}
                     >

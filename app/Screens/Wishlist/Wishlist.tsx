@@ -1,10 +1,9 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 // app/Screens/Wishlist/Wishlist.tsx
 // Website page: /wishlist (Wishlist). Data: /wishlist (useWishlist).
 // NOTE: root App.tsx provides SafeAreaView, so use a plain View container.
 import React, { useMemo } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet, FlatList, Dimensions, StatusBar,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, FlatList, Dimensions, StatusBar } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -111,7 +110,7 @@ const styles = StyleSheet.create({
   hBtn: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   hTitle: { flex: 1, ...FONTS.h5, ...FONTS.fontSemiBold },
   card: { borderRadius: 14, overflow: 'hidden', elevation: 2,
-    shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 5, shadowOffset: { width: 0, height: 2 } },
+    shadowColor: COLORS.black, shadowOpacity: 0.06, shadowRadius: 5, shadowOffset: { width: 0, height: 2 } },
   img: { width: '100%', height: CARD_W },
   remove: { position: 'absolute', top: 8, right: 8, width: 28, height: 28, borderRadius: 14,
     alignItems: 'center', justifyContent: 'center', elevation: 2 },

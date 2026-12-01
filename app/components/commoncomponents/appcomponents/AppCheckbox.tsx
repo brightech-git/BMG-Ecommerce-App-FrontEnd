@@ -1,10 +1,10 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppCheckbox.tsx
 import React, { useRef, useEffect } from 'react';
-import {
-  View, Text, TouchableOpacity, Animated, StyleSheet, ViewStyle,
-} from 'react-native';
+import { View, TouchableOpacity, Animated, StyleSheet, ViewStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 type Props = {
   checked: boolean;

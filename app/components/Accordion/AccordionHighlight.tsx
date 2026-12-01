@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React, { useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
 import FeatherIcon from "react-native-vector-icons/Feather";
 import { COLORS, FONTS, SIZES } from '../../constants/theme';

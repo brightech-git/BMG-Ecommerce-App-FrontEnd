@@ -1,7 +1,9 @@
+import { ThemedText as Text } from '../../common/ThemedText';
+import { FONTS } from '../../../constants/theme';
 // components/AppText.tsx
 import React from 'react';
-import { Text, TextStyle, StyleSheet } from 'react-native';
-import { useTheme } from '../../../theme';
+import { TextStyle, StyleSheet } from 'react-native';
+import { useTheme } from '../../../context/ThemeContext';
 
 export type TextVariant =
   | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'

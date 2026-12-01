@@ -1,5 +1,6 @@
+import { ThemedText as Text } from '../../components/common/ThemedText';
 import React, { useState } from 'react';
-import { Modal, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import { Feather  } from '@expo/vector-icons';
 import LoginModal from '../../components/Modal/LoginModal';

@@ -1,6 +1,7 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react'
-import { View, Text } from 'react-native'
-import { COLORS, FONTS, SIZES } from '../../constants/theme'
+import { View } from 'react-native';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme'
 
 const BadgeLight = ({ title, color, style, rounded, size, text } : any) => {
     return (
@@ -44,10 +45,10 @@ const BadgeLight = ({ title, color, style, rounded, size, text } : any) => {
                         color: color ? color : text ? COLORS.title : COLORS.primary
                     },
                     size === "md" && {
-                        fontSize: 13,
+                        fontSize: TYPE_SCALE.small,
                     },
                     size === "lg" && {
-                        fontSize: 15,
+                        fontSize: TYPE_SCALE.bodyMedium,
                         lineHeight: 20,
                     }]}>{title}</Text>
             </View>

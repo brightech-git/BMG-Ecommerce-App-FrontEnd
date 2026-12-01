@@ -1,16 +1,13 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../components/common/ThemedText';
 // app/Screens/profile/ChangePassword.tsx
 // Field is defined OUTSIDE the screen component so its type is stable across renders.
 // If it were inside, every keystroke would recreate the component type → TextInput unmounts → focus lost.
 import React, { useState } from 'react';
-import {
-  View, Text, TextInput, TouchableOpacity,
-  StyleSheet, StatusBar, KeyboardAvoidingView,
-  Platform, ScrollView,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, StatusBar, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StackScreenProps } from '@react-navigation/stack';
 import { RootStackParamList } from '../../Navigations/RootStackParamList';
-import { FONTS, SIZES } from '../../constants/theme';
+import { FONTS, SIZES, TYPE_SCALE, COLORS } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
 import { useChangePassword } from '../../api/hooks/useProfile';
 import { ThemeColors } from '../../context/ThemeContext';
@@ -166,9 +163,9 @@ const styles = StyleSheet.create({
   infoBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: 12 },
   infoTxt:    { flex: 1, ...FONTS.fontSm, lineHeight: 18 },
 
-  card:       { borderRadius: 16, overflow: 'hidden', elevation: 1, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
+  card:       { borderRadius: 16, overflow: 'hidden', elevation: 1, shadowColor: COLORS.black, shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
   fieldWrap:  { paddingHorizontal: 14, paddingTop: 14, paddingBottom: 10 },
-  label:      { ...FONTS.fontXs, fontWeight: '600', marginBottom: 6, letterSpacing: 0.3 },
+  label:      { ...FONTS.fontXs, ...FONTS.fontSemiBold, marginBottom: 6, letterSpacing: 0.3 },
   inputRow:   { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 10, paddingHorizontal: 12 },
   input:      { flex: 1, paddingVertical: 13, ...FONTS.font },
   eyeBtn:     { padding: 8 },
@@ -176,8 +173,8 @@ const styles = StyleSheet.create({
   errorBox:   { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 10 },
   errorTxt:   { flex: 1, ...FONTS.fontSm },
 
-  submitBtn:  { borderRadius: 14, paddingVertical: 16, alignItems: 'center', elevation: 2, shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
-  submitTxt:  { ...FONTS.font, ...FONTS.fontSemiBold, fontSize: 16 },
+  submitBtn:  { borderRadius: 14, paddingVertical: 16, alignItems: 'center', elevation: 2, shadowColor: COLORS.black, shadowOpacity: 0.1, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } },
+  submitTxt:  { ...FONTS.font, ...FONTS.fontSemiBold, fontSize: TYPE_SCALE.bodyLarge },
 });
 
 export default ChangePassword;

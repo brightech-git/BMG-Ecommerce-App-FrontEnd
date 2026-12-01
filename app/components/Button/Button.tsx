@@ -1,6 +1,7 @@
+import { ThemedText as Text } from '../common/ThemedText';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { COLORS, FONTS, SIZES } from '../../constants/theme';
+import { TouchableOpacity, View } from 'react-native';
+import { COLORS, FONTS, SIZES, TYPE_SCALE } from '../../constants/theme';
 import { useTheme } from '@react-navigation/native';
 
 type Props = {
@@ -77,9 +78,9 @@ const Button = ({ title, color, onPress, style, size, badge, btnRounded, text, i
                     textAlign: outline ? null : 'center',
                     color: text ? text : outline ? colors.title : theme.dark ? COLORS.title : COLORS.white,
                 }, size === 'sm' && {
-                    fontSize: 14,
+                    fontSize: TYPE_SCALE.body,
                 }, size === 'lg' && {
-                    fontSize: 18,
+                    fontSize: TYPE_SCALE.subtitle,
                 }, outline && {
                     ...FONTS.fontMedium
                 }

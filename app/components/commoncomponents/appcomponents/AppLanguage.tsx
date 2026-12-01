@@ -1,3 +1,5 @@
+import { ThemedText as Text, ThemedTextInput as TextInput } from '../../common/ThemedText';
+import { FONTS, TYPE_SCALE, COLORS } from '../../../constants/theme';
 // components/AppLanguagePicker.tsx
 //
 // A full-featured language selector for Indian languages.
@@ -41,14 +43,9 @@
 //   />
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, TouchableOpacity, StyleSheet,
-  Animated, Dimensions, Modal, FlatList,
-  TextInput, TouchableWithoutFeedback,
-  PanResponder, ScrollView, ViewStyle,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Animated, Dimensions, Modal, FlatList, TouchableWithoutFeedback, PanResponder, ScrollView, ViewStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useTheme } from '../../../theme';
+import { useTheme } from '../../../context/ThemeContext';
 
 const { height: SH, width: SW } = Dimensions.get('window');
 
@@ -192,7 +189,7 @@ function LangRow({
             borderColor:     selected ? COLORS.primary : COLORS.border,
           },
         ]}>
-          {selected && <Ionicons name="checkmark" size={moderateScale(13)} color="#fff" />}
+          {selected && <Ionicons name="checkmark" size={moderateScale(13)} color={COLORS.white} />}
         </Animated.View>
       </Animated.View>
     </TouchableOpacity>
@@ -245,7 +242,7 @@ function LangCard({
         </Text>
         {selected && (
           <View style={[styles.cardTick, { backgroundColor: COLORS.primary }]}>
-            <Ionicons name="checkmark" size={10} color="#fff" />
+            <Ionicons name="checkmark" size={10} color={COLORS.white} />
           </View>
         )}
       </Animated.View>
@@ -460,7 +457,7 @@ export default function AppLanguagePicker({
         {/* Header */}
         <View style={styles.sheetHeader}>
           <View style={[styles.headerIcon, { backgroundColor: COLORS.primaryPale }]}>
-            <Text style={{ fontSize: 22 }}>🌐</Text>
+            <Text style={{ fontSize: TYPE_SCALE.titleLarge }}>🌐</Text>
           </View>
           <View style={{ flex: 1, marginLeft: 12 }}>
             <Text style={[styles.sheetTitle, { fontFamily: FONTS.family.bold, fontSize: SIZES.font.xl, color: COLORS.textPrimary }]}>
@@ -541,7 +538,7 @@ const styles = StyleSheet.create({
     borderRadius: 14, paddingHorizontal: 12, paddingVertical: 11, gap: 12,
   },
   langFlagWrap: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.04)' },
-  langFlag:     { fontSize: 22 },
+  langFlag:     { fontSize: TYPE_SCALE.titleLarge },
   langTextBlock:{ flex: 1 },
   langNameRow:  { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 1 },
   langName:     {},
@@ -558,7 +555,7 @@ const styles = StyleSheet.create({
     padding: 12, alignItems: 'center', gap: 4,
     position: 'relative',
   },
-  cardFlag:   { fontSize: 26 },
+  cardFlag:   { fontSize: TYPE_SCALE.displaySmall },
   cardNative: { textAlign: 'center' },
   cardName:   { textAlign: 'center' },
   cardTick:   { position: 'absolute', top: 6, right: 6, width: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
@@ -570,7 +567,7 @@ const styles = StyleSheet.create({
     gap: 6, paddingHorizontal: 14, paddingVertical: 9,
     borderRadius: 999, borderWidth: 1.5,
   },
-  chipFlag:   { fontSize: 16 },
+  chipFlag:   { fontSize: TYPE_SCALE.bodyLarge },
   chipLabel:  {},
   chipNative: {},
 
