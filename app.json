@@ -28,11 +28,17 @@
       "usesAppleSignIn": true,
       "bundleIdentifier": "com.brightech.bmgjewellers",
       "appleTeamId": "236BJUX2XU",
+      "buildNumber": "15",
       "infoPlist": {
         "LSApplicationQueriesSchemes": [
           "tez",
           "phonepe",
-          "paytmmp"
+          "paytmmp",
+          "gpay",
+          "upi",
+          "bhim",
+          "razorpay",
+          "credpay"
         ]
       }
     },
